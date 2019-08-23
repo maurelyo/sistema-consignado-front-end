@@ -2,11 +2,21 @@
 
 // The variables you want to modify
 $font-size-root: 14px;
+$body-font-family: 'Montserrat', sans-serif !important;
 
 // For updating SASS lists
 //$material-light: map-merge($material-light, ( cards: blue ));
 //$btn-border-radius: 0px;
 
-body {
-  font-family: 'Montserrat', sans-serif;
+.grey-container-background {
+  background: #eeeeee;
+}
+
+.badge-new-notification {
+  .accent {
+    min-width: 10px;
+    width: 10px;
+    height: 10px;
+    margin: 10px;
+  }
 }
