@@ -63,9 +63,11 @@
                     nav
                     rounded>
                 <v-list-item
-                        v-for="item in items"
+                        v-for="item in itemsMenu"
                         :key="item.title"
-                        link>
+                        :href="item.routeName"
+                        link
+                >
                     <v-list-item-icon>
                         <v-icon>{{ item.icon }}</v-icon>
                     </v-list-item-icon>
@@ -81,6 +83,7 @@
                     fluid
                     class="grey-container-background fill-height">
                 <v-row>
+                    <router-view></router-view>
                     <v-col align="center">
                         <v-tooltip top>
                             <template v-slot:activator="{ on }">
@@ -118,43 +121,47 @@
         VListItemTitle,
         VNavigationDrawer,
         VRow,
-        VTooltip
+        VTooltip,
     } from 'vuetify/lib'
 
     export default {
         components: {
-            VNavigationDrawer
-            , VApp
-            , VAppBar
-            , VAppBarNavIcon
-            , VContainer
-            , VContent
-            , VCol
-            , VTooltip
-            , VRow
-            , VIcon
-            , VList
-            , VListItem
-            , VListItemContent
-            , VListItemIcon
-            , VListItemSubtitle
-            , VListItemTitle
-            , VDivider
-            , VBtn
-            , VBadge
-            , VImg
-            , VAvatar
-            , VCard
+            VApp,
+            VAppBar,
+            VAppBarNavIcon,
+            VAvatar,
+            VBadge,
+            VBtn,
+            VCard,
+            VCol,
+            VContainer,
+            VContent,
+            VDivider,
+            VIcon,
+            VImg,
+            VList,
+            VListItem,
+            VListItemContent,
+            VListItemIcon,
+            VListItemSubtitle,
+            VListItemTitle,
+            VNavigationDrawer,
+            VRow,
+            VTooltip,
         },
         data() {
+            let itemsMenu = [
+                {title: 'Carteira de Clientes', icon: 'mdi-wallet-outline', routeName: 'carteira-cliente'},
+                {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
+                {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'a'},
+            ];
+            itemsMenu = itemsMenu.filter((menu) => {
+                let route = this.$router.options.routes.find(route => route.name === menu.routeName);
+                return route && route.hasPermission;
+            });
             return {
                 drawer: true,
-                items: [
-                    {title: 'Carteira de Clientes', icon: 'mdi-wallet-outline'},
-                    {title: 'Funcionários', icon: 'mdi-account-card-details-outline'},
-                    {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline'},
-                ],
-                right: null,
+                itemsMenu
             }
         }
     }
