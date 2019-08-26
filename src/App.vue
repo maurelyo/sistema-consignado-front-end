@@ -21,7 +21,6 @@
             </v-btn>
         </v-app-bar>
         <v-navigation-drawer app
-                             bottom
                              v-model="drawer">
             <v-list-item>
                 <v-list-item-content>
