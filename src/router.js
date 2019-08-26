@@ -19,13 +19,13 @@ const router = new Router({
     {
       path: '/carteira-cliente',
       name: 'carteira-cliente',
-      component: Home,
+      component: CarteiraCliente,
       hasPermission: false
     },
     {
       path: '/funcionarios',
       name: 'funcionarios',
-      component: CarteiraCliente,
+      component: Home,
       hasPermission: false,
       props: (route) => ({ query2: route.query.q })
       // https://router.vuejs.org/guide/essentials/passing-props.html#object-mode
@@ -42,7 +42,7 @@ const router = new Router({
 });
 
 router.options.routes.forEach((value) => {
-  if (value.name === 'carteira-cliente' || value.name === 'funcionarios') {
+  if (value.name === 'carteira-cliente') {
     value.hasPermission = true;
   }
 });

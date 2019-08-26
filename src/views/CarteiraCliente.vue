@@ -1,15 +1,28 @@
 <template>
-    <div class="carteira-cliente-wrapper">
-        <h1>This is an about page</h1>
-    </div>
+    <v-container class="carteira-cliente-wrapper" fluid>
+        <v-row align="start" class="fill-height">
+            <v-col>
+                <lista-carteira></lista-carteira>
+            </v-col>
+        </v-row>
+    </v-container>
 </template>
 
 <script>
+    import {
+        VRow,
+        VCol,
+        VContainer,
+    } from 'vuetify/lib'
+    import ListaCarteira from '../components/Cliente/ListaCarteira';
+
     export default {
-        name: "CarteiraCliente"
+        name: "carteira-cliente",
+        components: {
+            ListaCarteira,
+            VRow,
+            VCol,
+            VContainer,
+        }
     }
 </script>
-
-<style scoped>
-
-</style>

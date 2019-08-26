@@ -79,21 +79,7 @@
             </v-list>
         </v-navigation-drawer>
         <v-content>
-            <v-container
-                    fluid
-                    class="grey-container-background fill-height">
-                <v-row>
-                    <router-view></router-view>
-                    <v-col align="center">
-                        <v-tooltip top>
-                            <template v-slot:activator="{ on }">
-                                <span v-on="on">Meu conteúdo</span>
-                            </template>
-                            <span>Bora</span>
-                        </v-tooltip>
-                    </v-col>
-                </v-row>
-            </v-container>
+            <router-view class="grey-container-background fill-height"></router-view>
         </v-content>
     </v-app>
 </template>
@@ -121,7 +107,6 @@
         VListItemTitle,
         VNavigationDrawer,
         VRow,
-        VTooltip,
     } from 'vuetify/lib'
 
     export default {
@@ -147,7 +132,6 @@
             VListItemTitle,
             VNavigationDrawer,
             VRow,
-            VTooltip,
         },
         data() {
             let itemsMenu = [
