@@ -14,7 +14,7 @@
         VCol,
         VContainer,
     } from 'vuetify/lib'
-    import ListaCarteira from '../components/Cliente/ListaCarteira';
+    import ListaCarteira from '@/components/Cliente/ListaCarteira';
 
     export default {
         name: "carteira-cliente",

@@ -49,6 +49,7 @@
         VBtn,
         VTooltip,
     } from 'vuetify/lib'
+    import store from '@/store/index'
 
     export default {
         name: 'lista-carteira',
@@ -109,23 +110,11 @@
                 ],
                 isLoading: false,
                 search: '',
-                items: [
-                    {
-                        id_cliente: 1,
-                        no_cliente: 'CARLOS ALBERTO MUYLAERT',
-                        co_cpf: '03253926176',
-                        id_atendimento_situacao: 1,
-                        no_atendimento_situacao: 'FECHADO',
-                    },
-                    {
-                        id_cliente: 2,
-                        no_cliente: 'ROBÉRTA VILASBOAS',
-                        co_cpf: '03128664102',
-                        id_atendimento_situacao: 1,
-                        no_atendimento_situacao: 'AGENDADO',
-                    },
-                ],
+                items: store.getters.all,
             }
+        },
+        mounted () {
+            console.log(store.dispatch('fetchAll'));
         }
     }
 </script>
