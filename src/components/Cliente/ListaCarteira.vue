@@ -26,13 +26,17 @@
                 <v-chip :color="getColor(item.no_atendimento_situacao)" dark>{{ item.no_atendimento_situacao }}</v-chip>
             </template>
             <template v-slot:item.action="{ item }">
-                <v-tooltip top>
+                <v-tooltip bottom>
                     <template v-slot:activator="{ on }">
-                        <v-btn icon color="grey darken-1" v-on="on">
-                            <v-icon>mdi-dots-horizontal</v-icon>
-                        </v-btn>
+                        <router-link :to="{ name: 'detalhar-cliente', params: { id_cliente: item.id_cliente } }"
+                                     v-slot="{ href, route, navigate, isActive, isExactActive }">
+
+                            <v-btn :href="href" @click="navigate" link icon color="grey darken-1" v-on="on">
+                                <v-icon>mdi-account-card-details-outline</v-icon>
+                            </v-btn>
+                        </router-link>
                     </template>
-                    <span>Ver mais</span>
+                    <span>Detalhar</span>
                 </v-tooltip>
             </template>
         </v-data-table>
@@ -49,8 +53,6 @@
         VBtn,
         VTooltip,
     } from 'vuetify/lib'
-    import store from '@/store/index'
-
     export default {
         name: 'lista-carteira',
         components: {
@@ -63,9 +65,6 @@
             VTooltip,
         },
         methods: {
-            redirect(item) {
-                console.log(item);
-            },
             getColor (noSituacaoSolicitacao) {
                 let color = '';
                 switch (noSituacaoSolicitacao.toLowerCase()) {
@@ -110,11 +109,11 @@
                 ],
                 isLoading: false,
                 search: '',
-                items: store.getters.all,
+                items: this.$store.getters.all,
             }
         },
         mounted () {
-            console.log(store.dispatch('fetchAll'));
+            // console.log(store.dispatch('fetchAll'));
         }
     }
 </script>

@@ -6,6 +6,7 @@ export default {
     state: {
         lista: [
             {
+                "id_cliente": "cd676cd9-7b60-4504-a7cf-484819d75611",
                 "no_cliente": "Marco Aurélyo Santos Borchardt2",
                 "co_cpf": "03253926176",
                 "no_atendimento_situacao": 'Agendado',
@@ -13,6 +14,7 @@ export default {
                 "dt_alteracao": null
             },
             {
+                "id_cliente": "fbca7355-e051-4677-9996-edc824914f7d",
                 "no_cliente": "Marco Aurélyo",
                 "co_cpf": "03253926176",
                 "no_atendimento_situacao": 'Fechado',

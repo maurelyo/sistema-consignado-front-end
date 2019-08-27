@@ -64,7 +64,7 @@
                 <v-list-item
                         v-for="item in itemsMenu"
                         :key="item.title"
-                        :href="item.routeName"
+                        :to="{ name: item.routeName }"
                         link
                 >
                     <v-list-item-icon>
@@ -78,7 +78,9 @@
             </v-list>
         </v-navigation-drawer>
         <v-content>
-            <router-view class="grey-container-background fill-height"></router-view>
+            <transition>
+                <router-view class="grey-container-background fill-height"></router-view>
+            </transition>
         </v-content>
     </v-app>
 </template>

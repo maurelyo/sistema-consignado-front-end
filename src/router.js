@@ -1,7 +1,8 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import Home from './views/Home.vue'
-import CarteiraCliente from './views/CarteiraCliente.vue'
+import CarteiraCliente from '@/views/CarteiraCliente'
+import DetalhamentoCliente from '@/views/DetalhamentoCliente'
 
 Vue.use(Router);
 
@@ -17,9 +18,15 @@ const router = new Router({
       hasPermission: false
     },
     {
-      path: '/carteira-cliente',
+      path: '/cliente',
       name: 'carteira-cliente',
       component: CarteiraCliente,
+      hasPermission: false
+    },
+    {
+      path: '/cliente/:id_cliente',
+      name: 'detalhar-cliente',
+      component: DetalhamentoCliente,
       hasPermission: false
     },
     {
