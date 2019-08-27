@@ -1,5 +1,5 @@
 <template>
-    <v-container class="detalhamento-cliente-wrapper" fluid>
+    <v-container class="detalhamento-cliente-wrapper">
         <v-row align="start" class="fill-height">
             <v-col cols="6">
                 <card-dados-pessoais></card-dados-pessoais>
@@ -13,7 +13,7 @@
         </v-row>
         <v-row align="start">
             <v-col cols="12">
-                te
+                <card-atendimento></card-atendimento>
             </v-col>
         </v-row>
     </v-container>
@@ -28,6 +28,7 @@
     import CardDadosPessoais from '@/components/Cliente/CardDadosPessoais';
     import CardContato from '@/components/Cliente/CardContato';
     import CardSituacao from '@/components/Cliente/CardSituacao';
+    import CardAtendimento from '@/components/Cliente/CardAtendimento';
 
     export default {
         name: "detalhamento-cliente",
@@ -38,6 +39,7 @@
             CardDadosPessoais,
             CardContato,
             CardSituacao,
+            CardAtendimento,
         }
     }
 </script>

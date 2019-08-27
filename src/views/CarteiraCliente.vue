@@ -1,6 +1,6 @@
 <template>
-    <v-container class="carteira-cliente-wrapper" fluid>
-        <v-row align="start" class="fill-height">
+    <v-container class="carteira-cliente-wrapper">
+        <v-row>
             <v-col>
                 <lista-carteira></lista-carteira>
             </v-col>

@@ -77,9 +77,9 @@
                 </v-list-item>
             </v-list>
         </v-navigation-drawer>
-        <v-content>
+        <v-content class="grey-container-background">
             <transition>
-                <router-view class="grey-container-background fill-height"></router-view>
+                <router-view></router-view>
             </transition>
         </v-content>
     </v-app>
@@ -95,7 +95,6 @@
         VBtn,
         VCard,
         VCol,
-        VContainer,
         VContent,
         VDivider,
         VIcon,
@@ -108,7 +107,7 @@
         VListItemTitle,
         VNavigationDrawer,
         VRow,
-    } from 'vuetify/lib'
+    } from 'vuetify/lib';
 
     export default {
         components: {
@@ -120,7 +119,6 @@
             VBtn,
             VCard,
             VCol,
-            VContainer,
             VContent,
             VDivider,
             VIcon,
