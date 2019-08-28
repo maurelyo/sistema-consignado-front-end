@@ -44,8 +44,11 @@
         },
         data () {
             return {
-                cliente: this.$store.getters.getById(this.$route.params.id_cliente)
+                cliente: {}
             }
+        },
+        mounted() {
+            this.cliente = this.$store.getters['carteiraCliente/getById'](this.$route.params.id_cliente);
         }
     }
 </script>

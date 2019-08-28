@@ -13,7 +13,7 @@
         </v-card-title>
         <v-data-table
                 :headers="headers"
-                :items="items"
+                :items="all()"
                 hide-default-footer
                 class="elevation-1"
                 :loading="isLoading"
@@ -44,15 +44,9 @@
 </template>
 
 <script>
-    import {
-        VCardTitle,
-        VTextField,
-        VDataTable,
-        VChip,
-        VIcon,
-        VBtn,
-        VTooltip,
-    } from 'vuetify/lib'
+    import {VBtn, VCardTitle, VChip, VDataTable, VIcon, VTextField, VTooltip,} from 'vuetify/lib'
+    import {mapActions, mapGetters} from 'vuex'
+
     export default {
         name: 'lista-carteira',
         components: {
@@ -80,6 +74,12 @@
                 }
                 return color;
             },
+            ...mapActions({
+                fetchAll: 'carteiraCliente/fetchAll'
+            }),
+            ...mapGetters({
+                all: 'carteiraCliente/all'
+            }),
         },
         data() {
             return {
@@ -109,11 +109,10 @@
                 ],
                 isLoading: false,
                 search: '',
-                items: this.$store.getters.all,
             }
         },
         mounted () {
-            // console.log(store.dispatch('fetchAll'));
+            this.fetchAll()
         }
     }
 </script>

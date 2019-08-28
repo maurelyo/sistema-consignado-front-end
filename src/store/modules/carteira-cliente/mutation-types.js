@@ -1,0 +1,1 @@
+export const FETCH_ALL_SUCCESS = 'carteiraCliente.FETCH_ALL_SUCCESS';
