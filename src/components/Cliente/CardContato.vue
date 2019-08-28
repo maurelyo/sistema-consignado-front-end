@@ -52,17 +52,17 @@
         </v-card-text>
         <v-bottom-navigation class="elevation-0" color="deep-purple accent-4" :value="tab" shift>
             <v-btn value="tab-telefone" icon @click="tab = 'tab-telefone'" color="secondary">
-                <!--<span>Telefone</span>-->
+                <span>Telefone</span>
                 <v-icon>mdi-phone</v-icon>
             </v-btn>
 
             <v-btn value="tab-email" icon @click="tab = 'tab-email'" color="secondary">
-                <!--<span>E-mail</span>-->
+                <span>E-mail</span>
                 <v-icon>mdi-email-outline</v-icon>
             </v-btn>
 
             <v-btn value="tab-endereco" icon @click="tab = 'tab-endereco'" color="secondary">
-                <!--<span>Endereço</span>-->
+                <span>Endereço</span>
                 <v-icon>mdi-map-marker</v-icon>
             </v-btn>
         </v-bottom-navigation>
