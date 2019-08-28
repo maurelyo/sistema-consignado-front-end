@@ -1,17 +1,15 @@
 <template>
     <v-container class="detalhamento-cliente-wrapper">
-        <v-row align="start" class="fill-height">
-            <v-col cols="6">
+        <v-row>
+            <v-col cols xs="12" sm="12" md="4" lg="6">
                 <card-dados-pessoais></card-dados-pessoais>
             </v-col>
-            <v-col cols="3">
+            <v-col cols xs="12" sm="12" md="4" lg="3">
                 <card-contato></card-contato>
             </v-col>
-            <v-col cols="3">
+            <v-col cols xs="12" sm="12" md="4" lg="3">
                 <card-situacao></card-situacao>
             </v-col>
-        </v-row>
-        <v-row align="start">
             <v-col cols="12">
                 <card-atendimento></card-atendimento>
             </v-col>

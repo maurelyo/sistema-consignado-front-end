@@ -17,6 +17,7 @@ export default new Vuetify({
             light: {
                 primary: '#0b1f82',
                 secondary: '#ea1e63',
+                tertiary: '#3b5998',
                 accent: '#d36a67',
                 error: '#fa5555',
                 info: '#00bcd4',

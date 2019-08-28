@@ -1,6 +1,5 @@
 import Vue from 'vue'
-import Vuex, { mapGetters } from 'vuex'
-import atendimento from './modules/atendimento'
+import Vuex from 'vuex'
 import CarteiraCliente from './modules/carteira-cliente'
 import actions from './actions'
 import mutations from './mutations'
@@ -12,7 +11,6 @@ export default new Vuex.Store({
     mutations,
     actions,
     modules: {
-        atendimento,
         CarteiraCliente,
     },
     // getters: {
@@ -21,5 +19,4 @@ export default new Vuex.Store({
     //         // 'getTodoById'
     //     })
     // }
-
 })
