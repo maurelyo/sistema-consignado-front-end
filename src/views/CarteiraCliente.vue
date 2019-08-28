@@ -15,6 +15,7 @@
         VContainer,
     } from 'vuetify/lib'
     import ListaCarteira from '@/components/Cliente/ListaCarteira';
+    import './CarteiraCliente.scss';
 
     export default {
         name: "carteira-cliente",

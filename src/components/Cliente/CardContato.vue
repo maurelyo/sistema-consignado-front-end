@@ -1,6 +1,6 @@
 <template>
     <v-card class="cliente-card-contato-wrapper">
-        <v-card-title>CONTATO</v-card-title>
+        <v-card-title class="text-uppercase">Contato</v-card-title>
         <v-card-text class="white--text">
             <v-row>
                 <v-col cols="12">

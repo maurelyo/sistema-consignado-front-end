@@ -5,6 +5,7 @@ import CarteiraCliente from '@/views/CarteiraCliente'
 import DetalhamentoCliente from '@/views/DetalhamentoCliente'
 
 Vue.use(Router);
+Vue.use(require('vue-moment'));
 
 const router = new Router({
   mode: 'history',

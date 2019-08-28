@@ -29,6 +29,7 @@
     import CardContato from '@/components/Cliente/CardContato';
     import CardSituacao from '@/components/Cliente/CardSituacao';
     import CardAtendimento from '@/components/Cliente/CardAtendimento';
+    import './DetalhamentoCliente.scss';
 
     export default {
         name: "detalhamento-cliente",

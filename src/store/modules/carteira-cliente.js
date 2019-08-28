@@ -1,22 +1,36 @@
 
-import {mapGetters} from 'vuex'
 import axios from 'axios'
 
 export default {
     state: {
+        key: 'id_cliente',
         lista: [
+            {
+                "id_cliente": "",
+                "no_cliente": "",
+                "co_cpf": "",
+                "dt_nascimento": "",
+                "no_atendimento_situacao": "",
+                "in_encerra_atendimento": null,
+                "dt_alteracao": null,
+                "contato": [],
+                "endereco": [],
+                "atendimento": []
+            },
             {
                 "id_cliente": "cd676cd9-7b60-4504-a7cf-484819d75611",
                 "no_cliente": "Marco Aurélyo Santos Borchardt2",
                 "co_cpf": "03253926176",
+                "dt_nascimento": "1990-03-02",
                 "no_atendimento_situacao": 'Agendado',
-                "in_encerra_atendimento": true,
+                "in_encerra_atendimento": null,
                 "dt_alteracao": null
             },
             {
                 "id_cliente": "fbca7355-e051-4677-9996-edc824914f7d",
                 "no_cliente": "Marco Aurélyo",
-                "co_cpf": "03253926176",
+                "co_cpf": "03128664102",
+                "dt_nascimento": "1989-07-01",
                 "no_atendimento_situacao": 'Fechado',
                 "in_encerra_atendimento": true,
                 "dt_alteracao": null
@@ -26,14 +40,10 @@ export default {
     getters: {
         all: (state) => {
             return state.lista
+        },
+        getById: (state) => (id) => {
+                return state.lista.find(registro => registro[state.key] === id)
         }
-    },
-    computed: {
-        // mix the getters into computed with object spread operator
-        ...mapGetters({
-            teste: 'getTodoById',
-            // ...
-        })
     },
     mutations: {  },
     actions: {

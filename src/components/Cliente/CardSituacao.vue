@@ -1,5 +1,6 @@
 <template>
     <v-card class="cliente-card-situacao-wrapper">
+        <v-card-title class="text-uppercase f-black">Situação</v-card-title>
         <v-row>
             <v-col cols="12">
                 teste
@@ -13,6 +14,7 @@
         VCard,
         VRow,
         VCol,
+        VCardTitle,
     } from 'vuetify/lib'
 
     export default {
@@ -21,6 +23,7 @@
             VCard,
             VRow,
             VCol,
+            VCardTitle,
         }
     }
 </script>
