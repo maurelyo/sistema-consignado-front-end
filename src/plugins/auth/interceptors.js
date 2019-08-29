@@ -1,29 +1,30 @@
 import url from 'url';
-import userFactory from '../userFactory';
-import {resources} from 'mre-config-react/consts';
+import userFactory from './userFactory';
+import resources from '@/endpoints.env';
 
 /**
  * Endpoints utilizados nos sistemas
  * @type {resources}
  */
-const endpoints = resources,
+const endpoints = resources.resources,
 
     /**
-     * Lista de subdomínios aceitos dentro de *.itamaraty.gov.br
+     * Lista de subdomínios aceitos dentro de *.lience.com.br
      * @type {string[]}
      */
-    acceptEndpoints = ['buster', 'buzz', 'jessie', 'jessie2', 'woody', 'woody2'],
+    acceptEndpoints = ['api'],
 
     /**
      * Lista de Hosts (dominio+porta) aceitos pelo interceptor
      * @type {string[]}
      */
-    acceptHosts = [];
+    acceptHosts = ['localhost:8080'];
 
 /*
  * preenche a lista de Hosts (dominio+porta) aceitos pelo interceptor
  */
 for (let i = 0; i < acceptEndpoints.length; i++) {
+
     // Varre somente os dominios necessários
     if (acceptEndpoints[i] in endpoints) {
         let endpoint = endpoints[acceptEndpoints[i]];
@@ -32,6 +33,7 @@ for (let i = 0; i < acceptEndpoints.length; i++) {
         endpoint = fixDoubleSlashPrefix(endpoint);
 
         let parsed = url.parse(endpoint);
+
         if (parsed && parsed.host) {
             acceptHosts.push(parsed.host);
         }
@@ -58,11 +60,12 @@ export function requestInterceptor(config) {
     const user = userFactory();
     const parsedUrl = url.parse(fixDoubleSlashPrefix(config.url));
 
-    // Caso a requisição seja feita para um "Host válido para o MRE", insere o token do usuário
+    // Caso a requisição seja feita para um "Host válido para o LIENCE", insere o token do usuário
     if (acceptHosts.indexOf(parsedUrl.host) !== -1) {
         config.headers.Authorization = user.token;
     }
 
+    console.log(config);
     return config;
 }
 
@@ -77,9 +80,8 @@ export function requestInterceptor(config) {
 export function responseErrorInterceptor(error) {
     const user = userFactory();
     const parsedUrl = url.parse(fixDoubleSlashPrefix(error.config.url));
-
     /*
-      * Caso a requisição tenha sido feita para um "Host válido para o MRE",
+      * Caso a requisição tenha sido feita para um "Host válido para a LIENCE",
       * trata o erro dentro das regras de negócio
       */
     if (acceptHosts.indexOf(parsedUrl.host) !== -1) {
@@ -114,5 +116,5 @@ export function responseErrorInterceptor(error) {
  */
 export function inject(axios) {
     axios.interceptors.request.use(requestInterceptor);
-    axios.interceptors.response.use(config => config, responseErrorInterceptor);
+    // axios.interceptors.response.use(config => config, responseErrorInterceptor);
 }

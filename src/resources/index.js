@@ -1,13 +1,16 @@
 import baseResource from './baseResource';
-import {resources} from '@/endpoints.env';
+import carteiraClienteResource from './carteiraClienteResource';
+
+import endpoints from '@/endpoints.env';
+
 const instances = {};
 
 const appResources = {
-    pessoa: () => {
-        return new baseResource(`${resources.buster}arcos/pessoa`);
+    carteira: () => {
+        return new baseResource(`${endpoints.resources.api}apolo/carteira`);
     },
-    'posto-servico-consular': () => {
-        return new baseResource(`${resources.buster}arcos/posto-servico-consular`);
+    'carteira-cliente': () => {
+        return new carteiraClienteResource(`${endpoints.resources.api}apolo/carteira`);
     },
 };
 

@@ -1,7 +1,7 @@
 import axios from 'axios';
-import {inject as injectAxios,requestInterceptor,responseErrorInterceptor} from "./axios/interceptors"
+import {inject as injectAxios, requestInterceptor, responseErrorInterceptor} from "./interceptors"
 import userFactory from './userFactory';
-import PrivateRoute from './components/PrivateRoute'
+import PrivateRoute from './PrivateRoute'
 
 export function inject(axios) {
     injectAxios(axios);

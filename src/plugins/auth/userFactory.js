@@ -1,0 +1,27 @@
+import cookies from 'vue-cookies';
+import {resources} from '@/endpoints.env';
+
+/**
+ *
+ * @returns {{logout: logout, cookieInfo: {}, token: *}}
+ */
+export default function userFactory() {
+
+    return {
+        token: cookies.get('LIENCE_AT'),
+        cookieInfo: cookies.get('LIENCE_USER') ? cookies.get('LIENCE_USER') : {},
+        logout: function() {
+            const endpoints = resources;
+
+            const cookieOptions = {
+                domain: endpoints.dominioCliente,
+                path: '/'
+            };
+
+            cookies.remove('LIENCE_AT', cookieOptions);
+            cookies.remove('LIENCE_USER', cookieOptions);
+
+            window.location.href = resources.dominioCliente + 'login';
+        }
+    };
+}
