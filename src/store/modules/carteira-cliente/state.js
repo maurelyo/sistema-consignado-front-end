@@ -18,9 +18,10 @@ export default {
                 "no_atendimento_situacao": "",
                 "in_encerra_atendimento": null,
                 "dt_alteracao": null,
-                "contato": [],
-                "endereco": [],
-                "atendimento": []
+                "telefones": [],
+                "emails": [],
+                "enderecos": [],
+                "atendimentos": []
             },
         ]
     }

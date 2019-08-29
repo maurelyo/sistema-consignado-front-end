@@ -36,11 +36,36 @@
 
 <script>
     import {VAvatar, VCard, VCardText, VCardTitle, VCol, VContainer, VDivider, VIcon, VRow,} from 'vuetify/lib';
+    import {mapGetters, mapActions} from 'vuex'
     import './CardDadosPessoais.scss';
+
     export default {
         name: "cliente-card-dados-pessoais",
         components: {
             VAvatar, VCard, VCardText, VCardTitle, VCol, VContainer, VDivider, VIcon, VRow,
+        },
+        methods: {
+            getColor (noSituacaoSolicitacao) {
+                let color = '';
+                switch (noSituacaoSolicitacao.toLowerCase()) {
+                    case 'fechado':
+                        color = 'green';
+                        break;
+                    case 'agendado':
+                        color = 'orange';
+                        break;
+                    default:
+                        color = 'red';
+                        break;
+                }
+                return color;
+            },
+            ...mapActions({
+                fetchAll: 'carteiraCliente/fetchAll'
+            }),
+            ...mapGetters({
+                getById: 'carteiraCliente/getById'
+            }),
         },
         data () {
             return {
@@ -48,7 +73,9 @@
             }
         },
         mounted() {
-            this.cliente = this.$store.getters['carteiraCliente/getById'](this.$route.params.id_cliente);
+            this.fetchAll().then(() => {
+                this.cliente = this.$store.getters['carteiraCliente/getById'](this.$route.params.id_cliente);
+            });
         }
     }
 </script>

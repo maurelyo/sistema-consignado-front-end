@@ -3,23 +3,26 @@ export default {
         return state.lista
     },
     getById: (state) => (id) => {
-        console.log(id);
         return state.lista.find(registro => registro[state.key] === id)
     },
-    allContato: (state) => (id) => {
+    allTelefone: (state) => (id) => {
         let registro = state.lista.find(registro => registro[state.key] === id);
-        return registro ? registro.contato : null
+        return registro && registro.telefones ? registro.telefones : []
+    },
+    allEmail: (state) => (id) => {
+        let registro = state.lista.find(registro => registro[state.key] === id);
+        return registro && registro.emails ? registro.emails : []
     },
     allEndereco: (state) => (id) => {
         let registro = state.lista.find(registro => registro[state.key] === id);
-        return registro ? registro.endereco : null
+        return registro && registro.enderecos ? registro.enderecos : []
     },
     allAtendimento: (state) => (id) => {
         let registro = state.lista.find(registro => registro[state.key] === id);
-        return registro ? registro.atendimento : null
+        return registro && registro.atendimentos ? registro.atendimentos : []
     },
     getUltimoAtendimento: (state) => (id) => {
         let registro = state.lista.find(registro => registro[state.key] === id);
-        return registro ? registro.atendimento[0] : null
+        return registro && registro.atendimentos ? registro.atendimentos[0] : {}
     },
 };

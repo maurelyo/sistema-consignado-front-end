@@ -65,7 +65,6 @@ export function requestInterceptor(config) {
         config.headers.Authorization = user.token;
     }
 
-    console.log(config);
     return config;
 }
 

@@ -15,7 +15,7 @@ class AclRoute extends PrivateRoute {
         if (this.props.permissoes && this.props.acl && this.props.acl.length > 0) {
             if (!this.props.hasAccess) {
                 // O usuário não tem permissão pra esta rota.
-                console.error('MRE-ACL: O usuário não tem permissão pra esta rota.');
+                console.error('LIENCE-ACL: O usuário não tem permissão pra esta rota.');
                 this.props.history.push('/');
 
                 return this.willRender = false;

@@ -4,49 +4,101 @@
         <v-card-text>
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-telefone" key="tab-telefone">
-                    <v-row>
-                        <v-col>
-                            telefone
-                        </v-col>
-                    </v-row>
-                    <v-divider></v-divider>
+                    <v-list>
+                        <template v-for="(item, index) in telefones">
+                            <v-list-item :key="index">
+                                <v-list-item-content>
+                                    <v-list-item-title class="nu_telefone font-weight-black primary--text">
+                                        {{ item.nu_telefone }}
+                                    </v-list-item-title>
+                                    <v-list-item-subtitle>{{ item.no_tipo_telefone }}</v-list-item-subtitle>
+                                </v-list-item-content>
+                            </v-list-item>
+                            <v-divider
+                                    v-if="index + 1 < telefones.length"
+                                    :key="index"
+                            ></v-divider>
+                        </template>
+                    </v-list>
+                    <v-divider v-if="telefones.length"></v-divider>
                     <v-row>
                         <v-col align="center">
                             <v-btn depressed text icon-left color="tertiary">
-                                <v-icon>mdi-plus-circle</v-icon>Adicionar
+                                <v-icon>mdi-plus-circle</v-icon>
+                                Adicionar
                             </v-btn>
                         </v-col>
                     </v-row>
                 </v-tab-item>
                 <v-tab-item value="tab-email" key="tab-email">
-                    <v-row>
-                        <v-col>
-                            email
-                        </v-col>
-                    </v-row>
-                    <v-divider></v-divider>
-                    <v-row>
-                        <v-col align="center">
-                            <v-btn depressed text icon-left color="tertiary">
-                                <v-icon>mdi-plus-circle</v-icon>Adicionar
-                            </v-btn>
-                        </v-col>
-                    </v-row>
+                    <v-list>
+                        <template v-for="(item, index) in emails">
+                            <v-list-item :key="index">
+                                <v-list-item-content>
+                                    <v-list-item-title class="font-weight-black primary--text">
+                                        {{ item.ds_email }}
+                                    </v-list-item-title>
+                                    <v-list-item-subtitle>{{ item.no_tipo_email }}</v-list-item-subtitle>
+                                </v-list-item-content>
+                            </v-list-item>
+                            <v-divider
+                                    v-if="index + 1 < emails.length"
+                                    :key="index"
+                            ></v-divider>
+                        </template>
+                    </v-list>
                 </v-tab-item>
                 <v-tab-item value="tab-endereco" key="tab-endereco">
-                    <v-row>
-                        <v-col>
-                            endereco
-                        </v-col>
-                    </v-row>
-                    <v-divider></v-divider>
-                    <v-row>
-                        <v-col align="center">
-                            <v-btn depressed text icon-left color="tertiary">
-                                <v-icon>mdi-plus-circle</v-icon>Adicionar
-                            </v-btn>
-                        </v-col>
-                    </v-row>
+                    <v-list>
+                        <template v-for="(item, index) in enderecos">
+                            <v-list-item :key="index" three-line>
+                                <v-list-item-content>
+                                    <v-list-item-title class="font-weight-black primary--text">
+                                        {{ item.co_cep }}
+                                    </v-list-item-title>
+                                    <v-list-item-subtitle>
+                                        {{ item.ds_logradouro }}
+                                        <v-row class="mb-n5">
+                                            <v-col cols="4">
+                                                Número:
+                                            </v-col>
+                                            <v-col cols="8" class="font-weight-black">
+                                                {{ item.co_numero }}
+                                            </v-col>
+                                        </v-row>
+                                        <v-row class="mb-n5">
+                                            <v-col cols="4">
+                                                Cidade:
+                                            </v-col>
+                                            <v-col cols="8" class="font-weight-black">
+                                                {{ item.no_cidade }}
+                                            </v-col>
+                                        </v-row>
+                                        <v-row class="mb-n5">
+                                            <v-col cols="4">
+                                                Bairro:
+                                            </v-col>
+                                            <v-col cols="8" class="font-weight-black">
+                                                {{ item.no_bairro }}
+                                            </v-col>
+                                        </v-row>
+                                        <v-row>
+                                            <v-col cols="4">
+                                                Estado:
+                                            </v-col>
+                                            <v-col cols="8" class="font-weight-black">
+                                                {{ item.sg_unidade_federativa }}
+                                            </v-col>
+                                        </v-row>
+                                    </v-list-item-subtitle>
+                                </v-list-item-content>
+                            </v-list-item>
+                            <v-divider
+                                    v-if="index + 1 < enderecos.length"
+                                    :key="index"
+                            ></v-divider>
+                        </template>
+                    </v-list>
                 </v-tab-item>
             </v-tabs-items>
         </v-card-text>
@@ -56,12 +108,12 @@
                 <v-icon>mdi-phone</v-icon>
             </v-btn>
 
-            <v-btn value="tab-email" icon @click="tab = 'tab-email'" color="secondary">
+            <v-btn value="tab-email" icon @click="listarEmail" color="secondary">
                 <span>E-mail</span>
                 <v-icon>mdi-email-outline</v-icon>
             </v-btn>
 
-            <v-btn value="tab-endereco" icon @click="tab = 'tab-endereco'" color="secondary">
+            <v-btn value="tab-endereco" icon @click="listarEndereco" color="secondary">
                 <span>Endereço</span>
                 <v-icon>mdi-map-marker</v-icon>
             </v-btn>
@@ -71,47 +123,89 @@
 
 <script>
     import {
+        VBottomNavigation,
+        VBtn,
         VCard,
-        VRow,
-        VCol,
         VCardText,
         VCardTitle,
-        VCardActions,
+        VCol,
         VDivider,
         VIcon,
-        VBtn,
-        VBottomNavigation,
-        VTabs,
-        VTab,
+        VList,
+        VListItem,
+        VListItemContent,
+        VListItemSubtitle,
+        VListItemTitle,
+        VRow,
         VTabItem,
         VTabsItems,
     } from 'vuetify/lib'
     import './CardContato.scss'
+    import {mapActions, mapGetters} from 'vuex'
 
     export default {
         name: "cliente-card-contato",
         components: {
+            VBottomNavigation,
+            VBtn,
             VCard,
-            VRow,
-            VCol,
             VCardText,
             VCardTitle,
-            VCardActions,
+            VCol,
             VDivider,
             VIcon,
-            VBtn,
-            VBottomNavigation,
-            VTabs,
-            VTab,
+            VList,
+            VListItem,
+            VListItemContent,
+            VListItemSubtitle,
+            VListItemTitle,
+            VRow,
             VTabItem,
             VTabsItems,
         },
-
         data () {
             return {
                 tab: 'tab-telefone',
-                typex: ['depressed', 'text', 'outlined', 'icon-left'],
+                telefones: [],
+                emails: [],
+                enderecos: [],
             }
+        },
+        methods: {
+            listarEmail() {
+                this.tab = 'tab-email';
+                let idCliente = this.$route.params.id_cliente;
+                if (!this.emails.length) {
+                    this.fetchAllEmail(idCliente).then(() => {
+                        this.emails = this.$store.getters['carteiraCliente/allEmail'](idCliente);
+                    });
+                }
+            },
+            listarEndereco() {
+                this.tab = 'tab-endereco';
+                let idCliente = this.$route.params.id_cliente;
+                if (!this.enderecos.length) {
+                    this.fetchAllEndereco(idCliente).then(() => {
+                        this.enderecos = this.$store.getters['carteiraCliente/allEndereco'](idCliente);
+                    });
+                }
+            },
+            ...mapActions({
+                fetchAllTelefone: 'carteiraCliente/fetchAllTelefone',
+                fetchAllEmail: 'carteiraCliente/fetchAllEmail',
+                fetchAllEndereco: 'carteiraCliente/fetchAllEndereco'
+            }),
+            ...mapGetters({
+                allTelefone: 'carteiraCliente/allTelefone',
+                allEmail: 'carteiraCliente/allEmail',
+                allEndereco: 'carteiraCliente/allEndereco'
+            }),
+        },
+        mounted() {
+            let idCliente = this.$route.params.id_cliente;
+            this.fetchAllTelefone(idCliente).then(() =>{
+                this.telefones = this.$store.getters['carteiraCliente/allTelefone'](idCliente);
+            });
         }
     }
 </script>
