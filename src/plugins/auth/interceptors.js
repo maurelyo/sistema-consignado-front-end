@@ -18,7 +18,7 @@ const endpoints = resources.resources,
      * Lista de Hosts (dominio+porta) aceitos pelo interceptor
      * @type {string[]}
      */
-    acceptHosts = ['localhost:8080'];
+    acceptHosts = [];
 
 /*
  * preenche a lista de Hosts (dominio+porta) aceitos pelo interceptor
@@ -115,5 +115,5 @@ export function responseErrorInterceptor(error) {
  */
 export function inject(axios) {
     axios.interceptors.request.use(requestInterceptor);
-    // axios.interceptors.response.use(config => config, responseErrorInterceptor);
+    axios.interceptors.response.use(config => config, responseErrorInterceptor);
 }

@@ -23,7 +23,9 @@
                 item-key="id_cliente"
         >
             <template v-slot:item.no_atendimento_situacao="{ item }">
-                <v-chip :color="getColor(item.no_atendimento_situacao)" dark>{{ item.no_atendimento_situacao }}</v-chip>
+                <v-chip :color="getColor(item.no_atendimento_situacao)" dark>
+                    {{ item.no_atendimento_situacao ? item.no_atendimento_situacao : 'Sem atendimento' }}
+                </v-chip>
             </template>
             <template v-slot:item.action="{ item }">
                 <v-tooltip bottom>
@@ -59,20 +61,22 @@
             VTooltip,
         },
         methods: {
-            getColor (noSituacaoSolicitacao) {
-                let color = '';
-                switch (noSituacaoSolicitacao.toLowerCase()) {
-                    case 'fechado':
-                        color = 'green';
-                        break;
-                    case 'agendado':
-                        color = 'orange';
-                        break;
-                    default:
-                        color = 'red';
-                        break;
+            getColor (noAtendimentoSituacao) {
+                if (noAtendimentoSituacao) {
+                    let color = '';
+                    switch (noAtendimentoSituacao.toLowerCase()) {
+                        case 'fechado':
+                            color = 'green';
+                            break;
+                        case 'agendado':
+                            color = 'orange';
+                            break;
+                        default:
+                            color = 'red';
+                            break;
+                    }
+                    return color;
                 }
-                return color;
             },
             ...mapActions({
                 fetchAll: 'carteiraCliente/fetchAll'

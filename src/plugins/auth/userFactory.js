@@ -10,7 +10,7 @@ export default function userFactory() {
     return {
         token: cookies.get('LIENCE_AT'),
         cookieInfo: cookies.get('LIENCE_USER') ? cookies.get('LIENCE_USER') : {},
-        logout: function() {
+        logout: () => {
             const endpoints = resources;
 
             const cookieOptions = {
@@ -22,6 +22,9 @@ export default function userFactory() {
             cookies.remove('LIENCE_USER', cookieOptions);
 
             window.location.href = resources.dominioCliente + 'login';
+        },
+        setCarteira: (idCarteira) => {
+            cookies.set('LIENCE_CARTEIRA', idCarteira)
         }
     };
 }

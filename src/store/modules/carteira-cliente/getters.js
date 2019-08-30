@@ -1,6 +1,6 @@
 export default {
     all: (state) => {
-        return state.lista
+        return state.lista[0][state.key] ? state.lista : [];
     },
     getById: (state) => (id) => {
         return state.lista.find(registro => registro[state.key] === id)
