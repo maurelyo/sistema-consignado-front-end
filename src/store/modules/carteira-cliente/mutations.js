@@ -36,5 +36,16 @@ export default {
             }
             return registro;
         });
+    },
+    [types.FETCH_ALL_ATENDIMENTO_SUCCESS] (state, payload) {
+        state.lista = state.lista.map((registro) => {
+            if (registro[state.key] === payload.idCliente) {
+                return {
+                    ...registro,
+                    atendimentos: payload.lista
+                }
+            }
+            return registro;
+        });
     }
 };

@@ -1,8 +1,8 @@
 import * as types from './mutation-types'
 import get from '@/resources/index'
 import cookies from 'vue-cookies'
-import util from '@/utils/get-message'
-import {userFactory} from "../../../plugins/auth";
+import {getMessage} from '@/utils'
+import {userFactory} from "@/plugins/auth";
 
 const carteiraClienteResource = get('carteira-cliente');
 const carteiraResource = get('carteira');
@@ -26,8 +26,28 @@ export default {
         carteiraClienteResource.fetchAll(cookies.get('LIENCE_CARTEIRA')).then(response => {
             commit(types.FETCH_ALL_SUCCESS, response.data.data);
         }).catch(error => {
-            util.getMessage(error);
+            getMessage(error);
         });
+        // commit(types.FETCH_ALL_SUCCESS, [
+        //     {
+        //         "id_cliente": "cd676cd9-7b60-4504-a7cf-484819d75611",
+        //         "no_cliente": "Marco Aurélyo Santos Borchardt2",
+        //         "co_cpf": "03253926176",
+        //         "dt_nascimento": "1990-03-02",
+        //         "no_atendimento_situacao": 'Agendado',
+        //         "in_encerra_atendimento": null,
+        //         "dt_alteracao": null
+        //     },
+        //     {
+        //         "id_cliente": "fbca7355-e051-4677-9996-edc824914f7d",
+        //         "no_cliente": "Marco Aurélyo",
+        //         "co_cpf": "03128664102",
+        //         "dt_nascimento": "1989-07-01",
+        //         "no_atendimento_situacao": 'Fechado',
+        //         "in_encerra_atendimento": true,
+        //         "dt_alteracao": null
+        //     }
+        // ]);
     },
     fetchAllTelefone({commit}, idCliente) {
         commit({
@@ -95,6 +115,47 @@ export default {
                     "no_cidade": "Brasília",
                     "no_bairro": "Norte (Aguas Claras)",
                     "ds_referencia": "Residencial Siena",
+                },
+                // {
+                //     "id_telefone": "cd676cd9-7b60-4504-a7cf-484819d75610",
+                //     "id_tipo_telefone": 1,
+                //     "no_tipo_telefone": "Celular",
+                //     "id_ddi": 1,
+                //     "co_ddi": 55,
+                //     "nu_telefone": '61984940134',
+                //     // "dt_alteracao": moment(),
+                // },
+            ]
+        });
+    },
+    fetchAllAtendimento({commit}, idCliente) {
+        commit({
+            type: types.FETCH_ALL_ATENDIMENTO_SUCCESS,
+            idCliente,
+            lista: [
+                {
+                    "id_atendimento": "ff92db21-ba35-4dca-81aa-dfe9c9e0679e",
+                    "id_cliente": "fbca7355-e051-4677-9996-edc824914f7d",
+                    "id_atendimento_situacao": 1,
+                    "no_atendimento_situacao": "Agendado",
+                    "id_funcionario": "fbca7355-e051-4677-9996-edc824914f7d",
+                    "no_funcionario": "Erica Hughes de Souza",
+                    "dt_atendimento": new Date(),
+                    "dt_retorno": new Date(),
+                    "ds_observacao": 'Ficou interessado mais aindaFicou interessado mais aindaFicou interessado mais ainda',
+                    "dt_alteracao": new Date(),
+                },
+                {
+                    "id_atendimento": "76014e74-edbb-42e3-96ea-25ec6e81c559",
+                    "id_cliente": "fbca7355-e051-4677-9996-edc824914f7d",
+                    "id_atendimento_situacao": 1,
+                    "no_atendimento_situacao": "Fechado",
+                    "id_funcionario": "fbca7355-e051-4677-9996-edc824914f7d",
+                    "no_funcionario": "Joana Barbosa",
+                    "dt_atendimento": new Date(),
+                    "dt_retorno": new Date(),
+                    "ds_observacao": 'Ficou interessado',
+                    "dt_alteracao": new Date(),
                 },
                 // {
                 //     "id_telefone": "cd676cd9-7b60-4504-a7cf-484819d75610",

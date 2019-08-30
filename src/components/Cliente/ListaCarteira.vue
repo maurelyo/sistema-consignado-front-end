@@ -48,6 +48,7 @@
 <script>
     import {VBtn, VCardTitle, VChip, VDataTable, VIcon, VTextField, VTooltip,} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
+    import {getColor} from '@/utils'
 
     export default {
         name: 'lista-carteira',
@@ -61,22 +62,8 @@
             VTooltip,
         },
         methods: {
-            getColor (noAtendimentoSituacao) {
-                if (noAtendimentoSituacao) {
-                    let color = '';
-                    switch (noAtendimentoSituacao.toLowerCase()) {
-                        case 'fechado':
-                            color = 'green';
-                            break;
-                        case 'agendado':
-                            color = 'orange';
-                            break;
-                        default:
-                            color = 'red';
-                            break;
-                    }
-                    return color;
-                }
+            getColor: (noAtendimentoSituacao) => {
+                return getColor(noAtendimentoSituacao);
             },
             ...mapActions({
                 fetchAll: 'carteiraCliente/fetchAll'
