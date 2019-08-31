@@ -1,10 +1,15 @@
 <template>
     <v-card class="cliente-card-contato-wrapper">
+        <v-progress-linear
+                indeterminate
+                color="primary"
+                v-if="isLoading"
+        ></v-progress-linear>
         <v-card-title class="text-uppercase">Contato</v-card-title>
         <v-card-text>
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-telefone" key="tab-telefone">
-                    <v-list>
+                    <v-list v-if="telefones.length">
                         <template v-for="(item, index) in telefones">
                             <v-list-item :key="index">
                                 <v-list-item-content>
@@ -31,7 +36,7 @@
                     </v-row>
                 </v-tab-item>
                 <v-tab-item value="tab-email" key="tab-email">
-                    <v-list>
+                    <v-list v-if="emails.length">
                         <template v-for="(item, index) in emails">
                             <v-list-item :key="index">
                                 <v-list-item-content>
@@ -49,7 +54,7 @@
                     </v-list>
                 </v-tab-item>
                 <v-tab-item value="tab-endereco" key="tab-endereco">
-                    <v-list>
+                    <v-list v-if="enderecos.length">
                         <template v-for="(item, index) in enderecos">
                             <v-list-item :key="index" three-line>
                                 <v-list-item-content>
@@ -58,7 +63,7 @@
                                     </v-list-item-title>
                                     <v-list-item-subtitle>
                                         {{ item.ds_logradouro }}
-                                        <v-row class="mb-n5">
+                                        <v-row v-if="item.co_numero" class="mb-n5">
                                             <v-col cols="4">
                                                 Número:
                                             </v-col>
@@ -66,7 +71,7 @@
                                                 {{ item.co_numero }}
                                             </v-col>
                                         </v-row>
-                                        <v-row class="mb-n5">
+                                        <v-row v-if="item.no_cidade" class="mb-n5">
                                             <v-col cols="4">
                                                 Cidade:
                                             </v-col>
@@ -74,7 +79,7 @@
                                                 {{ item.no_cidade }}
                                             </v-col>
                                         </v-row>
-                                        <v-row class="mb-n5">
+                                        <v-row v-if="item.no_bairro" class="mb-n5">
                                             <v-col cols="4">
                                                 Bairro:
                                             </v-col>
@@ -82,7 +87,7 @@
                                                 {{ item.no_bairro }}
                                             </v-col>
                                         </v-row>
-                                        <v-row>
+                                        <v-row v-if="item.sg_unidade_federativa">
                                             <v-col cols="4">
                                                 Estado:
                                             </v-col>
@@ -136,6 +141,7 @@
         VListItemContent,
         VListItemSubtitle,
         VListItemTitle,
+        VProgressLinear,
         VRow,
         VTabItem,
         VTabsItems,
@@ -159,6 +165,7 @@
             VListItemContent,
             VListItemSubtitle,
             VListItemTitle,
+            VProgressLinear,
             VRow,
             VTabItem,
             VTabsItems,
@@ -166,6 +173,7 @@
         data () {
             return {
                 tab: 'tab-telefone',
+                isLoading: this.isLoadingTelefone || this.isLoadingEmail || this.isLoadingEndereco,
                 telefones: [],
                 emails: [],
                 enderecos: [],
@@ -177,7 +185,7 @@
                 let idCliente = this.$route.params.id_cliente;
                 if (!this.emails.length) {
                     this.fetchAllEmail(idCliente).then(() => {
-                        this.emails = this.$store.getters['carteiraCliente/allEmail'](idCliente);
+                        this.emails = this.allEmail(idCliente);
                     });
                 }
             },
@@ -186,7 +194,7 @@
                 let idCliente = this.$route.params.id_cliente;
                 if (!this.enderecos.length) {
                     this.fetchAllEndereco(idCliente).then(() => {
-                        this.enderecos = this.$store.getters['carteiraCliente/allEndereco'](idCliente);
+                        this.enderecos = this.allEndereco(idCliente);
                     });
                 }
             },
@@ -195,7 +203,12 @@
                 fetchAllEmail: 'carteiraCliente/fetchAllEmail',
                 fetchAllEndereco: 'carteiraCliente/fetchAllEndereco'
             }),
+        },
+        computed: {
             ...mapGetters({
+                isLoadingTelefone: 'carteiraCliente/isLoadingTelefone',
+                isLoadingEmail: 'carteiraCliente/isLoadingEmail',
+                isLoadingEndereco: 'carteiraCliente/isLoadingEndereco',
                 allTelefone: 'carteiraCliente/allTelefone',
                 allEmail: 'carteiraCliente/allEmail',
                 allEndereco: 'carteiraCliente/allEndereco'
@@ -203,9 +216,12 @@
         },
         mounted() {
             let idCliente = this.$route.params.id_cliente;
-            this.fetchAllTelefone(idCliente).then(() =>{
-                this.telefones = this.$store.getters['carteiraCliente/allTelefone'](idCliente);
-            });
+            this.telefones = this.allTelefone(idCliente);
+            if (!this.cliente) {
+                this.fetchAllTelefone(idCliente).then(() => {
+                    this.telefones = this.allTelefone(idCliente);
+                });
+            }
         }
     }
 </script>

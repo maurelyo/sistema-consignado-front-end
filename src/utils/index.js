@@ -20,5 +20,4 @@ const getColor = (noAtendimentoSituacao) => {
     return color;
 };
 
-export { getMessage };
-export { getColor };
+export { getMessage, getColor };

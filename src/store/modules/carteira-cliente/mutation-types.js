@@ -1,6 +1,8 @@
 export const FETCH_ALL_SUCCESS                      = 'carteiraCliente.FETCH_ALL_SUCCESS';
 export const FETCH_ALL_LOADING                      = 'carteiraCliente.FETCH_ALL_LOADING';
 
+export const FETCH_SUCCESS                          = 'carteiraCliente.FETCH_SUCCESS';
+
 export const FETCH_ALL_TELEFONE_SUCCESS             = 'carteiraCliente.FETCH_ALL_TELEFONE_SUCCESS';
 export const FETCH_ALL_TELEFONE_LOADING             = 'carteiraCliente.FETCH_ALL_TELEFONE_LOADING';
 

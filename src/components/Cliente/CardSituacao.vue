@@ -72,6 +72,12 @@
             VListItemTitle,
             VRow,
         },
+        data() {
+            return {
+                item: 0,
+                ultimoAtendimento: false
+            }
+        },
         methods: {
             getColor: (noAtendimentoSituacao) => {
                 return getColor(noAtendimentoSituacao);
@@ -79,21 +85,21 @@
             ...mapActions({
                 fetchAllAtendimento: 'carteiraCliente/fetchAllAtendimento'
             }),
+        },
+        computed: {
             ...mapGetters({
                 getUltimoAtendimento: 'carteiraCliente/getUltimoAtendimento'
             }),
         },
-        data() {
-            return {
-                item: 0,
-                ultimoAtendimento: false
-            }
-        },
         mounted() {
             let idCliente = this.$route.params.id_cliente;
-            this.fetchAllAtendimento(idCliente).then(() => {
-                this.ultimoAtendimento = this.$store.getters['carteiraCliente/getUltimoAtendimento'](idCliente);
-            });
+            this.ultimoAtendimento = this.getUltimoAtendimento(idCliente);
+            if (!this.ultimoAtendimento) {
+                this.fetchAllAtendimento(idCliente).then(() => {
+                    this.ultimoAtendimento = this.getUltimoAtendimento(idCliente);
+                    console.log(this.ultimoAtendimento);
+                });
+            }
         }
     }
 </script>

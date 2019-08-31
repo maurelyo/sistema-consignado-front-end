@@ -1,8 +1,23 @@
 export default {
+    isLoading: (state) => {
+        return state.isLoading;
+    },
+    isLoadingTelefone: (state) => {
+        return state.isLoadingTelefone;
+    },
+    isLoadingEmail: (state) => {
+        return state.isLoadingEmail;
+    },
+    isLoadingEndereco: (state) => {
+        return state.isLoadingEndereco;
+    },
+    isLoadingAtendimento: (state) => {
+        return state.isLoadingAtendimento;
+    },
     all: (state) => {
         return state.lista[0][state.key] ? state.lista : [];
     },
-    getById: (state) => (id) => {
+    getClienteById: (state) => (id) => {
         return state.lista.find(registro => registro[state.key] === id)
     },
     allTelefone: (state) => (id) => {
@@ -23,6 +38,6 @@ export default {
     },
     getUltimoAtendimento: (state) => (id) => {
         let registro = state.lista.find(registro => registro[state.key] === id);
-        return registro && registro.atendimentos ? registro.atendimentos[0] : {}
+        return registro && registro.atendimentos ? registro.atendimentos[0] : null;
     }
 };

@@ -11,18 +11,23 @@ export default {
         key: 'id_cliente',
         lista: [
             {
-                "id_cliente": "",
-                "no_cliente": "",
-                "co_cpf": "",
-                "dt_nascimento": "",
-                "no_atendimento_situacao": "",
-                "in_encerra_atendimento": null,
-                "dt_alteracao": null,
-                "telefones": [],
-                "emails": [],
-                "enderecos": [],
-                "atendimentos": []
+                id_cliente: '',
+                no_cliente: '',
+                co_cpf: '',
+                dt_nascimento: '',
+                no_atendimento_situacao: '',
+                in_encerra_atendimento: null,
+                dt_alteracao: null,
+                telefones: [],
+                emails: [],
+                enderecos: [],
+                atendimentos: []
             },
-        ]
-    }
+        ],
+        isLoading: false,
+        isLoadingTelefone: false,
+        isLoadingEmail: false,
+        isLoadingEndereco: false,
+        isLoadingAtendimento: false,
+    },
 };

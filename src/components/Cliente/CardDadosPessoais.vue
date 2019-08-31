@@ -1,7 +1,12 @@
 <template>
     <v-card class="cliente-card-dados-pessoais-wrapper"
             color="primary"
-            dark>
+            dark v-if="cliente">
+        <v-progress-linear
+                indeterminate
+                color="yellow darken-2"
+                v-if="isLoading"
+        ></v-progress-linear>
         <v-card-title class="text-uppercase">Cliente</v-card-title>
         <v-row class="mt-n10">
             <v-col align="right">
@@ -19,10 +24,12 @@
                 </v-col>
             </v-row>
             <v-divider></v-divider>
-            <v-row class="mb-n5">
+            <v-row class="mb-n5" v-if="cliente.dt_nascimento">
                 <v-col cols="12" class="f500">
                     Data de nascimento:
-                    <span class="font-weight-black">{{ cliente.dt_nascimento | moment('DD/MM/YYYY') }}</span>
+                    <span class="font-weight-black">
+                        {{ cliente.dt_nascimento | moment('DD/MM/YYYY') }}
+                    </span>
                 </v-col>
             </v-row>
             <v-row>
@@ -35,47 +42,59 @@
 </template>
 
 <script>
-    import {VAvatar, VCard, VCardText, VCardTitle, VCol, VContainer, VDivider, VIcon, VRow,} from 'vuetify/lib';
-    import {mapGetters, mapActions} from 'vuex'
+    import {
+        VAvatar,
+        VCard,
+        VCardText,
+        VCardTitle,
+        VCol,
+        VContainer,
+        VDivider,
+        VIcon,
+        VProgressLinear,
+        VRow,
+    } from 'vuetify/lib';
+    import {mapActions, mapGetters} from 'vuex'
     import './CardDadosPessoais.scss';
 
     export default {
         name: "cliente-card-dados-pessoais",
         components: {
-            VAvatar, VCard, VCardText, VCardTitle, VCol, VContainer, VDivider, VIcon, VRow,
+            VAvatar,
+            VCard,
+            VCardText,
+            VCardTitle,
+            VCol,
+            VContainer,
+            VDivider,
+            VIcon,
+            VProgressLinear,
+            VRow,
         },
         methods: {
-            getColor (noSituacaoSolicitacao) {
-                let color = '';
-                switch (noSituacaoSolicitacao.toLowerCase()) {
-                    case 'fechado':
-                        color = 'green';
-                        break;
-                    case 'agendado':
-                        color = 'orange';
-                        break;
-                    default:
-                        color = 'red';
-                        break;
-                }
-                return color;
-            },
             ...mapActions({
-                fetchAll: 'carteiraCliente/fetchAll'
+                fetchCliente: 'carteiraCliente/fetchCliente'
             }),
+        },
+        computed: {
             ...mapGetters({
-                getById: 'carteiraCliente/getById'
+                isLoading: 'carteiraCliente/isLoading',
+                getClienteById: 'carteiraCliente/getClienteById'
             }),
         },
         data () {
             return {
-                cliente: {}
+                cliente: null,
             }
         },
         mounted() {
-            this.fetchAll().then(() => {
-                this.cliente = this.$store.getters['carteiraCliente/getById'](this.$route.params.id_cliente);
-            });
+            let idCliente = this.$route.params.id_cliente;
+            this.cliente = this.getClienteById(idCliente);
+            if (!this.cliente) {
+                this.fetchCliente(idCliente).then(() => {
+                    this.cliente = this.getClienteById(idCliente);
+                });
+            }
         }
     }
 </script>

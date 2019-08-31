@@ -1,6 +1,37 @@
 import * as types from './mutation-types'
 
 export default {
+    [types.FETCH_ALL_LOADING] (state, isLoading) {
+        state.isLoading = isLoading;
+    },
+    [types.FETCH_ALL_TELEFONE_LOADING] (state, isLoading) {
+        state.isLoadingTelefone = isLoading;
+    },
+    [types.FETCH_ALL_EMAIL_LOADING] (state, isLoading) {
+        state.isLoadingEmail = isLoading;
+    },
+    [types.FETCH_ALL_ENDERECO_LOADING] (state, isLoading) {
+        state.isLoadingEndereco = isLoading;
+    },
+    [types.FETCH_ALL_ATENDIMENTO_LOADING] (state, isLoading) {
+        state.isLoadingAtendimento = isLoading;
+    },
+    [types.FETCH_SUCCESS](state, cliente) {
+        let itemOnList = state.lista.find(registro => registro[state.key] === cliente.id_cliente);
+        if (itemOnList) {
+            state.lista = state.lista.map((registro) => {
+                if (registro[state.key] === cliente.id_cliente) {
+                    return {
+                        ...registro,
+                        ...cliente
+                    }
+                }
+                return registro;
+            });
+            return;
+        }
+        state.lista.push(cliente);
+    },
     [types.FETCH_ALL_SUCCESS] (state, lista) {
         state.lista = lista;
     },

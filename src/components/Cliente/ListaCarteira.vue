@@ -23,8 +23,8 @@
                 item-key="id_cliente"
         >
             <template v-slot:item.no_atendimento_situacao="{ item }">
-                <v-chip :color="getColor(item.no_atendimento_situacao)" dark>
-                    {{ item.no_atendimento_situacao ? item.no_atendimento_situacao : 'Sem atendimento' }}
+                <v-chip :color="getColor(item.no_atendimento_situacao)" dark class="text-uppercase">
+                    {{ item.no_atendimento_situacao ? item.no_atendimento_situacao : 'S/ atendimento' }}
                 </v-chip>
             </template>
             <template v-slot:item.action="{ item }">
@@ -66,7 +66,7 @@
                 return getColor(noAtendimentoSituacao);
             },
             ...mapActions({
-                fetchAll: 'carteiraCliente/fetchAll'
+                fetchAllCliente: 'carteiraCliente/fetchAllCliente'
             }),
             ...mapGetters({
                 all: 'carteiraCliente/all'
@@ -103,7 +103,7 @@
             }
         },
         mounted () {
-            this.fetchAll()
+            this.fetchAllCliente()
         }
     }
 </script>
