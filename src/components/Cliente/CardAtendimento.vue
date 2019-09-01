@@ -13,7 +13,9 @@
                 <v-tab-item value="tab-atendimento" key="tab-atendimento">
                     <v-row class="ma-5">
                         <v-col align="center">
-                            <v-btn outlined icon-left color="tertiary">
+                            <dialog-cadastrar :isDialogOpen="isDialogOpen"
+                                              :toogleDialog="toogleDialog"></dialog-cadastrar>
+                            <v-btn outlined icon-left color="tertiary" @click="toogleDialog">
                                 <v-icon>mdi-pencil</v-icon>
                                 Atender
                             </v-btn>
@@ -67,11 +69,13 @@
 <script>
     import {
         VAvatar,
-        VImg,
         VBtn,
         VCard,
+        VChip,
         VCol,
+        VDivider,
         VIcon,
+        VImg,
         VProgressLinear,
         VRow,
         VSimpleTable,
@@ -79,43 +83,44 @@
         VTabItem,
         VTabs,
         VTabsItems,
-        VChip,
-        VDivider,
     } from 'vuetify/lib'
     import './CardAtendimento.scss'
-    import {mapActions, mapGetters} from 'vuex'
+    import {mapGetters} from 'vuex'
+    import DialogCadastrar from '@/components/Atendimento/DialogCadastrar'
     import {getColor} from '@/utils'
 
     export default {
         name: "cliente-card-atendimento",
         components: {
-            VDivider,
-            VImg,
             VAvatar,
+            VBtn,
             VCard,
-            VRow,
             VChip,
             VCol,
-            VTabs,
-            VTab,
+            VDivider,
             VIcon,
-            VBtn,
-            VTabItem,
-            VSimpleTable,
-            VTabsItems,
+            VImg,
             VProgressLinear,
+            VRow,
+            VSimpleTable,
+            VTab,
+            VTabItem,
+            VTabs,
+            VTabsItems,
+            DialogCadastrar,
         },
         methods: {
             getColor: (noAtendimentoSituacao) => {
                 return getColor(noAtendimentoSituacao);
             },
-            ...mapActions({
-                fetchAllAtendimento: 'carteiraCliente/fetchAllAtendimento'
-            }),
+            toogleDialog: function () {
+                this.isDialogOpen = !this.isDialogOpen;
+            }
         },
         data () {
             return {
                 tab: 'tab-atendimento',
+                isDialogOpen: false,
                 cliente: null,
                 atendimentos: []
             }
