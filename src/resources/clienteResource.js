@@ -6,7 +6,7 @@ export default class baseResource {
     }
 
     fetch(id, query = {}) {
-        return axios.get(`${this.url + id}`, {params: query});
+        return axios.get(`${this.url}/${id}`, {params: query});
     }
 
     fetchAll(query = {}) {
@@ -18,11 +18,11 @@ export default class baseResource {
     }
 
     patch(id, data = {}, query = {}) {
-        return axios.patch(`${this.url + id}`, data, {params: query});
+        return axios.patch(`${this.url}/${id}`, data, {params: query});
     }
 
     put(id, data = {}, query = {}) {
-        return axios.put(`${this.url + id}`, data, {params: query});
+        return axios.put(`${this.url}/${id}`, data, {params: query});
     }
 
     remove(id, data = {}, query = {}) {
@@ -53,26 +53,26 @@ export default class baseResource {
     }
 
     fetchAllTelefone(id, query = {}) {
-        return axios.get(`${this.url + id}/telefone`, {params: query});
+        return axios.get(`${this.url}/${id}/telefone`, {params: query});
     }
 
     createTelefone(id, data = {}, query = {}) {
-        return axios.post(`${this.url + id}/telefone`, data, {params: query});
+        return axios.post(`${this.url}/${id}/telefone`, data, {params: query});
     }
 
     fetchAllEmail(id, query = {}) {
-        return axios.get(`${this.url + id}/email`, {params: query});
+        return axios.get(`${this.url}/${id}/email`, {params: query});
     }
 
     createEmail(id, data = {}, query = {}) {
-        return axios.post(`${this.url + id}/email`, data, {params: query});
+        return axios.post(`${this.url}/${id}/email`, data, {params: query});
     }
 
     fetchAllEndereco(id, query = {}) {
-        return axios.get(`${this.url + id}/endereco`, {params: query});
+        return axios.get(`${this.url}/${id}/endereco`, {params: query});
     }
 
     createEndereco(id, data = {}, query = {}) {
-        return axios.post(`${this.url + id}/endereco`, data, {params: query});
+        return axios.post(`${this.url}/${id}/endereco`, data, {params: query});
     }
 }

@@ -1,5 +1,10 @@
 <template>
     <v-card class="cliente-card-situacao-wrapper">
+        <v-progress-linear
+                indeterminate
+                color="primary"
+                v-if="isLoading"
+        ></v-progress-linear>
         <v-card-title class="text-uppercase f-black">Situação</v-card-title>
         <v-list class="mt-n5" shaped dense disabled>
             <v-list-item-group v-model="item"
@@ -28,7 +33,7 @@
             </v-row>
             <v-row class="mt-n5">
                 <v-col cols="12">
-                    Última atualização em {{ ultimoAtendimento.dt_alteracao | moment('DD/MM/YYYY [às] HH:MM')  }}
+                    Última atualização em {{ ultimoAtendimento.dt_alteracao | moment('DD/MM/YYYY [às] HH:MM') }}
                 </v-col>
             </v-row>
         </v-card-text>
@@ -53,9 +58,10 @@
         VListItemContent,
         VListItemGroup,
         VListItemTitle,
+        VProgressLinear,
         VRow,
     } from 'vuetify/lib'
-    import {mapActions, mapGetters} from 'vuex'
+    import {mapGetters} from 'vuex'
     import {getColor} from '@/utils'
 
     export default {
@@ -70,35 +76,30 @@
             VListItemContent,
             VListItemGroup,
             VListItemTitle,
+            VProgressLinear,
             VRow,
         },
         data() {
             return {
                 item: 0,
-                ultimoAtendimento: false
+                ultimoAtendimento: null,
             }
         },
         methods: {
             getColor: (noAtendimentoSituacao) => {
                 return getColor(noAtendimentoSituacao);
             },
-            ...mapActions({
-                fetchAllAtendimento: 'carteiraCliente/fetchAllAtendimento'
-            }),
         },
         computed: {
             ...mapGetters({
-                getUltimoAtendimento: 'carteiraCliente/getUltimoAtendimento'
+                all: 'carteiraCliente/all',
+                getUltimoAtendimento: 'carteiraCliente/getUltimoAtendimento',
+                isLoading: 'carteiraCliente/isLoadingAtendimento',
             }),
         },
-        mounted() {
-            let idCliente = this.$route.params.id_cliente;
-            this.ultimoAtendimento = this.getUltimoAtendimento(idCliente);
-            if (!this.ultimoAtendimento) {
-                this.fetchAllAtendimento(idCliente).then(() => {
-                    this.ultimoAtendimento = this.getUltimoAtendimento(idCliente);
-                    console.log(this.ultimoAtendimento);
-                });
+        watch: {
+            all() {
+                this.ultimoAtendimento = this.getUltimoAtendimento(this.$route.params.id_cliente);
             }
         }
     }

@@ -18,16 +18,13 @@
 </template>
 
 <script>
-    import {
-        VRow,
-        VCol,
-        VContainer,
-    } from 'vuetify/lib'
+    import {VCol, VContainer, VRow,} from 'vuetify/lib'
     import CardDadosPessoais from '@/components/Cliente/CardDadosPessoais';
     import CardContato from '@/components/Cliente/CardContato';
     import CardSituacao from '@/components/Cliente/CardSituacao';
     import CardAtendimento from '@/components/Cliente/CardAtendimento';
     import './DetalhamentoCliente.scss';
+    import {mapActions} from 'vuex'
 
     export default {
         name: "detalhamento-cliente",
@@ -39,6 +36,18 @@
             CardContato,
             CardSituacao,
             CardAtendimento,
+        },
+        methods: {
+            ...mapActions({
+                fetchAllAtendimento: 'carteiraCliente/fetchAllAtendimento',
+                fetchCliente: 'carteiraCliente/fetchCliente'
+            }),
+        },
+        created() {
+            let idCliente = this.$route.params.id_cliente;
+            this.fetchCliente(idCliente).then(() => {
+                this.fetchAllAtendimento(idCliente);
+            });
         }
     }
 </script>

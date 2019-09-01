@@ -6,10 +6,10 @@ export default class apoloResource {
     }
 
     fetchAllCarteira(query = {}) {
-        return axios.get(`${this.url}carteira`, {params: query});
+        return axios.get(`${this.url}/carteira`, {params: query});
     }
 
     fetchAllCarteiraCliente(id, query = {}) {
-        return axios.get(`${this.url}carteira/${id}/cliente`, {params: query});
+        return axios.get(`${this.url}/carteira/${id}/cliente`, {params: query});
     }
 }

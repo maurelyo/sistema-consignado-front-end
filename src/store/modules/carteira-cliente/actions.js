@@ -88,34 +88,6 @@ export default {
             });
             commit(types.FETCH_ALL_ATENDIMENTO_LOADING, false);
         }).catch(error => {
-            commit(types.FETCH_ALL_ATENDIMENTO_SUCCESS, {
-                idCliente,
-                lista: [{
-                    'id_atendimento': '32be6d90-c1f1-11e9-9589-379216d7899e',
-                    'id_cliente': '82d41800-be2b-11e9-a793-7fbcc45e94d1',
-                    'id_atendimento_situacao': 'fbc72cc0-c1ec-11e9-ab91-c726002c3afb',
-                    'no_atendimento_situacao': 'Agendado',
-                    'id_funcionario': 'e19eea80-be32-11e9-bf22-c72a951a0eaa',
-                    'no_funcionario': 'Marco Aurélyo Santos',
-                    'dt_atendimento': new Date(),
-                    'dt_retorno': new Date(),
-                    'ds_observacao': 'Observação alterada',
-                    'dt_alteracao': new Date(),
-                    'id_usuario': '2',
-                },{
-                    'id_atendimento': '32be6d90-c1f1-11e9-9589-379216d7899e',
-                    'id_cliente': '82d41800-be2b-11e9-a793-7fbcc45e94d1',
-                    'id_atendimento_situacao': 'fbc72cc0-c1ec-11e9-ab91-c726002c3afb',
-                    'no_atendimento_situacao': 'teste',
-                    'id_funcionario': 'e19eea80-be32-11e9-bf22-c72a951a0eaa',
-                    'no_funcionario': 'Marco Aurélyo Santos',
-                    'dt_atendimento': new Date(),
-                    'dt_retorno': new Date(),
-                    'ds_observacao': 'Observação alterada',
-                    'dt_alteracao': new Date(),
-                    'id_usuario': '2',
-                }]
-            });
             getMessage(error);
             commit(types.FETCH_ALL_ATENDIMENTO_LOADING, false);
         });

@@ -1,5 +1,10 @@
 <template>
     <v-card class="cliente-card-atendimento-wrapper">
+        <v-progress-linear
+                indeterminate
+                color="primary"
+                v-if="isLoading"
+        ></v-progress-linear>
             <v-tabs color="secondary" grow>
                 <v-tab>Atendimentos</v-tab>
                 <v-tab disabled>Histórico de Empréstimos Consignados</v-tab>
@@ -17,14 +22,39 @@
                     <v-simple-table>
                         <tbody>
                             <tr v-for="(item, index) in atendimentos" :key="index">
-                                <td>
-                                    {{ item.no_funcionario }}
+                                <td class="text-right">
+                                    <v-avatar
+                                            class="profile"
+                                            size="50">
+                                        <v-img src="@/assets/img/default-profile-icon-24.png"></v-img>
+                                    </v-avatar>
                                 </td>
                                 <td>
-                                    {{ item.ds_observacao }}
+                                    <p class="pt-3 mb-0" v-if="item.no_funcionario">{{ item.no_funcionario }}</p>
+                                    <p class="grey--text text--darken-3"
+                                       v-if="item.dt_atendimento">
+                                        {{ item.dt_atendimento | moment('HH:MM, DD/MM/YYYY') }}
+                                    </p>
                                 </td>
                                 <td>
-                                    {{ item.no_atendimento_situacao }}
+                                    <v-row>
+                                        <v-divider class="ml-n10" vertical></v-divider>
+                                        <v-col>
+                                            <p class="pt-3 mb-0 f500"
+                                               v-if="item.dt_retorno">
+                                                Retornar {{ item.dt_retorno | moment('LL [às] HH:MM') }}
+                                            </p>
+                                            <p v-if="item.ds_observacao">{{ item.ds_observacao }}</p>
+                                            <p v-if="!item.ds_observacao" class="font-italic">Sem observações.</p>
+
+                                        </v-col>
+                                    </v-row>
+                                </td>
+                                <td>
+                                    <v-chip :color="getColor(item.no_atendimento_situacao)" dark
+                                            class="text-uppercase">
+                                        {{ item.no_atendimento_situacao }}
+                                    </v-chip>
                                 </td>
                             </tr>
                         </tbody>
@@ -36,25 +66,35 @@
 
 <script>
     import {
-        VCard,
-        VRow,
-        VCol,
-        VTabs,
-        VTab,
-        VIcon,
+        VAvatar,
+        VImg,
         VBtn,
-        VTabItem,
+        VCard,
+        VCol,
+        VIcon,
+        VProgressLinear,
+        VRow,
         VSimpleTable,
+        VTab,
+        VTabItem,
+        VTabs,
         VTabsItems,
+        VChip,
+        VDivider,
     } from 'vuetify/lib'
     import './CardAtendimento.scss'
     import {mapActions, mapGetters} from 'vuex'
+    import {getColor} from '@/utils'
 
     export default {
         name: "cliente-card-atendimento",
         components: {
+            VDivider,
+            VImg,
+            VAvatar,
             VCard,
             VRow,
+            VChip,
             VCol,
             VTabs,
             VTab,
@@ -63,29 +103,38 @@
             VTabItem,
             VSimpleTable,
             VTabsItems,
-        },
-        data () {
-            return {
-                tab: 'tab-atendimento',
-                atendimentos: [],
-            }
+            VProgressLinear,
         },
         methods: {
+            getColor: (noAtendimentoSituacao) => {
+                return getColor(noAtendimentoSituacao);
+            },
             ...mapActions({
                 fetchAllAtendimento: 'carteiraCliente/fetchAllAtendimento'
             }),
         },
+        data () {
+            return {
+                tab: 'tab-atendimento',
+                cliente: null,
+                atendimentos: []
+            }
+        },
         computed: {
             ...mapGetters({
+                all: 'carteiraCliente/all',
+                allAtendimento: 'carteiraCliente/allAtendimento',
                 isLoading: 'carteiraCliente/isLoadingAtendimento',
-                allAtendimento: 'carteiraCliente/allAtendimento'
+                getClienteById: 'carteiraCliente/getClienteById',
             }),
         },
-        created() {
-            let idCliente = this.$route.params.id_cliente;
-            this.fetchAllAtendimento(idCliente).then(() => {
-                this.atendimentos = this.allAtendimento(idCliente);
-            });
+        watch: {
+            all() {
+                this.cliente = this.getClienteById(this.$route.params.id_cliente);
+            },
+            cliente() {
+                this.atendimentos = this.allAtendimento(this.$route.params.id_cliente);
+            }
         }
     }
 </script>

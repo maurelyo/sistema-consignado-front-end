@@ -11,9 +11,21 @@ import 'roboto-fontface/css/roboto/roboto-fontface.css'
 import '@mdi/font/css/materialdesignicons.css'
 
 Vue.config.productionTip = false;
-Vue.use(require('vue-moment'));
+
+/*
+ * Configure cookies
+ */
 Vue.use(VueCookies);
 VueCookies.config('1d');
+
+/*
+ * Configure moment
+ */
+const moment = require('moment');
+require('moment/locale/pt');
+Vue.use(require('vue-moment'), {
+  moment
+});
 
 new Vue({
   router,

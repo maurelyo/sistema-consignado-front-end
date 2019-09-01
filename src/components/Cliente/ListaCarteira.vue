@@ -32,7 +32,6 @@
                     <template v-slot:activator="{ on }">
                         <router-link :to="{ name: 'detalhar-cliente', params: { id_cliente: item.id_cliente } }"
                                      v-slot="{ href, route, navigate, isActive, isExactActive }">
-
                             <v-btn :href="href" @click="navigate" link icon color="grey darken-1" v-on="on">
                                 <v-icon>mdi-account-card-details-outline</v-icon>
                             </v-btn>

@@ -8,19 +8,19 @@ const instances = {};
 
 const appResources = {
     apolo: () => {
-        return new apoloResource(`${endpoints.resources.api}apolo/`);
+        return new apoloResource(`${endpoints.resources.api}apolo`);
     },
     cliente: () => {
-        return new clienteResource(`${endpoints.resources.api}cliente/`);
+        return new clienteResource(`${endpoints.resources.api}cliente`);
     },
     atendimento: () => {
-        return new baseResource(`${endpoints.resources.api}atendimento/`);
+        return new baseResource(`${endpoints.resources.api}atendimento`);
     },
     'atendimento-situacao': () => {
-        return new baseResource(`${endpoints.resources.api}atendimento-situacao/`);
+        return new baseResource(`${endpoints.resources.api}atendimento-situacao`);
     },
     funcionario: () => {
-        return new baseResource(`${endpoints.resources.api}funcionario/`);
+        return new baseResource(`${endpoints.resources.api}funcionario`);
     },
 };
 

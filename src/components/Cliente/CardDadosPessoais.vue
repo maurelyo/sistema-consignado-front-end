@@ -79,7 +79,8 @@
         computed: {
             ...mapGetters({
                 isLoading: 'carteiraCliente/isLoading',
-                getClienteById: 'carteiraCliente/getClienteById'
+                getClienteById: 'carteiraCliente/getClienteById',
+                all: 'carteiraCliente/all'
             }),
         },
         data () {
@@ -87,13 +88,9 @@
                 cliente: null,
             }
         },
-        mounted() {
-            let idCliente = this.$route.params.id_cliente;
-            this.cliente = this.getClienteById(idCliente);
-            if (!this.cliente) {
-                this.fetchCliente(idCliente).then(() => {
-                    this.cliente = this.getClienteById(idCliente);
-                });
+        watch: {
+            all() {
+                this.cliente = this.getClienteById(this.$route.params.id_cliente);
             }
         }
     }
