@@ -16,23 +16,27 @@
                         <v-spacer></v-spacer>a
                     </v-toolbar>
                     <v-card-text>
-                        <v-form>
+                        <v-form @submit="submit">
                             <v-text-field
                                     label="E-mail"
-                                    name="login"
+                                    name="email"
+                                    v-model="email"
                                     prepend-icon="mdi-account"
-                                    type="text"
+                                    type="email"
+                                    :rules="[rules.required, rules.email]"
                                     required
                             ></v-text-field>
                             <v-text-field
                                     id="password"
                                     label="Senha"
+                                    v-model="password"
                                     name="password"
                                     prepend-icon="mdi-lock"
                                     type="password"
+                                    :rules="[rules.required]"
                                     required
                             ></v-text-field>
-                            <v-btn depressed block class="botao-prosseguir">Prosseguir</v-btn>
+                            <v-btn depressed block class="botao-prosseguir mt-5" type="submit">Prosseguir</v-btn>
                         </v-form>
                     </v-card-text>
                     <v-card-actions class="pa-5">
@@ -54,54 +58,52 @@
         VCard,
         VCardActions,
         VCardText,
-        VCardTitle,
-        VChip,
+        VCol,
         VContainer,
-        VContent,
-        VDataTable,
-        VFlex,
         VForm,
-        VIcon,
-        VLayout,
+        VRow,
         VSpacer,
         VTextField,
         VToolbar,
-        VToolbarItems,
         VToolbarTitle,
-        VTooltip,
-        VRow,
-        VCol,
     } from 'vuetify/lib'
     import './Login.scss';
 
     export default {
         name: 'login',
         components: {
-            VRow,
-            VCol,
             VBtn,
             VCard,
             VCardActions,
             VCardText,
-            VCardTitle,
-            VChip,
+            VCol,
             VContainer,
-            VContent,
-            VDataTable,
-            VFlex,
             VForm,
-            VIcon,
-            VLayout,
+            VRow,
             VSpacer,
             VTextField,
             VToolbar,
-            VToolbarItems,
             VToolbarTitle,
-            VTooltip,
         },
-        methods: {},
+        methods: {
+            submit(e) {
+                e.preventDefault();
+                console.log(this.email);
+                console.log(this.password);
+            }
+        },
         data() {
-            return {}
+            return {
+                email: '',
+                password: '',
+                rules: {
+                    required: value => !!value || 'Obrigatório.',
+                    email: value => {
+                        const pattern = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+                        return pattern.test(value) || 'E-mail inválido.'
+                    },
+                },
+            }
         },
         mounted() {
         }
