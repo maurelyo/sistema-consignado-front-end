@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import Home from './views/Home.vue'
+import Login from '@/plugins/auth/Login'
 import CarteiraCliente from '@/views/CarteiraCliente'
 import DetalhamentoCliente from '@/views/DetalhamentoCliente'
 
@@ -11,10 +12,16 @@ const router = new Router({
   base: process.env.BASE_URL,
   routes: [
     {
+      path: '/login',
+      name: 'login',
+      component: Login,
+      hasPermission: false
+    },
+    {
       path: '/',
       name: 'home',
       component: Home,
-      redirect: {name: 'carteira-cliente'},
+      redirect: {name: 'login'},
       hasPermission: false
     },
     {

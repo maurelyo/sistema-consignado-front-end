@@ -1,6 +1,6 @@
 <template>
     <v-app>
-        <v-app-bar app>
+        <v-app-bar app v-if="isAuthenticated">
             <v-app-bar-nav-icon @click="drawer = !drawer" color="grey"></v-app-bar-nav-icon>
             <v-btn fab depressed dark color="grey" small>
                 <v-icon>mdi-magnify</v-icon>
@@ -21,6 +21,7 @@
             </v-btn>
         </v-app-bar>
         <v-navigation-drawer app
+                             v-if="isAuthenticated"
                              v-model="drawer">
             <v-list-item>
                 <v-list-item-content>
@@ -143,9 +144,14 @@
                 return route && route.hasPermission;
             });
             return {
-                drawer: true,
-                itemsMenu
+                drawer: false,
+                isAuthenticated: false,
+                itemsMenu,
             }
+        },
+        beforeCreate() {
+            // this.drawer = true;
+            console.log(123);
         }
     }
 </script>
