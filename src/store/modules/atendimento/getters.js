@@ -6,8 +6,9 @@ export default {
         return state.isLoadingSituacao;
     },
     allSituacao: (state) => {
-        return state.listaSituacao.map(registro => {
-            return {value: registro.id_atendimento_situacao, text: registro.no_atendimento_situacao}
-        });
+        return state.listaSituacao;
+    },
+    getConstNoSituacaoAgendado: (state) => {
+        return state.constantes.NO_ATENDIMENTO_SITUACAO_AGENDADO;
     },
 };

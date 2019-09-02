@@ -20,5 +20,8 @@ export default {
         listaSituacao: [],
         isLoading: false,
         isLoadingSituacao: false,
+        constantes: {
+            NO_ATENDIMENTO_SITUACAO_AGENDADO: 'agendado'
+        }
     },
 };

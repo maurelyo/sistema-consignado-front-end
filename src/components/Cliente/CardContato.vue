@@ -28,7 +28,7 @@
                     <v-divider v-if="telefones.length"></v-divider>
                     <v-row>
                         <v-col align="center">
-                            <v-btn depressed text icon-left color="tertiary">
+                            <v-btn depressed text icon-left color="tertiary" disabled>
                                 <v-icon>mdi-plus-circle</v-icon>
                                 Adicionar
                             </v-btn>

@@ -6,12 +6,12 @@ const atendimentoResource = get('atendimento');
 const atendimentoSituacaoResource = get('atendimento-situacao');
 
 export default {
-    create({dispatch, commit}, objParams) {
+    create({commit, dispatch}, objParams) {
         commit(types.CREATE_LOADING, true);
         return atendimentoResource.create(objParams).then(response => {
             commit(types.CREATE_LOADING, false);
             commit(types.CREATE_SUCCESS, response.data.data);
-            dispatch('clientecarteira/fetchAllAtendimento')
+            dispatch('carteiraCliente/fetchAllAtendimento', objParams.id_cliente, {root: true});
         }).catch(error => {
             getMessage(error);
             commit(types.CREATE_LOADING, false);

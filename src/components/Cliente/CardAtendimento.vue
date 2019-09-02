@@ -135,11 +135,10 @@
         },
         watch: {
             all() {
-                this.cliente = this.getClienteById(this.$route.params.id_cliente);
+                let idCliente = this.$route.params.id_cliente;
+                this.cliente = this.getClienteById(idCliente);
+                this.atendimentos = this.allAtendimento(idCliente);
             },
-            cliente() {
-                this.atendimentos = this.allAtendimento(this.$route.params.id_cliente);
-            }
         }
     }
 </script>
