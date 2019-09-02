@@ -1,4 +1,4 @@
-const resources = {
+export default {
     "default": {},
     "local": {
         "commonPrefix": ".lience.local",
@@ -22,5 +22,3 @@ const resources = {
         }
     },
 };
-
-export default resources[process.env.NODE_ENV];
