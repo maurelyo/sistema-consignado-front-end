@@ -13,7 +13,6 @@
                             flat
                     >
                         <v-toolbar-title>Bem-vindo</v-toolbar-title>
-                        <v-spacer></v-spacer>a
                     </v-toolbar>
                     <v-card-text>
                         <v-form @submit="submit">
