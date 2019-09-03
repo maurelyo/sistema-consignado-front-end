@@ -4,6 +4,8 @@ import Home from './views/Home.vue'
 import Login from '@/plugins/auth/Login'
 import CarteiraCliente from '@/views/CarteiraCliente'
 import DetalhamentoCliente from '@/views/DetalhamentoCliente'
+import {userFactory} from "./plugins/auth";
+// import userFactory from "./plugins/auth/userFactory";
 
 Vue.use(Router);
 
@@ -21,7 +23,13 @@ const router = new Router({
       path: '/',
       name: 'home',
       component: Home,
-      redirect: {name: 'login'},
+      redirect() {
+        if (userFactory().token) {
+          return {name: 'carteira-cliente'}
+        } else {
+          return {name: 'login'}
+        }
+      },
       hasPermission: false
     },
     {

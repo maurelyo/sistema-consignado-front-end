@@ -15,7 +15,7 @@
                         <v-toolbar-title>Bem-vindo</v-toolbar-title>
                     </v-toolbar>
                     <v-card-text>
-                        <v-form @submit="submit">
+                        <v-form ref="form" v-model="valid" @submit="submit">
                             <v-text-field
                                     label="E-mail"
                                     name="email"
@@ -35,7 +35,7 @@
                                     :rules="[rules.required]"
                                     required
                             ></v-text-field>
-                            <v-btn depressed block class="botao-prosseguir mt-5" type="submit">Prosseguir</v-btn>
+                            <v-btn type="submit" depressed block class="botao-prosseguir mt-5">Prosseguir</v-btn>
                         </v-form>
                     </v-card-text>
                     <v-card-actions class="pa-5">
@@ -61,12 +61,16 @@
         VContainer,
         VForm,
         VRow,
-        VSpacer,
         VTextField,
         VToolbar,
         VToolbarTitle,
     } from 'vuetify/lib'
-    import './Login.scss';
+    import './Login.scss'
+    import axios from 'axios'
+    import {mapActions} from 'vuex'
+    import {resources} from '@/endpoints.env'
+    import {getMessage} from '@/utils'
+    import {userFactory} from "@/plugins/auth";
 
     export default {
         name: 'login',
@@ -79,7 +83,6 @@
             VContainer,
             VForm,
             VRow,
-            VSpacer,
             VTextField,
             VToolbar,
             VToolbarTitle,
@@ -87,12 +90,35 @@
         methods: {
             submit(e) {
                 e.preventDefault();
-                console.log(this.email);
-                console.log(this.password);
-            }
+                if (this.$refs.form.validate()) {
+                    let objParams = {
+                        email: this.email,
+                        password: this.password,
+                    };
+                    this.create(objParams).then(response => {
+                        userFactory().setToken(response.data.token);
+                        this.$router.push('/');
+                    }).catch(error => {
+                        this.addToast({
+                            text: getMessage(error),
+                            color: 'error',
+                        });
+                    });
+                }
+            },
+            create(data = {}) {
+                return axios.post(
+                    resources().resources.api + 'login',
+                    data
+                );
+            },
+            ...mapActions({
+                addToast: 'toast/addToast',
+            }),
         },
         data() {
             return {
+                valid: true,
                 email: '',
                 password: '',
                 rules: {

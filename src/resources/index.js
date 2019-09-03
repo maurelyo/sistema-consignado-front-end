@@ -1,26 +1,26 @@
 import baseResource from './baseResource';
 import apoloResource from './apoloResource';
 import clienteResource from './clienteResource';
-
-import endpoints from '@/endpoints.env';
+import {resources} from '@/endpoints.env';
 
 const instances = {};
+const endpoints = resources().resources;
 
 const appResources = {
     apolo: () => {
-        return new apoloResource(`${endpoints.resources.api}apolo`);
+        return new apoloResource(`${endpoints.api}apolo`);
     },
     cliente: () => {
-        return new clienteResource(`${endpoints.resources.api}cliente`);
+        return new clienteResource(`${endpoints.api}cliente`);
     },
     atendimento: () => {
-        return new baseResource(`${endpoints.resources.api}atendimento`);
+        return new baseResource(`${endpoints.api}atendimento`);
     },
     'atendimento-situacao': () => {
-        return new baseResource(`${endpoints.resources.api}atendimento-situacao`);
+        return new baseResource(`${endpoints.api}atendimento-situacao`);
     },
     funcionario: () => {
-        return new baseResource(`${endpoints.resources.api}funcionario`);
+        return new baseResource(`${endpoints.api}funcionario`);
     },
 };
 

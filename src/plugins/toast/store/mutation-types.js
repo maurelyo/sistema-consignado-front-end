@@ -1,0 +1,1 @@
+export const CREATE_TOAST_SUCCESS                      = 'toast.CREATE_TOAST_SUCCESS';

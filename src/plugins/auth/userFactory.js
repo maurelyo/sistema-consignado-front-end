@@ -25,6 +25,9 @@ export default function userFactory() {
         },
         setCarteira: (idCarteira) => {
             cookies.set('LIENCE_CARTEIRA', idCarteira)
+        },
+        setToken: (strToken) => {
+            cookies.set('LIENCE_AT', 'Bearer ' + strToken)
         }
     };
 }

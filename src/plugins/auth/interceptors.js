@@ -1,12 +1,12 @@
 import url from 'url';
 import userFactory from './userFactory';
-import resources from '@/endpoints.env';
+import {resources} from '@/endpoints.env';
 
 /**
  * Endpoints utilizados nos sistemas
  * @type {resources}
  */
-const endpoints = resources.resources,
+const endpoints = resources().resources,
 
     /**
      * Lista de subdomínios aceitos dentro de *.lience.com.br
@@ -94,13 +94,11 @@ export function responseErrorInterceptor(error) {
                     break;
 
                 case 403:
-                    // nothing
+                    user.logout();
+                    window.location.href = window.location.origin + '/login';
                     break;
 
                 case 428:
-                    if (window.location.href.indexOf(endpoints.cordilheira + 'alterar-senha') === -1) {
-                        window.location.href = endpoints.cordilheira + 'alterar-senha?redirectUrl=' + encodeURIComponent(window.location.href);
-                    }
                     break;
             }
         }

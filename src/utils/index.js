@@ -1,8 +1,9 @@
 const getMessage = (error, defaultMessage = 'Ops! Algo saiu errado') => {
-    if (error && error.detail) {
-        defaultMessage = error.detail;
+    if (error && error.response && error.response.data && error.response.data.detail) {
+        defaultMessage = error.response.data.detail;
     }
-    console.error(defaultMessage);
+    return defaultMessage;
+    // console.error(defaultMessage);
 };
 
 const getColor = (noAtendimentoSituacao) => {

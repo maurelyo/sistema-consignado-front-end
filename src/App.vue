@@ -83,6 +83,7 @@
                 <router-view></router-view>
             </transition>
         </v-content>
+        <toast></toast>
     </v-app>
 </template>
 
@@ -109,6 +110,8 @@
         VNavigationDrawer,
         VRow,
     } from 'vuetify/lib';
+    import {userFactory} from '@/plugins/auth'
+    import Toast from '@/plugins/toast/Toast'
 
     export default {
         components: {
@@ -132,6 +135,7 @@
             VListItemTitle,
             VNavigationDrawer,
             VRow,
+            Toast,
         },
         data() {
             let itemsMenu = [
@@ -144,14 +148,15 @@
                 return route && route.hasPermission;
             });
             return {
-                drawer: false,
+                drawer: true,
                 isAuthenticated: false,
                 itemsMenu,
             }
         },
         beforeCreate() {
-            // this.drawer = true;
-            console.log(123);
-        }
+            if (!userFactory().token && this.$route.name !== 'login') {
+                this.$router.push('/login');
+            }
+        },
     }
 </script>
