@@ -1,8 +1,8 @@
 import Vue from 'vue'
 import Router from 'vue-router'
-import Home from './views/Home.vue'
 import Login from '@/plugins/auth/Login'
-import CarteiraCliente from '@/views/CarteiraCliente'
+import ListaCarteiraCliente from '@/views/ListaCarteiraCliente'
+import ListaFuncionario from '@/views/ListaFuncionario'
 import DetalhamentoCliente from '@/views/DetalhamentoCliente'
 import {userFactory} from "@/plugins/auth";
 
@@ -21,7 +21,6 @@ const router = new Router({
     {
       path: '/',
       name: 'home',
-      component: Home,
       redirect: () => {
         return userFactory().token ? {name: 'carteira-cliente'} : {name: 'login'}
       },
@@ -30,7 +29,7 @@ const router = new Router({
     {
       path: '/cliente',
       name: 'carteira-cliente',
-      component: CarteiraCliente,
+      component: ListaCarteiraCliente,
       hasPermission: false
     },
     {
@@ -42,7 +41,7 @@ const router = new Router({
     {
       path: '/funcionarios',
       name: 'funcionarios',
-      component: Home,
+      component: ListaFuncionario,
       hasPermission: false,
       props: (route) => ({ query2: route.query.q })
       // https://router.vuejs.org/guide/essentials/passing-props.html#object-mode
@@ -59,7 +58,7 @@ const router = new Router({
 });
 
 router.options.routes.forEach((value) => {
-  if (value.name === 'carteira-cliente') {
+  if (value.name === 'carteira-cliente' || value.name === 'funcionarios') {
     value.hasPermission = true;
   }
 });

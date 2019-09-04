@@ -1,5 +1,5 @@
 <template>
-    <div class="lista-carteira-wrapper">
+    <div class="listagem-carteira-wrapper">
         <v-card-title>
             Carteira de Clientes
             <div class="flex-grow-1"></div>
@@ -50,7 +50,7 @@
     import {getColor} from '@/utils'
 
     export default {
-        name: 'lista-carteira',
+        name: 'listagem-carteira',
         components: {
             VCardTitle,
             VTextField,

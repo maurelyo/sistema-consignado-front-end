@@ -1,8 +1,8 @@
 <template>
-    <v-container class="carteira-cliente-wrapper">
+    <v-container class="lista-funcionario-wrapper">
         <v-row>
             <v-col>
-                <lista-carteira></lista-carteira>
+                <listagem></listagem>
             </v-col>
         </v-row>
     </v-container>
@@ -14,13 +14,12 @@
         VCol,
         VContainer,
     } from 'vuetify/lib'
-    import ListaCarteira from '@/components/Cliente/ListaCarteira';
-    import './CarteiraCliente.scss';
+    import Listagem from '@/components/Funcionario/Listagem';
 
     export default {
-        name: "carteira-cliente",
+        name: "lista-funcionario",
         components: {
-            ListaCarteira,
+            Listagem,
             VRow,
             VCol,
             VContainer,
