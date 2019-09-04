@@ -30,7 +30,10 @@ const router = new Router({
       path: '/cliente',
       name: 'carteira-cliente',
       component: ListaCarteiraCliente,
-      hasPermission: false
+      acl: [
+        'Funcionario\\Controller::index',
+        'Funcionario\\Controller::show',
+      ]
     },
     {
       path: '/cliente/:id_cliente',

@@ -176,3 +176,23 @@
         }
     }
 </script>
+
+<!--import routes from './router';-->
+
+<!--<AclLoader sistema="Arcos">-->
+    <!--{ this.state.isArcosAdminUser === true &&-->
+    <!--<Route-->
+            <!--render={({location}) => (-->
+    <!--<MreLayout-->
+            <!--title={<LayoutTitle icone="group_work" nomeSistema="Arcos Admin"/>}-->
+    <!--actions={<LayoutActions/>}-->
+    <!--menu={MenuStyle(this.menu)}-->
+    <!--footer={<LayoutFooter/>}-->
+    <!--&gt;-->
+    <!--<RenderRoutes routes={routes}/>-->
+        <!--<MreToast/>-->
+        <!--</MreLayout>-->
+        <!--)}-->
+        <!--/>-->
+        <!--}-->
+<!--</AclLoader>-->
