@@ -1,10 +1,10 @@
 import baseResource from './baseResource';
 import apoloResource from './apoloResource';
 import clienteResource from './clienteResource';
-import {resources} from '@/endpoints.env';
+import {resources} from '@/plugins/config';
 
 const instances = {};
-const endpoints = resources().resources;
+const endpoints = resources;
 
 const appResources = {
     apolo: () => {

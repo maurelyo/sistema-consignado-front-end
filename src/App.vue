@@ -2,23 +2,29 @@
     <v-app>
         <v-app-bar app v-if="isAuthenticated">
             <v-app-bar-nav-icon @click="drawer = !drawer" color="grey"></v-app-bar-nav-icon>
-            <v-btn fab depressed dark color="grey" small>
-                <v-icon>mdi-magnify</v-icon>
-            </v-btn>
+<!--            <v-btn fab depressed dark color="grey" small>-->
+<!--                <v-icon>mdi-magnify</v-icon>-->
+<!--            </v-btn>-->
             <div class="flex-grow-1"></div>
-            <v-badge
-                    overlap
-                    color="accent"
-                    class="align-self-center badge-new-notification"
-            >
-                <template v-slot:badge>&nbsp;</template>
-                <v-btn icon color="grey">
-                    <v-icon>mdi-bell-outline</v-icon>
-                </v-btn>
-            </v-badge>
-            <v-btn icon color="grey">
-                <v-icon>mdi-power</v-icon>
-            </v-btn>
+<!--            <v-badge-->
+<!--                    overlap-->
+<!--                    color="accent"-->
+<!--                    class="align-self-center badge-new-notification"-->
+<!--            >-->
+<!--                <template v-slot:badge>&nbsp;</template>-->
+<!--                <v-btn icon color="grey">-->
+<!--                    <v-icon>mdi-bell-outline</v-icon>-->
+<!--                </v-btn>-->
+<!--            </v-badge>-->
+
+            <v-tooltip bottom>
+                <template v-slot:activator="{ on }">
+                    <v-btn icon color="grey" @click="logout" v-on="on">
+                        <v-icon>mdi-power</v-icon>
+                    </v-btn>
+                </template>
+                <span>Sair com segurança</span>
+            </v-tooltip>
         </v-app-bar>
         <v-navigation-drawer app
                              v-if="isAuthenticated"
@@ -109,6 +115,7 @@
         VListItemTitle,
         VNavigationDrawer,
         VRow,
+        VTooltip,
     } from 'vuetify/lib';
     import {userFactory} from '@/plugins/auth'
     import Toast from '@/plugins/toast/Toast'
@@ -136,6 +143,7 @@
             VNavigationDrawer,
             VRow,
             Toast,
+            VTooltip,
         },
         data() {
             let itemsMenu = [
@@ -153,10 +161,18 @@
                 itemsMenu,
             }
         },
+        methods: {
+            logout: () => {
+                userFactory().logout()
+            }
+        },
         beforeCreate() {
             if (!userFactory().token && this.$route.name !== 'login') {
                 this.$router.push('/login');
             }
         },
+        mounted() {
+            this.isAuthenticated = !!userFactory().token;
+        }
     }
 </script>

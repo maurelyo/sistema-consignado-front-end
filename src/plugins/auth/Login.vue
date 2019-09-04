@@ -68,7 +68,7 @@
     import './Login.scss'
     import axios from 'axios'
     import {mapActions} from 'vuex'
-    import {resources} from '@/endpoints.env'
+    import {resources} from '@/plugins/config';
     import {getMessage} from '@/utils'
     import {userFactory} from "@/plugins/auth";
 
@@ -97,7 +97,8 @@
                     };
                     this.create(objParams).then(response => {
                         userFactory().setToken(response.data.token);
-                        this.$router.push('/');
+                        window.location.href = window.location.origin;
+                        // this.$router.push('/');
                     }).catch(error => {
                         this.addToast({
                             text: getMessage(error),
@@ -108,7 +109,7 @@
             },
             create(data = {}) {
                 return axios.post(
-                    resources().resources.api + 'login',
+                    resources.api + 'login',
                     data
                 );
             },

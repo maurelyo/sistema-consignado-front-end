@@ -1,12 +1,12 @@
 import url from 'url';
 import userFactory from './userFactory';
-import {resources} from '@/endpoints.env';
+import {resources} from '@/plugins/config';
 
 /**
  * Endpoints utilizados nos sistemas
  * @type {resources}
  */
-const endpoints = resources().resources,
+const endpoints = resources,
 
     /**
      * Lista de subdomínios aceitos dentro de *.lience.com.br

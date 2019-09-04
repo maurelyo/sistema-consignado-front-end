@@ -1,5 +1,5 @@
 import cookies from 'vue-cookies';
-import {resources} from '@/endpoints.env';
+import {resources} from '@/plugins/config';
 
 /**
  *
