@@ -31,6 +31,9 @@
             },
         },
         watch: {
+            toName() {
+                console.log(this.toName);
+            },
             getRoutes() {
                 this.hasAccess = this.checkAcl(this.toName);
             }

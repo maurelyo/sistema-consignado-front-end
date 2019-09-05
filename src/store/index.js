@@ -2,6 +2,7 @@ import Vue from 'vue'
 import Vuex from 'vuex'
 import carteiraCliente from '@/store/modules/carteira-cliente/state'
 import atendimento from '@/store/modules/atendimento/state'
+import funcionario from '@/store/modules/funcionario/state'
 import toast from '@/plugins/toast/store/state'
 import acl from '@/plugins/acl/store/state'
 
@@ -14,5 +15,6 @@ export default new Vuex.Store({
         acl,
         carteiraCliente,
         atendimento,
+        funcionario,
     },
 })

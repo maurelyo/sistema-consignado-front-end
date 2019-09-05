@@ -150,11 +150,12 @@
             let itemsMenu = [
                 {title: 'Meus clientes', icon: 'mdi-wallet-outline', routeName: 'carteira-cliente'},
                 {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
-                {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'a'},
+                {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
             ];
             itemsMenu = itemsMenu.filter((menu) => {
-                let route = this.$router.options.routes.find(route => route.name === menu.routeName);
-                return route && route.hasPermission;
+                return this.$router.options.routes.find(route => route.name === menu.routeName);
+                // console.log(route);
+                // return route && route.hasPermission;
             });
             return {
                 drawer: true,
@@ -173,7 +174,7 @@
         },
         computed: {
             ...mapGetters({
-                getPermissoes: 'acl/getPermissoes'
+                getPermissoes: 'acl/getPermissoes',
             }),
         },
         watch: {

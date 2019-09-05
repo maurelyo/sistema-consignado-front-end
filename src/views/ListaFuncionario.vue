@@ -5,8 +5,8 @@
                 <listagem></listagem>
             </v-col>
         </v-row>
-        <v-btn
-                absolute
+        <v-btn  :to="'manter-funcionario'"
+                fixed
                 dark
                 fab
                 bottom
@@ -19,22 +19,12 @@
 </template>
 
 <script>
-    import {
-        VRow,
-        VCol,
-        VBtn,
-        VIcon,
-        VCard,
-        VCardText,
-        VContainer,
-    } from 'vuetify/lib'
+    import {VBtn, VCol, VContainer, VIcon, VRow,} from 'vuetify/lib'
     import Listagem from '@/components/Funcionario/Listagem';
 
     export default {
         name: "lista-funcionario",
         components: {
-            VCard,
-            VCardText,
             Listagem,
             VBtn,
             VIcon,

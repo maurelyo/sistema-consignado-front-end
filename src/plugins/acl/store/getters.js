@@ -31,6 +31,6 @@ export default {
         let aclMatches = arrMultAcl.map(acl => {
             return objParams.arrPermissoes.find(permissao => permissao.name === acl)
         });
-        return aclMatches.length === arrMultAcl.length && aclMatches[0];
+        return !!(aclMatches.length === arrMultAcl.length && aclMatches[0]);
     },
 };

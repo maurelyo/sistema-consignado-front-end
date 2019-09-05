@@ -3,6 +3,7 @@ import Router from 'vue-router'
 import Login from '@/plugins/auth/Login'
 import ListaCarteiraCliente from '@/views/ListaCarteiraCliente'
 import ListaFuncionario from '@/views/ListaFuncionario'
+import ManterFuncionario from '@/views/ManterFuncionario'
 import DetalhamentoCliente from '@/views/DetalhamentoCliente'
 import {userFactory} from "@/plugins/auth";
 
@@ -16,7 +17,6 @@ const router = new Router({
             path: '/login',
             name: 'login',
             component: Login,
-            hasPermission: false,
         },
         {
             path: '/',
@@ -24,7 +24,6 @@ const router = new Router({
             redirect: () => {
                 return userFactory().token ? {name: 'carteira-cliente'} : {name: 'login'}
             },
-            hasPermission: false
         },
         {
             path: '/cliente',
@@ -32,7 +31,13 @@ const router = new Router({
             component: ListaCarteiraCliente,
             props: {
                 acl: [
-                    'App\\Core\\Http\\Controllers\\AutenticacaoController@logout',
+                    'App\\Modules\\Cliente\\Http\\Controllers\\IndexController@index',
+                    'App\\Modules\\Cliente\\Http\\Controllers\\IndexController@show',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@index',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@store',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@show',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@update',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@destroy',
                 ]
             },
         },
@@ -42,10 +47,22 @@ const router = new Router({
             component: DetalhamentoCliente,
             props: {
                 acl: [
-                    'App\\Core\\Http\\Controllers\\AutenticacaoController@logout',
+                    'App\\Modules\\ClienteContato\\Http\\Controllers\\TelefoneController@index',
+                    'App\\Modules\\ClienteContato\\Http\\Controllers\\TelefoneController@store',
+                    'App\\Modules\\ClienteContato\\Http\\Controllers\\EmailController@index',
+                    'App\\Modules\\ClienteContato\\Http\\Controllers\\EmailController@store',
+                    'App\\Modules\\Cliente\\Http\\Controllers\\IndexController@index',
+                    'App\\Modules\\Cliente\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Cliente\\Http\\Controllers\\IndexController@show',
+                    'App\\Modules\\ClienteEndereco\\Http\\Controllers\\IndexController@index',
+                    'App\\Modules\\ClienteEndereco\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@index',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@store',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@show',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@update',
+                    'App\\Modules\\Apolo\\Http\\Controllers\\CarteiraClienteController@destroy',
                 ]
             },
-            hasPermission: false
         },
         {
             path: '/funcionarios',
@@ -53,12 +70,33 @@ const router = new Router({
             component: ListaFuncionario,
             props: {
                 acl: [
-                    'App\\Core\\Http\\Controllers\\AutenticacaoController@logout',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@index',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@show',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@update',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@destroy',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\FuncionarioUsuarioController@store',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\FuncionarioUsuarioController@destroy',
                 ]
             },
-            hasPermission: false,
             // props: (route) => ({ query2: route.query.q })
             // https://router.vuejs.org/guide/essentials/passing-props.html#object-mode
+        },
+        {
+            path: '/manter-funcionario',
+            name: 'manter-funcionario',
+            component: ManterFuncionario,
+            props: {
+                acl: [
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@index',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@show',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@update',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@destroy',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\FuncionarioUsuarioController@store',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\FuncionarioUsuarioController@destroy',
+                ]
+            },
         },
         // {
         //   path: '/about',
@@ -71,20 +109,19 @@ const router = new Router({
     ]
 });
 
-router.options.routes.forEach((value) => {
-    if (value.name === 'carteira-cliente' || value.name === 'funcionarios') {
-        value.hasPermission = true;
-    }
-});
-
-router.beforeEach((to, from, next) => {
-    // if (to.name !== 'funcionarios') {
-    //     console.log('teste');
-    // }
-    // next(false);
-    next();
-
-});
-
+// router.options.routes.forEach((value) => {
+//     // if (value.name === 'carteira-cliente' || value.name === 'funcionarios') {
+//     //     value.hasPermission = true;
+//     // }
+// });
+//
+// router.beforeEach((to, from, next) => {
+//     // if (to.name !== 'funcionarios') {
+//     //     console.log('teste');
+//     // }
+//     // next(false);
+//     next();
+//
+// });
 
 export default router;

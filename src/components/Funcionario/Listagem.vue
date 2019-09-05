@@ -46,7 +46,7 @@
 
 <script>
     import {VBtn, VCardTitle, VChip, VDataTable, VIcon, VTextField, VTooltip,} from 'vuetify/lib'
-    import {mapActions} from 'vuex'
+    import {mapActions, mapGetters} from 'vuex'
     import {getColor} from '@/utils'
     import {AclRouterLink} from '@/plugins/acl'
 
@@ -68,22 +68,17 @@
             },
             all: () => [],
             ...mapActions({
-                // fetchAllFuncionario: 'funcionario/fetchAllFuncionario'
+                fetchAllFuncionario: 'funcionario/fetchAllFuncionario'
             }),
         },
         computed: {
-            // ...mapGetters({
-            //     all: () => []//'funcionario/all'
-            // }),
+            ...mapGetters({
+                all: () => 'funcionario/all'
+            }),
         },
         data() {
             return {
                 headers: [
-                    {
-                        text: 'Nome',
-                        align: 'left',
-                        value: 'no_funcionario',
-                    },
                     {
                         text: '',
                         align: 'center',
@@ -91,14 +86,9 @@
                         value: 'tx_foto',
                     },
                     {
-                        text: 'E-mail',
+                        text: 'Nome',
                         align: 'left',
-                        value: 'email',
-                    },
-                    {
-                        text: 'Carteira de Clientes',
-                        align: 'center',
-                        value: 'qt_nu_clientes',
+                        value: 'no_funcionario',
                     },
                     {
                         text: '',
@@ -112,7 +102,7 @@
             }
         },
         mounted () {
-            // this.fetchAllFuncionario()
+            this.fetchAllFuncionario()
         }
     }
 </script>
