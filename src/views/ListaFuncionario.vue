@@ -5,7 +5,7 @@
                 <listagem></listagem>
             </v-col>
         </v-row>
-        <v-btn  :to="'manter-funcionario'"
+        <v-btn  to="funcionarios/manter"
                 fixed
                 dark
                 fab

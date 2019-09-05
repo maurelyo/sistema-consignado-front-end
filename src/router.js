@@ -83,7 +83,7 @@ const router = new Router({
             // https://router.vuejs.org/guide/essentials/passing-props.html#object-mode
         },
         {
-            path: '/manter-funcionario',
+            path: '/funcionarios/manter/:id_funcionario?',
             name: 'manter-funcionario',
             component: ManterFuncionario,
             props: {

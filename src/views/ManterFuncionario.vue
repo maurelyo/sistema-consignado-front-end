@@ -2,16 +2,7 @@
     <v-container class="manter-funcionario-wrapper">
         <v-row>
             <v-col cols xs="12" sm="12" md="4" lg="6">
-                <card-dados-pessoais></card-dados-pessoais>
-            </v-col>
-            <v-col cols xs="12" sm="12" md="4" lg="3">
-                <card-contato></card-contato>
-            </v-col>
-            <v-col cols xs="12" sm="12" md="4" lg="3">
-                <card-situacao></card-situacao>
-            </v-col>
-            <v-col cols="12">
-                <card-atendimento></card-atendimento>
+                <stepper-manter-cadastro-funcionario></stepper-manter-cadastro-funcionario>
             </v-col>
         </v-row>
     </v-container>
@@ -19,36 +10,29 @@
 
 <script>
     import {VCol, VContainer, VRow,} from 'vuetify/lib'
-    import CardDadosPessoais from '@/components/Cliente/CardDadosPessoais';
-    import CardContato from '@/components/Cliente/CardContato';
-    import CardSituacao from '@/components/Cliente/CardSituacao';
-    import CardAtendimento from '@/components/Cliente/CardAtendimento';
     import './DetalhamentoCliente.scss';
     import {mapActions} from 'vuex'
+    import StepperManterCadastroFuncionario from "../components/Funcionario/StepperManterCadastro";
 
     export default {
         name: "manter-funcionario",
         components: {
+            StepperManterCadastroFuncionario,
             VRow,
             VCol,
             VContainer,
-            CardDadosPessoais,
-            CardContato,
-            CardSituacao,
-            CardAtendimento,
         },
         methods: {
             ...mapActions({
-                fetchAllAtendimento: 'carteiraCliente/fetchAllAtendimento',
-                fetchCliente: 'carteiraCliente/fetchCliente'
+                // fetch: 'funcionario/fetch'
             }),
         },
         created() {
-            let idCliente = this.$route.params;
-            console.log(idCliente);
-            this.fetchCliente(idCliente).then(() => {
-                this.fetchAllAtendimento(idCliente);
-            });
+            // let idFuncionario = this.$route.params.id_funcionario;
+            // console.log(idFuncionario);
+            // this.fetch(idFuncionario).then(() => {
+                // this.fetchAllAtendimento(idCliente);
+            // });
         }
     }
 </script>
