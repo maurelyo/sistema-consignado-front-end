@@ -20,6 +20,7 @@ export default function userFactory() {
 
             cookies.remove('LIENCE_AT', cookieOptions);
             cookies.remove('LIENCE_USER', cookieOptions);
+            cookies.remove('LIENCE_CARTEIRA', cookieOptions);
 
             window.location.href = resources.dominioCliente + 'login';
         },

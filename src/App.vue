@@ -2,20 +2,20 @@
     <v-app>
         <v-app-bar app v-if="isAuthenticated">
             <v-app-bar-nav-icon @click="drawer = !drawer" color="grey"></v-app-bar-nav-icon>
-<!--            <v-btn fab depressed dark color="grey" small>-->
-<!--                <v-icon>mdi-magnify</v-icon>-->
-<!--            </v-btn>-->
+            <!--            <v-btn fab depressed dark color="grey" small>-->
+            <!--                <v-icon>mdi-magnify</v-icon>-->
+            <!--            </v-btn>-->
             <div class="flex-grow-1"></div>
-<!--            <v-badge-->
-<!--                    overlap-->
-<!--                    color="accent"-->
-<!--                    class="align-self-center badge-new-notification"-->
-<!--            >-->
-<!--                <template v-slot:badge>&nbsp;</template>-->
-<!--                <v-btn icon color="grey">-->
-<!--                    <v-icon>mdi-bell-outline</v-icon>-->
-<!--                </v-btn>-->
-<!--            </v-badge>-->
+            <!--            <v-badge-->
+            <!--                    overlap-->
+            <!--                    color="accent"-->
+            <!--                    class="align-self-center badge-new-notification"-->
+            <!--            >-->
+            <!--                <template v-slot:badge>&nbsp;</template>-->
+            <!--                <v-btn icon color="grey">-->
+            <!--                    <v-icon>mdi-bell-outline</v-icon>-->
+            <!--                </v-btn>-->
+            <!--            </v-badge>-->
 
             <v-tooltip bottom>
                 <template v-slot:activator="{ on }">
@@ -119,7 +119,7 @@
     } from 'vuetify/lib';
     import {userFactory} from '@/plugins/auth'
     import Toast from '@/plugins/toast/Toast'
-    import {mapActions} from 'vuex'
+    import {mapActions, mapGetters} from 'vuex'
 
     export default {
         components: {
@@ -171,10 +171,18 @@
                 loadPermissoes: 'acl/loadPermissoes',
             }),
         },
+        computed: {
+            ...mapGetters({
+                getPermissoes: 'acl/getPermissoes'
+            }),
+        },
         watch: {
             isAuthenticated() {
                 if (this.isAuthenticated) {
                     this.loadPermissoes().then(() => {
+                        if (this.getPermissoes.length === 0) {
+                            userFactory().logout();
+                        }
                         this.setRoutes(this.$router.options.routes)
                     })
                 }

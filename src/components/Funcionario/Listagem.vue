@@ -41,12 +41,6 @@
 <!--                </v-tooltip>-->
 <!--            </template>-->
         </v-data-table>
-
-        <acl-router-link toName="funcionarios">
-            <!--            <v-btn :href="href" @click="navigate" link icon color="grey darken-1" v-on="on">-->
-            <v-icon>mdi-account-card-details-outline</v-icon>
-            <!--            </v-btn>-->
-        </acl-router-link>
     </div>
 </template>
 
