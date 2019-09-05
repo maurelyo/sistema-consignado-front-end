@@ -19,7 +19,7 @@
 
             <v-tooltip bottom>
                 <template v-slot:activator="{ on }">
-                    <v-btn icon color="grey" @click="logout" v-on="on">
+                    <v-btn icon color="grey" @click="userFactory().logout()" v-on="on">
                         <v-icon>mdi-power</v-icon>
                     </v-btn>
                 </template>
@@ -99,7 +99,6 @@
         VAppBar,
         VAppBarNavIcon,
         VAvatar,
-        VBadge,
         VBtn,
         VCard,
         VCol,
@@ -127,7 +126,6 @@
             VAppBar,
             VAppBarNavIcon,
             VAvatar,
-            VBadge,
             VBtn,
             VCard,
             VCol,
@@ -164,9 +162,6 @@
             }
         },
         methods: {
-            logout: () => {
-                userFactory().logout()
-            },
             ...mapActions({
                 setRoutes: 'acl/setRoutes',
                 loadPermissoes: 'acl/loadPermissoes',

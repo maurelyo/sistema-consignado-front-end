@@ -45,10 +45,9 @@
 </template>
 
 <script>
-    import {VBtn, VCardTitle, VChip, VDataTable, VIcon, VTextField, VTooltip,} from 'vuetify/lib'
+    import {VCardTitle, VDataTable, VTextField,} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
     import {getColor} from '@/utils'
-    import {AclRouterLink} from '@/plugins/acl'
 
     export default {
         name: 'listagem-funcionario',
@@ -56,11 +55,6 @@
             VCardTitle,
             VTextField,
             VDataTable,
-            VChip,
-            VIcon,
-            VBtn,
-            VTooltip,
-            AclRouterLink,
         },
         methods: {
             getColor: (noAtendimentoSituacao) => {
