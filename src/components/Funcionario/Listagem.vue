@@ -41,6 +41,12 @@
 <!--                </v-tooltip>-->
 <!--            </template>-->
         </v-data-table>
+
+        <acl-router-link toName="funcionarios">
+            <!--            <v-btn :href="href" @click="navigate" link icon color="grey darken-1" v-on="on">-->
+            <v-icon>mdi-account-card-details-outline</v-icon>
+            <!--            </v-btn>-->
+        </acl-router-link>
     </div>
 </template>
 
@@ -48,6 +54,7 @@
     import {VBtn, VCardTitle, VChip, VDataTable, VIcon, VTextField, VTooltip,} from 'vuetify/lib'
     import {mapActions} from 'vuex'
     import {getColor} from '@/utils'
+    import {AclRouterLink} from '@/plugins/acl'
 
     export default {
         name: 'listagem-funcionario',
@@ -59,6 +66,7 @@
             VIcon,
             VBtn,
             VTooltip,
+            AclRouterLink,
         },
         methods: {
             getColor: (noAtendimentoSituacao) => {

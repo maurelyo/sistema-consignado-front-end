@@ -9,6 +9,7 @@ export default {
     mutations,
     state: {
         permissoes: false,
-        error: false
+        error: false,
+        routes: []
     },
 };

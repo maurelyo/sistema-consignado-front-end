@@ -119,6 +119,7 @@
     } from 'vuetify/lib';
     import {userFactory} from '@/plugins/auth'
     import Toast from '@/plugins/toast/Toast'
+    import {mapActions} from 'vuex'
 
     export default {
         components: {
@@ -147,7 +148,7 @@
         },
         data() {
             let itemsMenu = [
-                {title: 'Carteira de Clientes', icon: 'mdi-wallet-outline', routeName: 'carteira-cliente'},
+                {title: 'Meus clientes', icon: 'mdi-wallet-outline', routeName: 'carteira-cliente'},
                 {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
                 {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'a'},
             ];
@@ -164,6 +165,19 @@
         methods: {
             logout: () => {
                 userFactory().logout()
+            },
+            ...mapActions({
+                setRoutes: 'acl/setRoutes',
+                loadPermissoes: 'acl/loadPermissoes',
+            }),
+        },
+        watch: {
+            isAuthenticated() {
+                if (this.isAuthenticated) {
+                    this.loadPermissoes().then(() => {
+                        this.setRoutes(this.$router.options.routes)
+                    })
+                }
             }
         },
         beforeCreate() {
@@ -176,23 +190,3 @@
         }
     }
 </script>
-
-<!--import routes from './router';-->
-
-<!--<AclLoader sistema="Arcos">-->
-    <!--{ this.state.isArcosAdminUser === true &&-->
-    <!--<Route-->
-            <!--render={({location}) => (-->
-    <!--<MreLayout-->
-            <!--title={<LayoutTitle icone="group_work" nomeSistema="Arcos Admin"/>}-->
-    <!--actions={<LayoutActions/>}-->
-    <!--menu={MenuStyle(this.menu)}-->
-    <!--footer={<LayoutFooter/>}-->
-    <!--&gt;-->
-    <!--<RenderRoutes routes={routes}/>-->
-        <!--<MreToast/>-->
-        <!--</MreLayout>-->
-        <!--)}-->
-        <!--/>-->
-        <!--}-->
-<!--</AclLoader>-->

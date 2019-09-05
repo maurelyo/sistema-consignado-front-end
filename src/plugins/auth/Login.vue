@@ -12,7 +12,7 @@
                             dark
                             flat>
                         <v-toolbar-title>
-                            {{ isFormRecuperarSenha ? 'Problemas para entrar?' : 'Bem-vindo'}}
+                            {{ isFormRecuperarSenha ? 'Problemas para entrar?' : 'Bem-vindo(a)'}}
                         </v-toolbar-title>
                     </v-toolbar>
                     <v-card-text>
@@ -148,6 +148,7 @@
             },
             ...mapActions({
                 addToast: 'toast/addToast',
+                // loadPermissoes: 'acl/loadPermissoes',
             }),
         },
         data() {

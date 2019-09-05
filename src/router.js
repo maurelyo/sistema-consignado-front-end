@@ -45,8 +45,13 @@ const router = new Router({
       path: '/funcionarios',
       name: 'funcionarios',
       component: ListaFuncionario,
+      props: {
+        acl: [
+          'App\\Core\\Http\\Controllers\\AutenticacaoController@logout',
+        ]
+      },
       hasPermission: false,
-      props: (route) => ({ query2: route.query.q })
+      // props: (route) => ({ query2: route.query.q })
       // https://router.vuejs.org/guide/essentials/passing-props.html#object-mode
     },
     // {
@@ -65,5 +70,15 @@ router.options.routes.forEach((value) => {
     value.hasPermission = true;
   }
 });
+
+router.beforeEach((to, from, next) => {
+  if (to.name !== 'funcionarios') {
+    console.log('teste');
+  }
+  // next(false);
+  next();
+
+});
+
 
 export default router;
