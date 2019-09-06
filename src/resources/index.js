@@ -1,6 +1,7 @@
 import baseResource from './baseResource';
 import apoloResource from './apoloResource';
 import clienteResource from './clienteResource';
+import funcionarioResource from './funcionarioResource';
 import {resources} from '@/plugins/config';
 
 const instances = {};
@@ -20,7 +21,7 @@ const appResources = {
         return new baseResource(`${endpoints.api}atendimento-situacao`);
     },
     funcionario: () => {
-        return new baseResource(`${endpoints.api}funcionario`);
+        return new funcionarioResource(`${endpoints.api}funcionario`);
     },
 };
 

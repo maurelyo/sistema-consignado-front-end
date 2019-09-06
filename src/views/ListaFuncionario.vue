@@ -5,14 +5,13 @@
                 <listagem></listagem>
             </v-col>
         </v-row>
-        <v-btn  to="funcionarios/manter"
+        <v-btn  :to="{name: 'manter-funcionario'}"
                 fixed
                 dark
                 fab
                 bottom
                 right
-                color="primary"
-        >
+                color="primary">
             <v-icon>mdi-plus</v-icon>
         </v-btn>
     </v-container>

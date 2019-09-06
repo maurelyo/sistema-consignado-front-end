@@ -1,16 +1,11 @@
 export const FETCH_ALL_SUCCESS                      = 'funcionario.FETCH_ALL_SUCCESS';
-export const FETCH_ALL_LOADING                      = 'funcionario.FETCH_ALL_LOADING';
-
-export const FETCH_SUCCESS                          = 'funcionario.FETCH_SUCCESS';
+export const FUNCIONARIO_LOADING                      = 'funcionario.FUNCIONARIO_LOADING';
+export const CREATE_SUCCESS                         = 'funcionario.CREATE_SUCCESS';
 
 export const FETCH_ALL_TELEFONE_SUCCESS             = 'funcionario.FETCH_ALL_TELEFONE_SUCCESS';
-export const FETCH_ALL_TELEFONE_LOADING             = 'funcionario.FETCH_ALL_TELEFONE_LOADING';
+export const TELEFONE_LOADING             = 'funcionario.TELEFONE_LOADING';
+export const CREATE_TELEFONE_SUCCESS                 = 'funcionario.CREATE_TELEFONE_SUCCESS';
 
-export const FETCH_ALL_EMAIL_SUCCESS                = 'funcionario.FETCH_ALL_EMAIL_SUCCESS';
-export const FETCH_ALL_EMAIL_LOADING                = 'funcionario.FETCH_ALL_EMAIL_LOADING';
-
-export const FETCH_ALL_ENDERECO_SUCCESS             = 'funcionario.FETCH_ALL_ENDERECO_SUCCESS';
-export const FETCH_ALL_ENDERECO_LOADING             = 'funcionario.FETCH_ALL_ENDERECO_LOADING';
-
-export const FETCH_ALL_ATENDIMENTO_SUCCESS          = 'funcionario.FETCH_ALL_ATENDIMENTO_SUCCESS';
-export const FETCH_ALL_ATENDIMENTO_LOADING          = 'funcionario.FETCH_ALL_ATENDIMENTO_LOADING';
+export const FETCH_USUARIO_SUCCESS                  = 'funcionario.FETCH_USUARIO_SUCCESS';
+export const USUARIO_LOADING                  = 'funcionario.USUARIO_LOADING';
+export const CREATE_USUARIO_SUCCESS                 = 'funcionario.CREATE_USUARIO_SUCCESS';

@@ -1,95 +1,80 @@
 import * as types from './mutation-types'
 import get from '@/resources/index'
-import cookies from 'vue-cookies'
 import {getMessage} from '@/utils'
-import {userFactory} from "@/plugins/auth";
 
-const apoloResource = get('apolo');
 const funcionarioResource = get('funcionario');
-const atendimentoResource = get('atendimento');
 
 export default {
-    async fetchAllCarteira() {
-        if (cookies.get('LIENCE_CARTEIRA')) {
-            return Promise.resolve();
-        }
-        return apoloResource.fetchAllCarteira().then((response) => {
-            if (response.data.data.length === 0 ||
-                !response.data.data[0].id_carteira
-            ) {
-                Promise.reject('Nenhuma carteira cadastrada para o funcionário');
-            }
-            userFactory().setCarteira(response.data.data[0].id_carteira);
+    create({commit}, objParams) {
+        commit(types.FUNCIONARIO_LOADING, true);
+        return funcionarioResource.create(objParams).then(response => {
+            commit(types.CREATE_SUCCESS, response.data.data);
+            commit(types.FUNCIONARIO_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FUNCIONARIO_LOADING, false);
         });
     },
-    async fetchAllFuncionario({dispatch, commit}) {
-        await dispatch('fetchAllCarteira');
-        apoloResource.fetchAllCarteiraFuncionario(cookies.get('LIENCE_CARTEIRA')).then(response => {
+    fetchAll({commit}) {
+        commit(types.FUNCIONARIO_LOADING, true);
+        return funcionarioResource.fetchAll().then(response => {
             commit(types.FETCH_ALL_SUCCESS, response.data.data);
+            commit(types.FUNCIONARIO_LOADING, false);
         }).catch(error => {
             getMessage(error);
+            commit(types.FUNCIONARIO_LOADING, false);
         });
     },
-    fetchFuncionario({commit}, idFuncionario) {
-        commit(types.FETCH_ALL_LOADING, true);
-        return funcionarioResource.fetch(idFuncionario).then(response => {
-            commit(types.FETCH_SUCCESS, response.data.data);
-            commit(types.FETCH_ALL_LOADING, false);
+    createTelefone({commit}, idFuncionario) {
+        commit(types.TELEFONE_LOADING, true);
+        return funcionarioResource.createTelefone(idFuncionario).then(response => {
+            commit(types.CREATE_TELEFONE_SUCCESS, {
+                idFuncionario,
+                lista: response.data.data
+            });
+            commit(types.TELEFONE_LOADING, false);
         }).catch(error => {
             getMessage(error);
-            commit(types.FETCH_ALL_LOADING, false);
+            commit(types.TELEFONE_LOADING, false);
         });
     },
     fetchAllTelefone({commit}, idFuncionario) {
-        commit(types.FETCH_ALL_TELEFONE_LOADING, true);
+        commit(types.TELEFONE_LOADING, true);
         return funcionarioResource.fetchAllTelefone(idFuncionario).then(response => {
             commit(types.FETCH_ALL_TELEFONE_SUCCESS, {
                 idFuncionario,
                 lista: response.data.data
             });
-            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+            commit(types.TELEFONE_LOADING, false);
         }).catch(error => {
             getMessage(error);
-            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+            commit(types.TELEFONE_LOADING, false);
         });
     },
-    fetchAllEmail({commit}, idFuncionario) {
-        commit(types.FETCH_ALL_EMAIL_LOADING, true);
-        return funcionarioResource.fetchAllEmail(idFuncionario).then(response => {
-            commit(types.FETCH_ALL_EMAIL_SUCCESS, {
-                idFuncionario,
-                lista: response.data.data
+    createUsuario({commit}, objParams) {
+        commit(types.USUARIO_LOADING, true);
+        return funcionarioResource.createUsuario(objParams.id_funcionario, objParams).then(response => {
+            commit(types.CREATE_USUARIO_SUCCESS, {
+                idFuncionario: objParams.id_funcionario,
+                usuario: response.data.data
             });
-            commit(types.FETCH_ALL_EMAIL_LOADING, false);
+            commit(types.USUARIO_LOADING, false);
         }).catch(error => {
             getMessage(error);
-            commit(types.FETCH_ALL_EMAIL_LOADING, false);
+            commit(types.USUARIO_LOADING, false);
         });
     },
-    fetchAllEndereco({commit}, idFuncionario) {
-        commit(types.FETCH_ALL_ENDERECO_LOADING, true);
-        return funcionarioResource.fetchAllEndereco(idFuncionario).then(response => {
-            commit(types.FETCH_ALL_ENDERECO_SUCCESS, {
+    fetchUsuario({commit}, idFuncionario) {
+        commit(types.USUARIO_LOADING, true);
+        return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
+            commit(types.FETCH_USUARIO_SUCCESS, {
                 idFuncionario,
-                lista: response.data.data
+                usuario: response.data.data
             });
-            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
+            commit(types.USUARIO_LOADING, false);
         }).catch(error => {
             getMessage(error);
-            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
-        });
-    },
-    fetchAllAtendimento({commit}, idFuncionario) {
-        commit(types.FETCH_ALL_ATENDIMENTO_LOADING, true);
-        return atendimentoResource.fetchAll({idFuncionario}).then(response => {
-            commit(types.FETCH_ALL_ATENDIMENTO_SUCCESS, {
-                idFuncionario,
-                lista: response.data.data
-            });
-            commit(types.FETCH_ALL_ATENDIMENTO_LOADING, false);
-        }).catch(error => {
-            getMessage(error);
-            commit(types.FETCH_ALL_ATENDIMENTO_LOADING, false);
+            commit(types.USUARIO_LOADING, false);
         });
     },
 };

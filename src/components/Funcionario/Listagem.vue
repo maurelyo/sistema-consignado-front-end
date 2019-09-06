@@ -22,11 +22,19 @@
                 :sort-desc="[false]"
                 item-key="id_funcionario"
         >
-<!--            <template v-slot:item.no_atendimento_situacao="{ item }">-->
-<!--                <v-chip :color="getColor(item.no_atendimento_situacao)" dark class="text-uppercase">-->
-<!--                    {{ item.no_atendimento_situacao ? item.no_atendimento_situacao : 'S/ atendimento' }}-->
-<!--                </v-chip>-->
-<!--            </template>-->
+            <template v-slot:item.tx_foto="{ item }">
+                <v-avatar
+                        class="profile"
+                        size="50">
+                    <v-img v-if="item.tx_foto" :src="tx_foto"></v-img>
+                    <v-img v-if="!item.tx_foto" src="@/assets/img/default-profile-icon-24.png"></v-img>
+                </v-avatar>
+            </template>
+
+            <template v-slot:item.dt_nascimento="{ item }">
+                <div v-if="item.dt_nascimento">{{ item.dt_nascimento | moment('DD/MM/YYYY') }}</div>
+                <div v-if="!item.dt_nascimento">-</div>
+            </template>
 <!--            <template v-slot:item.action="{ item }">-->
 <!--                <v-tooltip bottom>-->
 <!--                    <template v-slot:activator="{ on }">-->
@@ -45,7 +53,7 @@
 </template>
 
 <script>
-    import {VCardTitle, VDataTable, VTextField,} from 'vuetify/lib'
+    import {VCardTitle, VDataTable, VTextField,VAvatar, VImg} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
     import {getColor} from '@/utils'
 
@@ -55,6 +63,8 @@
             VCardTitle,
             VTextField,
             VDataTable,
+            VAvatar,
+            VImg,
         },
         methods: {
             getColor: (noAtendimentoSituacao) => {
@@ -62,12 +72,12 @@
             },
             all: () => [],
             ...mapActions({
-                fetchAllFuncionario: 'funcionario/fetchAllFuncionario'
+                fetchAllFuncionario: 'funcionario/fetchAll',
+                fetchUsuario: 'funcionario/fetchUsuario',
+                fetchAllTelefone: 'funcionario/fetchAllTelefone',
             }),
-        },
-        computed: {
             ...mapGetters({
-                all: () => 'funcionario/all'
+                all: 'funcionario/all',
             }),
         },
         data() {
@@ -85,6 +95,18 @@
                         value: 'no_funcionario',
                     },
                     {
+                        text: 'Aniversário',
+                        align: 'center',
+                        sortable: false,
+                        value: 'dt_nascimento',
+                    },
+                    {
+                        text: 'Usuário',
+                        align: 'center',
+                        sortable: false,
+                        value: 'usuario',
+                    },
+                    {
                         text: '',
                         align: 'center',
                         sortable: false,
@@ -96,7 +118,17 @@
             }
         },
         mounted () {
-            this.fetchAllFuncionario()
+            this.fetchAllFuncionario().then(() => {
+                let arrPromisesUsuario = [];
+                let arrPromisesTelefone = [];
+                this.all().map(funcionario => {
+                    arrPromisesUsuario.push(this.fetchUsuario(funcionario.id_funcionario));
+                    arrPromisesTelefone.push(this.fetchAllTelefone(funcionario.id_funcionario));
+                });
+                Promise.all(arrPromisesUsuario.concat(arrPromisesTelefone)).then(() => {
+                    console.log('carregou');
+                });
+            })
         }
     }
 </script>
