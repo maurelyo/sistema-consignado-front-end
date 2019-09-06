@@ -23,11 +23,14 @@ export default {
         });
     },
     async fetchAllCliente({dispatch, commit}) {
+        commit(types.FETCH_ALL_LOADING, true);
         await dispatch('fetchAllCarteira');
         apoloResource.fetchAllCarteiraCliente(cookies.get('LIENCE_CARTEIRA')).then(response => {
             commit(types.FETCH_ALL_SUCCESS, response.data.data);
+            commit(types.FETCH_ALL_LOADING, false);
         }).catch(error => {
             getMessage(error);
+            commit(types.FETCH_ALL_LOADING, false);
         });
     },
     fetchCliente({commit}, idCliente) {

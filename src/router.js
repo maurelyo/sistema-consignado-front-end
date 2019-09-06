@@ -71,12 +71,10 @@ const router = new Router({
             props: {
                 acl: [
                     'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@index',
-                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@store',
                     'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@show',
-                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@update',
-                    'App\\Modules\\Funcionario\\Http\\Controllers\\IndexController@destroy',
-                    'App\\Modules\\Funcionario\\Http\\Controllers\\FuncionarioUsuarioController@store',
-                    'App\\Modules\\Funcionario\\Http\\Controllers\\FuncionarioUsuarioController@destroy',
+                    'App\\Modules\\FuncionarioContato\\Http\\Controllers\\TelefoneController@index',
+                    'App\\Modules\\FuncionarioContato\\Http\\Controllers\\EmailController@index',
+                    'App\\Modules\\Funcionario\\Http\\Controllers\\FuncionarioUsuarioController@show',
                 ]
             },
             // props: (route) => ({ query2: route.query.q })

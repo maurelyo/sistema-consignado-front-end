@@ -35,36 +35,47 @@
                 <div v-if="item.dt_nascimento">{{ item.dt_nascimento | moment('DD/MM/YYYY') }}</div>
                 <div v-if="!item.dt_nascimento">-</div>
             </template>
-<!--            <template v-slot:item.action="{ item }">-->
-<!--                <v-tooltip bottom>-->
-<!--                    <template v-slot:activator="{ on }">-->
-<!--                        <router-link :to="{ name: 'detalhar-funcionario', params: { id_funcionario: item.id_funcionario } }"-->
-<!--                                     v-slot="{ href, route, navigate, isActive, isExactActive }">-->
-<!--                            <v-btn :href="href" @click="navigate" link icon color="grey darken-1" v-on="on">-->
-<!--                                <v-icon>mdi-account-card-details-outline</v-icon>-->
-<!--                            </v-btn>-->
-<!--                        </router-link>-->
-<!--                    </template>-->
-<!--                    <span>Detalhar</span>-->
-<!--                </v-tooltip>-->
-<!--            </template>-->
+
+            <template v-slot:item.usuario="{ item }">
+                <div v-if="item.usuario">{{ item.usuario.ds_email }}</div>
+                <div v-if="!item.usuario">-</div>
+            </template>
+
+            <template v-slot:item.telefones="{ item }">
+                <div v-if="(item.telefones && item.telefones[0])">{{ item.telefones[0].nu_telefone }}</div>
+                <div v-if="!(item.telefones && item.telefones[0])">-</div>
+            </template>
+
+            <template v-slot:item.action="{ item }">
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on }">
+                            <v-btn :to="{name: 'manter-funcionario', params: {id_funcionario: item.id_funcionario}}"
+                                   link icon color="grey darken-1" v-on="on">
+                                <v-icon>mdi-pencil</v-icon>
+                            </v-btn>
+                    </template>
+                    <span>Editar</span>
+                </v-tooltip>
+            </template>
         </v-data-table>
     </div>
 </template>
 
 <script>
-    import {VCardTitle, VDataTable, VTextField,VAvatar, VImg} from 'vuetify/lib'
+    import {VAvatar, VBtn, VCardTitle, VDataTable, VIcon, VImg, VTextField, VTooltip} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
     import {getColor} from '@/utils'
+    import AclContainer from "../../plugins/acl/AclContainer";
 
     export default {
         name: 'listagem-funcionario',
         components: {
+            AclContainer,
             VCardTitle,
             VTextField,
             VDataTable,
             VAvatar,
-            VImg,
+            VImg, VBtn, VIcon, VTooltip
         },
         methods: {
             getColor: (noAtendimentoSituacao) => {
@@ -78,6 +89,7 @@
             }),
             ...mapGetters({
                 all: 'funcionario/all',
+                firstTelefone: 'funcionario/firstTelefone',
             }),
         },
         data() {
@@ -97,14 +109,17 @@
                     {
                         text: 'Aniversário',
                         align: 'center',
-                        sortable: false,
                         value: 'dt_nascimento',
                     },
                     {
-                        text: 'Usuário',
+                        text: 'E-mail',
                         align: 'center',
-                        sortable: false,
                         value: 'usuario',
+                    },
+                    {
+                        text: 'Telefone',
+                        align: 'center',
+                        value: 'telefones',
                     },
                     {
                         text: '',
@@ -118,6 +133,7 @@
             }
         },
         mounted () {
+            this.isLoading = true;
             this.fetchAllFuncionario().then(() => {
                 let arrPromisesUsuario = [];
                 let arrPromisesTelefone = [];
@@ -126,8 +142,10 @@
                     arrPromisesTelefone.push(this.fetchAllTelefone(funcionario.id_funcionario));
                 });
                 Promise.all(arrPromisesUsuario.concat(arrPromisesTelefone)).then(() => {
-                    console.log('carregou');
+                    this.isLoading = false;
                 });
+            }).catch(() => {
+                this.isLoading = false
             })
         }
     }

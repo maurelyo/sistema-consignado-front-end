@@ -68,7 +68,8 @@
                 fetchAllCliente: 'carteiraCliente/fetchAllCliente'
             }),
             ...mapGetters({
-                all: 'carteiraCliente/all'
+                all: 'carteiraCliente/all',
+                isLoading: 'carteiraCliente/isLoading'
             }),
         },
         data() {
@@ -97,7 +98,6 @@
                         value: 'action',
                     },
                 ],
-                isLoading: false,
                 search: '',
             }
         },
