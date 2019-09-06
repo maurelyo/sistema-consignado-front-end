@@ -19,7 +19,7 @@
 
             <v-tooltip bottom>
                 <template v-slot:activator="{ on }">
-                    <v-btn icon color="grey" @click="userFactory().logout()" v-on="on">
+                    <v-btn icon color="grey" @click="logout()" v-on="on">
                         <v-icon>mdi-power</v-icon>
                     </v-btn>
                 </template>
@@ -162,6 +162,9 @@
             }
         },
         methods: {
+            logout() {
+                userFactory().logout()
+            },
             ...mapActions({
                 setRoutes: 'acl/setRoutes',
                 loadPermissoes: 'acl/loadPermissoes',
@@ -177,7 +180,7 @@
                 if (this.isAuthenticated) {
                     this.loadPermissoes().then(() => {
                         if (this.getPermissoes.length === 0) {
-                            userFactory().logout();
+                            this.logout();
                         }
                         this.setRoutes(this.$router.options.routes)
                     })

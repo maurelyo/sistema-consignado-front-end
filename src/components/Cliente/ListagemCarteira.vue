@@ -69,6 +69,10 @@
             }),
             ...mapGetters({
                 all: 'carteiraCliente/all',
+            }),
+        },
+        computed: {
+            ...mapGetters({
                 isLoading: 'carteiraCliente/isLoading'
             }),
         },

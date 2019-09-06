@@ -42,7 +42,7 @@
                                     :rules="[rules.required]"
                                     required
                             ></v-text-field>
-                            <v-btn type="submit" depressed block class="botao-prosseguir mt-5">
+                            <v-btn type="submit" :loading="isLoading" depressed block class="botao-prosseguir mt-5">
                                 {{ isFormRecuperarSenha ? 'Enviar link para login' : 'Prosseguir'}}
                             </v-btn>
                             <v-btn depressed block class="mt-5" v-if="isFormRecuperarSenha"
@@ -103,6 +103,7 @@
             submit(e) {
                 e.preventDefault();
                 if (this.$refs.form.validate()) {
+                    this.isLoading = true;
                     let objParams = {
                         email: this.email,
                     };
@@ -115,21 +116,25 @@
                                 text: 'E-mail enviado com sucesso',
                                 color: 'success',
                             });
+                            this.isLoading = false;
                         }).catch(error => {
                             this.addToast({
                                 text: getMessage(error),
                                 color: 'error',
                             });
+                            this.isLoading = false;
                         });
                     } else {
                         this.create({...objParams, password: this.password}).then(response => {
                             userFactory().setToken(response.data.token);
+                            this.isLoading = false;
                             window.location.href = window.location.origin;
                         }).catch(error => {
                             this.addToast({
                                 text: getMessage(error),
                                 color: 'error',
                             });
+                            this.isLoading = false;
                         });
                     }
                 }
@@ -153,6 +158,7 @@
         },
         data() {
             return {
+                isLoading: false,
                 isFormRecuperarSenha: false,
                 valid: true,
                 email: '',
