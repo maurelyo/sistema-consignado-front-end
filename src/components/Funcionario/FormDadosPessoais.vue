@@ -97,7 +97,7 @@
                             dt_nascimento: this.dtNascimento.valueEnglishFormat,
                         }).then((id_funcionario) => {
                             // Caso seja um novo cadastro, abre a carteira de clientes
-                            return this.createCarteira(this.idFuncionario).then(() => {
+                            return this.createCarteira(id_funcionario).then(() => {
                                 this.$router.push({
                                         name: 'manter-funcionario',
                                         params: {id_funcionario}

@@ -28,7 +28,7 @@ export default {
             commit(types.FUNCIONARIO_LOADING, false);
         });
     },
-    fetch({commit, dispatch}, idFuncionario) {
+    fetch({commit}, idFuncionario) {
         commit(types.FUNCIONARIO_LOADING, true);
         return funcionarioResource.fetch(idFuncionario).then(response => {
             commit(types.FETCH_SUCCESS, response.data.data);
