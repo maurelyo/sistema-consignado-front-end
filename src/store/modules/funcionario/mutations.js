@@ -100,7 +100,7 @@ export default {
             if (registro[state.key] === payload.id_funcionario) {
                 return {
                     ...registro,
-                    no_usuario: payload.usuario[0].nu_telefone
+                    usuario: payload.usuario
                 }
             }
             return registro;

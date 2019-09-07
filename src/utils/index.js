@@ -44,4 +44,12 @@ const parseDate = (date) => {
     return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
 };
 
-export { getMessage, getColor, parseDate, sanitizeTelefone };
+const rulesValidationForm = {
+    required: value => !!value || 'Obrigatório.',
+    email: value => {
+        const pattern = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+        return pattern.test(value) || 'E-mail inválido.'
+    },
+};
+
+export { getMessage, getColor, parseDate, sanitizeTelefone, rulesValidationForm };

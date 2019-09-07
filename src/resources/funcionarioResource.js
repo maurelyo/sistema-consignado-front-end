@@ -67,4 +67,8 @@ export default class funcionarioResource {
     createUsuario(id, data = {}, query = {}) {
         return axios.post(`${this.url}/${id}/usuario`, data,{params: query});
     }
+
+    putUsuario(id, data = {}, query = {}) {
+        return axios.put(`${this.url}/${id}/usuario`, data, {params: query});
+    }
 }

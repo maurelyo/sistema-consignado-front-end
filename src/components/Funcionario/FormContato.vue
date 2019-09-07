@@ -1,9 +1,10 @@
 <template>
-    <v-container class="funcionario-form-dados-pessoais-wrapper">
+    <v-container class="funcionario-form-contato-wrapper">
         <v-form ref="form" v-model="formValid" @submit="submit">
             <v-row>
                 <v-col cols xs="12" sm="6" md="4" lg="4">
                     <v-text-field label="Número de celular"
+                                  masked
                                   v-mask="mask"
                                   v-model="nuTelefone"></v-text-field>
                 </v-col>

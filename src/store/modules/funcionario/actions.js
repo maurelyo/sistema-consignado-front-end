@@ -68,11 +68,15 @@ export default {
     fetchUsuario({commit}, idFuncionario) {
         commit(types.FUNCIONARIO_LOADING, true);
         return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
-            commit(types.FETCH_USUARIO_SUCCESS, {
-                id_funcionario: idFuncionario,
-                usuario: response.data.data
-            });
             commit(types.FUNCIONARIO_LOADING, false);
+            if (response.data.data) {
+                let objReponse = {
+                    id_funcionario: idFuncionario,
+                    usuario: response.data.data
+                };
+                commit(types.FETCH_USUARIO_SUCCESS, objReponse);
+                return objReponse;
+            }
         }).catch(error => {
             getMessage(error);
             commit(types.FUNCIONARIO_LOADING, false);
@@ -118,7 +122,7 @@ export default {
             commit(types.FUNCIONARIO_LOADING, false);
         });
     },
-    createUsuario({commit}, objParams) {
+    createUsuario({commit, dispatch}, objParams) {
         commit(types.FUNCIONARIO_LOADING, true);
         return funcionarioResource.createUsuario(objParams.id_funcionario, objParams).then(response => {
             commit(types.CREATE_USUARIO_SUCCESS, {
@@ -127,7 +131,26 @@ export default {
             });
             commit(types.FUNCIONARIO_LOADING, false);
         }).catch(error => {
-            getMessage(error);
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
+            commit(types.FUNCIONARIO_LOADING, false);
+        });
+    },
+    putUsuario({commit, dispatch}, objParams) {
+        commit(types.FUNCIONARIO_LOADING, true);
+        return telefoneResource.put(objParams.id_funcionario, objParams).then(response => {
+            commit(types.CREATE_USUARIO_SUCCESS, {
+                id_funcionario: objParams.id_funcionario,
+                usuario: response.data.data
+            });
+            commit(types.FUNCIONARIO_LOADING, false);
+        }).catch(error => {
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
             commit(types.FUNCIONARIO_LOADING, false);
         });
     },
