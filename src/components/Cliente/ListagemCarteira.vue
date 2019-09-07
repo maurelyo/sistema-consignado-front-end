@@ -1,7 +1,7 @@
 <template>
     <div class="listagem-carteira-wrapper">
         <v-card-title>
-            Carteira de Clientes
+            Minha carteira de clientes
             <div class="flex-grow-1"></div>
             <v-text-field
                     v-model="search"
@@ -24,8 +24,29 @@
         >
             <template v-slot:item.no_atendimento_situacao="{ item }">
                 <v-chip :color="getColor(item.no_atendimento_situacao)" dark class="text-uppercase">
-                    {{ item.no_atendimento_situacao ? item.no_atendimento_situacao : 'S/ atendimento' }}
+                    <div v-if="item.no_atendimento_situacao">
+                        {{ item.no_atendimento_situacao }}
+                    </div>
+                    <div v-if="!item.no_atendimento_situacao" class="font-italic">
+                        S/ atendimento
+                    </div>
                 </v-chip>
+            </template>
+            <template v-slot:item.dt_atendimento="{ item }">
+                <div v-if="item.dt_atendimento">
+                    {{ item.dt_atendimento | moment('LL [às] HH:MM') }}
+                </div>
+                <div v-if="!item.dt_atendimento" class="font-italic">
+                    Não realizado
+                </div>
+            </template>
+            <template v-slot:item.ds_observacao="{ item }">
+                <div v-if="item.ds_observacao">
+                    {{ item.ds_observacao }}
+                </div>
+                <div v-if="!item.ds_observacao" class="font-italic">
+                    Sem observações.
+                </div>
             </template>
             <template v-slot:item.action="{ item }">
                 <v-tooltip bottom>
@@ -94,6 +115,16 @@
                         text: 'Situação',
                         align: 'center',
                         value: 'no_atendimento_situacao',
+                    },
+                    {
+                        text: 'Último atendimento',
+                        align: 'center',
+                        value: 'dt_atendimento',
+                    },
+                    {
+                        text: 'Observações',
+                        align: 'left',
+                        value: 'ds_observacao',
                     },
                     {
                         text: '',

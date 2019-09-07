@@ -3,7 +3,7 @@
         <v-dialog v-model="isDialogOpen" persistent max-width="600px">
             <v-card>
                 <v-card-title>
-                    <span class="headline">Cadastrar Atendimento</span>
+                    <span class="headline">Criar atendimento</span>
                 </v-card-title>
                 <v-card-text>
                     <v-container>

@@ -21,7 +21,7 @@
                         height="200px"
                 ></v-card>
 
-                <v-btn text @click="step = 1">Anterior</v-btn>
+<!--                <v-btn text @click="step = 1">Anterior</v-btn>-->
 
                 <v-btn color="primary" @click="step = 3" :loading="isLoading">Próximo</v-btn>
             </v-stepper-content>
@@ -35,9 +35,9 @@
                         height="200px"
                 ></v-card>
 
-                <v-btn text @click="step = 2">Anterior</v-btn>
+<!--                <v-btn text @click="step = 2">Anterior</v-btn>-->
 
-                <v-btn color="primary" :loading="isLoading">Concluir</v-btn>
+                <v-btn color="primary" :loading="isLoading">Terminar</v-btn>
             </v-stepper-content>
         </v-stepper>
     </div>
