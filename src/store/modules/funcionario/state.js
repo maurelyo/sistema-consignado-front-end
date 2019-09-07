@@ -16,10 +16,10 @@ export default {
                 dt_nascimento: '',
                 tx_foto: null,
                 dt_alteracao: null,
-                id_usuario: null,
-                usuario: {},
-                telefones: [],
-                id_carteira: null
+                no_usuario: null,
+                ds_email: null,
+                id_carteira: null,
+                nu_telefone: null,
             },
         ],
         funcionarioGravar: {
@@ -27,9 +27,10 @@ export default {
             no_funcionario: '',
             dt_nascimento: '',
             tx_foto: null,
-            usuario: {},
-            telefones: [],
-            id_carteira: null
+            no_usuario: null,
+            ds_email: null,
+            id_carteira: null,
+            nu_telefone: null,
         },
         isLoading: false,
         isLoadingUsuario: false,

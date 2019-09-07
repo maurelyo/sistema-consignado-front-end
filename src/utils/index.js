@@ -8,13 +8,23 @@ const getMessage = (error, defaultMessage = 'Ops! Algo saiu errado') => {
 
 const getColor = (noAtendimentoSituacao) => {
     let color = 'grey darken-3';
+
     if (noAtendimentoSituacao) {
         switch (noAtendimentoSituacao.toLowerCase()) {
-            case 'fechado':
-                color = 'green';
+            case 'interessado':
+                color = 'success';
                 break;
             case 'agendado':
-                color = 'orange';
+                color = 'info';
+                break;
+            case 'ausente':
+                color = 'warning';
+                break;
+            case 'sem interesse':
+                color = 'error';
+                break;
+            case 'inadimplente':
+                color = 'error';
                 break;
         }
     }

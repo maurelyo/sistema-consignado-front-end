@@ -14,14 +14,6 @@ export default {
     getFuncionarioById: (state) => (id) => {
         return state.lista.find(registro => registro[state.key] === id)
     },
-    firstTelefone: (state) => (id) => {
-        let registro = state.lista.find(registro => registro[state.key] === id);
-        return registro && registro.telefones ? registro.telefones[0] : null
-    },
-    getUsuario: (state) => (id) => {
-        let registro = state.lista.find(registro => registro[state.key] === id);
-        return registro && registro.usuario ? registro.usuario : null
-    },
     getFuncionarioGravar: (state) => {
         return state.funcionarioGravar
     },

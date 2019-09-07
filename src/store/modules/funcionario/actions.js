@@ -49,19 +49,6 @@ export default {
             commit(types.TELEFONE_LOADING, false);
         });
     },
-    fetchAllTelefone({commit}, idFuncionario) {
-        commit(types.TELEFONE_LOADING, true);
-        return funcionarioResource.fetchAllTelefone(idFuncionario).then(response => {
-            commit(types.FETCH_ALL_TELEFONE_SUCCESS, {
-                idFuncionario,
-                lista: response.data.data
-            });
-            commit(types.TELEFONE_LOADING, false);
-        }).catch(error => {
-            getMessage(error);
-            commit(types.TELEFONE_LOADING, false);
-        });
-    },
     createUsuario({commit}, objParams) {
         commit(types.USUARIO_LOADING, true);
         return funcionarioResource.createUsuario(objParams.id_funcionario, objParams).then(response => {

@@ -13,7 +13,7 @@
         </v-card-title>
         <v-data-table
                 :headers="headers"
-                :items="all()"
+                :items="all"
                 hide-default-footer
                 class="elevation-1"
                 :loading="isLoading"
@@ -36,14 +36,14 @@
                 <div v-if="!item.dt_nascimento">-</div>
             </template>
 
-            <template v-slot:item.usuario="{ item }">
-                <div v-if="item.usuario">{{ item.usuario.ds_email }}</div>
-                <div v-if="!item.usuario">-</div>
+            <template v-slot:item.ds_email="{ item }">
+                <div v-if="item.ds_email">{{ item.ds_email }}</div>
+                <div v-if="!item.ds_email">-</div>
             </template>
 
-            <template v-slot:item.telefones="{ item }">
-                <div v-if="(item.telefones && item.telefones[0])">{{ item.telefones[0].nu_telefone }}</div>
-                <div v-if="!(item.telefones && item.telefones[0])">-</div>
+            <template v-slot:item.nu_telefone="{ item }">
+                <div v-if="item.nu_telefone">{{ item.nu_telefone }}</div>
+                <div v-if="!item.nu_telefone">-</div>
             </template>
 
             <template v-slot:item.action="{ item }">
@@ -81,15 +81,15 @@
             getColor: (noAtendimentoSituacao) => {
                 return getColor(noAtendimentoSituacao);
             },
-            all: () => [],
             ...mapActions({
                 fetchAllFuncionario: 'funcionario/fetchAll',
                 fetchUsuario: 'funcionario/fetchUsuario',
-                fetchAllTelefone: 'funcionario/fetchAllTelefone',
             }),
+        },
+        computed: {
             ...mapGetters({
                 all: 'funcionario/all',
-                firstTelefone: 'funcionario/firstTelefone',
+                isLoading: 'funcionario/isLoading',
             }),
         },
         data() {
@@ -114,12 +114,12 @@
                     {
                         text: 'E-mail',
                         align: 'center',
-                        value: 'usuario',
+                        value: 'ds_email',
                     },
                     {
                         text: 'Telefone',
                         align: 'center',
-                        value: 'telefones',
+                        value: 'nu_telefone',
                     },
                     {
                         text: '',
@@ -128,25 +128,11 @@
                         value: 'action',
                     },
                 ],
-                isLoading: false,
                 search: '',
             }
         },
         mounted () {
-            this.isLoading = true;
-            this.fetchAllFuncionario().then(() => {
-                let arrPromisesUsuario = [];
-                let arrPromisesTelefone = [];
-                this.all().map(funcionario => {
-                    arrPromisesUsuario.push(this.fetchUsuario(funcionario.id_funcionario));
-                    arrPromisesTelefone.push(this.fetchAllTelefone(funcionario.id_funcionario));
-                });
-                Promise.all(arrPromisesUsuario.concat(arrPromisesTelefone)).then(() => {
-                    this.isLoading = false;
-                });
-            }).catch(() => {
-                this.isLoading = false
-            })
+            this.fetchAllFuncionario();
         }
     }
 </script>

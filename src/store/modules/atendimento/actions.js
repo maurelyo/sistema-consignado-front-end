@@ -1,13 +1,18 @@
 import * as types from './mutation-types'
 import get from '@/resources/index'
 import {getMessage} from '@/utils'
+import cookies from "vue-cookies";
 
 const atendimentoResource = get('atendimento');
 const atendimentoSituacaoResource = get('atendimento-situacao');
 
 export default {
-    create({commit, dispatch}, objParams) {
+    create({commit, dispatch}, params) {
         commit(types.CREATE_LOADING, true);
+        let objParams = {
+            ...params,
+            id_funcionario: cookies.get('APOLO_FUNC')
+        };
         return atendimentoResource.create(objParams).then(response => {
             commit(types.CREATE_LOADING, false);
             commit(types.CREATE_SUCCESS, response.data.data);

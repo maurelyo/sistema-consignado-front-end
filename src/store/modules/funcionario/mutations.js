@@ -13,28 +13,6 @@ export default {
     [types.FETCH_ALL_SUCCESS] (state, lista) {
         state.lista = lista;
     },
-    [types.FETCH_ALL_TELEFONE_SUCCESS] (state, payload) {
-        state.lista = state.lista.map((registro) => {
-            if (registro[state.key] === payload.id_funcionario) {
-                return {
-                    ...registro,
-                    telefones: payload.lista
-                }
-            }
-            return registro;
-        });
-    },
-    [types.FETCH_USUARIO_SUCCESS] (state, payload) {
-        state.lista = state.lista.map((registro) => {
-            if (registro[state.key] === payload.id_funcionario) {
-                return {
-                    ...registro,
-                    usuario: payload.usuario
-                }
-            }
-            return registro;
-        });
-    },
     [types.CREATE_SUCCESS] (state, payload) {
         let arrNovaLista = state.lista;
         arrNovaLista.push(payload);
@@ -61,7 +39,7 @@ export default {
             if (registro[state.key] === payload.id_funcionario) {
                 return {
                     ...registro,
-                    usuario: payload.usuario
+                    no_usuario: payload.usuario[0].nu_telefone
                 }
             }
             return registro;
@@ -72,7 +50,7 @@ export default {
             if (registro[state.key] === payload.id_funcionario) {
                 return {
                     ...registro,
-                    telefones: payload.lista
+                    nu_telefone: payload.lista[0].nu_telefone
                 }
             }
             return registro;

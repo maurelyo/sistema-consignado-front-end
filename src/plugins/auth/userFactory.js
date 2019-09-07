@@ -20,12 +20,16 @@ export default function userFactory() {
 
             cookies.remove('LIENCE_AT', cookieOptions);
             cookies.remove('LIENCE_USER', cookieOptions);
-            cookies.remove('LIENCE_CARTEIRA', cookieOptions);
+            cookies.remove('APOLO_CART', cookieOptions);
+            cookies.remove('APOLO_FUNC', cookieOptions);
 
             window.location.href = resources.dominioCliente + 'login';
         },
         setCarteira: (idCarteira) => {
-            cookies.set('LIENCE_CARTEIRA', idCarteira)
+            cookies.set('APOLO_CART', idCarteira)
+        },
+        setFuncionario: (idFuncionario) => {
+            cookies.set('APOLO_FUNC', idFuncionario)
         },
         setToken: (strToken) => {
             cookies.set('LIENCE_AT', 'Bearer ' + strToken)

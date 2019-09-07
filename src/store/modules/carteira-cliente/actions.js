@@ -10,22 +10,24 @@ const atendimentoResource = get('atendimento');
 
 export default {
     async fetchAllCarteira() {
-        if (cookies.get('LIENCE_CARTEIRA')) {
+        if (cookies.get('APOLO_CART')) {
             return Promise.resolve();
         }
         return apoloResource.fetchAllCarteira().then((response) => {
             if (response.data.data.length === 0 ||
-                !response.data.data[0].id_carteira
+                !response.data.data[0].id_carteira ||
+                !response.data.data[0].id_funcionario
             ) {
-                Promise.reject('Nenhuma carteira cadastrada para o funcionário');
+                return Promise.reject('Nenhuma carteira cadastrada para o funcionário');
             }
             userFactory().setCarteira(response.data.data[0].id_carteira);
+            userFactory().setFuncionario(response.data.data[0].id_funcionario);
         });
     },
     async fetchAllCliente({dispatch, commit}) {
         commit(types.FETCH_ALL_LOADING, true);
         await dispatch('fetchAllCarteira');
-        apoloResource.fetchAllCarteiraCliente(cookies.get('LIENCE_CARTEIRA')).then(response => {
+        apoloResource.fetchAllCarteiraCliente(cookies.get('APOLO_CART')).then(response => {
             commit(types.FETCH_ALL_SUCCESS, response.data.data);
             commit(types.FETCH_ALL_LOADING, false);
         }).catch(error => {

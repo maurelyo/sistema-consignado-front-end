@@ -4,14 +4,14 @@ const resources = {
         "commonPrefix": ".lience.local",
         "resources": {
             "api": "//api.lience.local/",
-            "bansig": "//localhost:8080/"
+            "dominioCliente": "//localhost:8080/"
         }
     },
     "production": {
         "commonPrefix": ".lience.com.br",
         "resources": {
             "api": "//apolo.api.lience.com.br/",
-            "bansig": "//bansig.com.br/"
+            "dominioCliente": "//bansig.com/"
         }
     }
 };
