@@ -3,12 +3,23 @@ import get from '@/resources/index'
 import {getMessage} from '@/utils'
 
 const funcionarioResource = get('funcionario');
+const carteiraResource = get('carteira');
 
 export default {
     create({commit}, objParams) {
         commit(types.FUNCIONARIO_LOADING, true);
         return funcionarioResource.create(objParams).then(response => {
             commit(types.CREATE_SUCCESS, response.data.data);
+            commit(types.FUNCIONARIO_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FUNCIONARIO_LOADING, false);
+        });
+    },
+    put({commit}, objParams) {
+        commit(types.FUNCIONARIO_LOADING, true);
+        return funcionarioResource.put(objParams.id_funcionario, objParams).then(response => {
+            commit(types.PUT_SUCCESS, response.data.data);
             commit(types.FUNCIONARIO_LOADING, false);
         }).catch(error => {
             getMessage(error);
@@ -55,7 +66,7 @@ export default {
         commit(types.USUARIO_LOADING, true);
         return funcionarioResource.createUsuario(objParams.id_funcionario, objParams).then(response => {
             commit(types.CREATE_USUARIO_SUCCESS, {
-                idFuncionario: objParams.id_funcionario,
+                id_funcionario: objParams.id_funcionario,
                 usuario: response.data.data
             });
             commit(types.USUARIO_LOADING, false);
@@ -64,13 +75,23 @@ export default {
             commit(types.USUARIO_LOADING, false);
         });
     },
-    fetchUsuario({commit}, idFuncionario) {
+    fetchUsuario({commit}, id_funcionario) {
         commit(types.USUARIO_LOADING, true);
-        return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
+        return funcionarioResource.fetchUsuario(id_funcionario).then(response => {
             commit(types.FETCH_USUARIO_SUCCESS, {
-                idFuncionario,
+                id_funcionario,
                 usuario: response.data.data
             });
+            commit(types.USUARIO_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.USUARIO_LOADING, false);
+        });
+    },
+    createCarteira({commit}, id_funcionario) {
+        commit(types.USUARIO_LOADING, true);
+        return carteiraResource.create({id_funcionario}).then(response => {
+            commit(types.CREATE_CARTEIRA_SUCCESS, response.data.data);
             commit(types.USUARIO_LOADING, false);
         }).catch(error => {
             getMessage(error);

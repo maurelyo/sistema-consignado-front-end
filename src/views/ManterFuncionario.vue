@@ -1,7 +1,7 @@
 <template>
     <v-container class="manter-funcionario-wrapper">
         <v-row>
-            <v-col cols xs="12" sm="12" md="4" lg="6">
+            <v-col cols xs="12" sm="12" md="8" lg="6">
                 <stepper-manter-cadastro-funcionario></stepper-manter-cadastro-funcionario>
             </v-col>
         </v-row>

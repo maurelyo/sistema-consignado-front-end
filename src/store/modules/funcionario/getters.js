@@ -22,4 +22,7 @@ export default {
         let registro = state.lista.find(registro => registro[state.key] === id);
         return registro && registro.usuario ? registro.usuario : null
     },
+    getFuncionarioGravar: (state) => {
+        return state.funcionarioGravar
+    },
 };

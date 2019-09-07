@@ -13,15 +13,24 @@ export default {
             {
                 id_funcionario: '',
                 no_funcionario: '',
-                co_cpf: '',
                 dt_nascimento: '',
                 tx_foto: null,
                 dt_alteracao: null,
                 id_usuario: null,
                 usuario: {},
                 telefones: [],
+                id_carteira: null
             },
         ],
+        funcionarioGravar: {
+            id_funcionario: '',
+            no_funcionario: '',
+            dt_nascimento: '',
+            tx_foto: null,
+            usuario: {},
+            telefones: [],
+            id_carteira: null
+        },
         isLoading: false,
         isLoadingUsuario: false,
         isLoadingTelefone: false,

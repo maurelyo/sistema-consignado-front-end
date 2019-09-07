@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export default class baseResource {
+export default class funcionarioResource {
     constructor(url) {
         this.url = url;
     }

@@ -32,7 +32,7 @@
             </template>
 
             <template v-slot:item.dt_nascimento="{ item }">
-                <div v-if="item.dt_nascimento">{{ item.dt_nascimento | moment('DD/MM/YYYY') }}</div>
+                <div v-if="item.dt_nascimento">{{ item.dt_nascimento | moment('DD [de] MMMM') }}</div>
                 <div v-if="!item.dt_nascimento">-</div>
             </template>
 

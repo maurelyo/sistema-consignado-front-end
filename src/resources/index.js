@@ -23,6 +23,9 @@ const appResources = {
     funcionario: () => {
         return new funcionarioResource(`${endpoints.api}funcionario`);
     },
+    carteira: () => {
+        return new baseResource(`${endpoints.api}apolo/carteira`);
+    },
 };
 
 export default function get(name) {
