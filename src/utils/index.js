@@ -31,6 +31,12 @@ const getColor = (noAtendimentoSituacao) => {
     return color;
 };
 
+const sanitizeTelefone = (strTelefoneComMascara) => {
+    if (strTelefoneComMascara) {
+        return strTelefoneComMascara.replace(/\D/g,'');
+    }
+};
+
 const parseDate = (date) => {
     if (!date) return null
 
@@ -38,4 +44,4 @@ const parseDate = (date) => {
     return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
 };
 
-export { getMessage, getColor, parseDate };
+export { getMessage, getColor, parseDate, sanitizeTelefone };

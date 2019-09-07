@@ -16,24 +16,20 @@ export default {
                 dt_nascimento: '',
                 tx_foto: null,
                 dt_alteracao: null,
-                no_usuario: null,
-                ds_email: null,
                 id_carteira: null,
-                nu_telefone: null,
+                telefone: {
+                    id_telefone: null,
+                    nu_telefone: null,
+                },
+                usuario: {
+                    no_usuario: null,
+                    ds_email: null,
+                }
             },
         ],
-        funcionarioGravar: {
-            id_funcionario: '',
-            no_funcionario: '',
-            dt_nascimento: '',
-            tx_foto: null,
-            no_usuario: null,
-            ds_email: null,
-            id_carteira: null,
-            nu_telefone: null,
-        },
         isLoading: false,
-        isLoadingUsuario: false,
-        isLoadingTelefone: false,
+        constantes: {
+            ID_TIPO_TELEFONE_CELULAR: 1
+        }
     },
 };

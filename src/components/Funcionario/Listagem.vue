@@ -21,6 +21,7 @@
                 :sort-by="['no_funcionario']"
                 :sort-desc="[false]"
                 item-key="id_funcionario"
+                :items-per-page="100"
         >
             <template v-slot:item.tx_foto="{ item }">
                 <v-avatar

@@ -4,12 +4,6 @@ export default {
     [types.FUNCIONARIO_LOADING] (state, isLoading) {
         state.isLoading = isLoading;
     },
-    [types.USUARIO_LOADING] (state, isLoading) {
-        state.isLoadingUsuario = isLoading;
-    },
-    [types.TELEFONE_LOADING] (state, isLoading) {
-        state.isLoadingTelefone = isLoading;
-    },
     [types.FETCH_ALL_SUCCESS] (state, lista) {
         state.lista = lista;
     },
@@ -17,44 +11,23 @@ export default {
         let arrNovaLista = state.lista;
         arrNovaLista.push(payload);
         state.lista = arrNovaLista;
-        state.funcionarioGravar = payload;
     },
-    [types.PUT_SUCCESS] (state, payload) {
-        state.lista = state.lista.map((registro) => {
-            if (registro[state.key] === payload.id_funcionario) {
-                return {
-                    ...payload,
-                    ...registro,
+    [types.FETCH_SUCCESS] (state, payload) {
+        if (state.lista.find(registro => registro[state.key] === payload[state.key])) {
+            state.lista = state.lista.map((registro) => {
+                if (registro[state.key] === payload[state.key]) {
+                    return {
+                        ...payload,
+                        ...registro,
+                    }
                 }
-            }
-            return registro;
-        });
-        state.funcionarioGravar = {
-            ...payload,
-            ...state.funcionarioGravar
-        };
-    },
-    [types.CREATE_USUARIO_SUCCESS] (state, payload) {
-        state.lista = state.lista.map((registro) => {
-            if (registro[state.key] === payload.id_funcionario) {
-                return {
-                    ...registro,
-                    no_usuario: payload.usuario[0].nu_telefone
-                }
-            }
-            return registro;
-        });
-    },
-    [types.CREATE_TELEFONE_SUCCESS] (state, payload) {
-        state.lista = state.lista.map((registro) => {
-            if (registro[state.key] === payload.id_funcionario) {
-                return {
-                    ...registro,
-                    nu_telefone: payload.lista[0].nu_telefone
-                }
-            }
-            return registro;
-        });
+                return registro;
+            });
+        } else {
+            let arrNovaLista = state.lista;
+            arrNovaLista.push(payload);
+            state.lista = arrNovaLista;
+        }
     },
     [types.CREATE_CARTEIRA_SUCCESS] (state, payload) {
         state.lista = state.lista.map((registro) => {
@@ -66,10 +39,71 @@ export default {
             }
             return registro;
         });
-
-        state.funcionarioGravar = {
-            ...state.funcionarioGravar,
-            id_carteira: payload.id_carteira
-        };
+    },
+    [types.PUT_SUCCESS] (state, payload) {
+        state.lista = state.lista.map((registro) => {
+            if (registro[state.key] === payload.id_funcionario) {
+                return {
+                    ...payload,
+                    ...registro,
+                }
+            }
+            return registro;
+        });
+    },
+    [types.CREATE_TELEFONE_SUCCESS] (state, payload) {
+        state.lista = state.lista.map((registro) => {
+            if (registro[state.key] === payload.id_funcionario) {
+                return {
+                    ...registro,
+                    telefone: payload.telefone
+                }
+            }
+            return registro;
+        });
+    },
+    [types.FETCH_ALL_TELEFONE_SUCCESS] (state, payload) {
+        state.lista = state.lista.map((registro) => {
+            if (registro[state.key] === payload.id_funcionario) {
+                return {
+                    ...registro,
+                    telefone: payload.telefone
+                }
+            }
+            return registro;
+        });
+    },
+    [types.FETCH_USUARIO_SUCCESS] (state, payload) {
+        state.lista = state.lista.map((registro) => {
+            if (registro[state.key] === payload.id_funcionario) {
+                return {
+                    ...registro,
+                    usuario: payload.usuario
+                }
+            }
+            return registro;
+        });
+    },
+    [types.PUT_TELEFONE_SUCCESS] (state, payload) {
+        state.lista = state.lista.map((registro) => {
+            if (registro[state.key] === payload.id_funcionario) {
+                return {
+                    ...registro,
+                    telefone: payload.telefone
+                }
+            }
+            return registro;
+        });
+    },
+    [types.CREATE_USUARIO_SUCCESS] (state, payload) {
+        state.lista = state.lista.map((registro) => {
+            if (registro[state.key] === payload.id_funcionario) {
+                return {
+                    ...registro,
+                    no_usuario: payload.usuario[0].nu_telefone
+                }
+            }
+            return registro;
+        });
     },
 };

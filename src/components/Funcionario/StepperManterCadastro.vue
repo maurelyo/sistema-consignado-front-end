@@ -12,21 +12,13 @@
                 <funcionario-form-dados-pessoais :goStep="goStep"></funcionario-form-dados-pessoais>
             </v-stepper-content>
 
-            <v-stepper-step step="2" editable>Contato</v-stepper-step>
+            <v-stepper-step step="2" :editable="!!idFuncionario">Contato</v-stepper-step>
 
             <v-stepper-content step="2">
-                <v-card
-                        class="mb-12"
-                        color="grey lighten-1"
-                        height="200px"
-                ></v-card>
-
-<!--                <v-btn text @click="step = 1">Anterior</v-btn>-->
-
-                <v-btn color="primary" @click="step = 3" :loading="isLoading">Próximo</v-btn>
+                <funcionario-form-contato :goStep="goStep"></funcionario-form-contato>
             </v-stepper-content>
 
-            <v-stepper-step step="3" editable>Acesso ao sistema</v-stepper-step>
+            <v-stepper-step step="3" :editable="!!idFuncionario">Acesso ao sistema</v-stepper-step>
 
             <v-stepper-content step="3">
                 <v-card
@@ -37,7 +29,7 @@
 
 <!--                <v-btn text @click="step = 2">Anterior</v-btn>-->
 
-                <v-btn color="primary" :loading="isLoading">Terminar</v-btn>
+                <v-btn color="primary" :loading="isLoading">Finalizar</v-btn>
             </v-stepper-content>
         </v-stepper>
     </div>
@@ -47,10 +39,12 @@
     import {VBtn, VCard, VProgressLinear, VStepper, VStepperContent, VStepperStep,} from 'vuetify/lib'
     import FuncionarioFormDadosPessoais from "./FormDadosPessoais";
     import {mapGetters} from 'vuex'
+    import FuncionarioFormContato from "./FormContato";
 
     export default {
         name: "stepper-manter-cadastro-funcionario",
         components: {
+            FuncionarioFormContato,
             FuncionarioFormDadosPessoais,
             VBtn,
             VCard,
@@ -62,13 +56,15 @@
         data() {
             return {
                 step: 1,
-                idFuncionario: '',
+                idFuncionario: null,
                 isGravarDadosPessoais: false,
             }
         },
         computed: {
             ...mapGetters({
                 isLoading: 'funcionario/isLoading',
+                all: 'funcionario/all',
+                getFuncionarioById: 'funcionario/getFuncionarioById',
             }),
         },
         methods: {

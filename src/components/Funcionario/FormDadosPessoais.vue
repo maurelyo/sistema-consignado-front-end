@@ -15,17 +15,14 @@
                 </v-col>
             </v-row>
             <v-btn type="submit" :loading="isLoading" depressed class="primary mt-5">
-                Próximo
+                Prosseguir
             </v-btn>
         </v-form>
     </v-container>
 </template>
 
 <script>
-    // Número do celular
-    // Senha
-    // Confirmar
-    import {VCol, VContainer, VRow, VTextField, VBtn, VForm} from 'vuetify/lib'
+    import {VBtn, VCol, VContainer, VForm, VRow, VTextField} from 'vuetify/lib'
     import {mask} from 'vue-the-mask'
     import {mapActions, mapGetters} from 'vuex'
     import moment from 'moment'
@@ -58,9 +55,28 @@
                 errorMessage: []
             },
         }),
-        watch: {
-            getFuncionarioGravar() {
-                this.idFuncionario = this.getFuncionarioGravar.id_funcionario;
+        mounted() {
+            let idFuncionario = this.$route.params.id_funcionario;
+            if (idFuncionario) {
+                this.idFuncionario = idFuncionario;
+                let funcionario = this.getFuncionarioById(idFuncionario);
+                if (!funcionario) {
+                    this.fetch(idFuncionario).then(() => {
+                        funcionario = this.getFuncionarioById(idFuncionario);
+                        if (!funcionario) {
+                            this.addToast({
+                                text: 'Funcionário não encontrado',
+                                color: 'error',
+                            });
+                            return;
+                        }
+                        this.noFuncionario = funcionario.no_funcionario;
+                        this.dtNascimento.value = moment(funcionario.dt_nascimento).format('DD/MM/YYYY');
+                    });
+                    return;
+                }
+                this.noFuncionario = funcionario.no_funcionario;
+                this.dtNascimento.value = moment(funcionario.dt_nascimento).format('DD/MM/YYYY');
             }
         },
         methods: {
@@ -79,9 +95,14 @@
                         promises.push(this.create({
                             no_funcionario: this.noFuncionario,
                             dt_nascimento: this.dtNascimento.valueEnglishFormat,
-                        }).then(() => {
+                        }).then((id_funcionario) => {
                             // Caso seja um novo cadastro, abre a carteira de clientes
-                            return this.createCarteira(this.idFuncionario)
+                            return this.createCarteira(this.idFuncionario).then(() => {
+                                this.$router.push({
+                                        name: 'manter-funcionario',
+                                        params: {id_funcionario}
+                                })
+                            })
                         }))
                     }
                     Promise.all(promises).then(() => this.goStep(2)).catch(() => {
@@ -107,6 +128,7 @@
             ...mapActions({
                 create: 'funcionario/create',
                 put: 'funcionario/put',
+                fetch: 'funcionario/fetch',
                 createCarteira: 'funcionario/createCarteira',
                 addToast: 'toast/addToast',
             }),
@@ -114,7 +136,7 @@
         computed: {
             ...mapGetters({
                 isLoading: 'funcionario/isLoading',
-                getFuncionarioGravar: 'funcionario/getFuncionarioGravar',
+                getFuncionarioById: 'funcionario/getFuncionarioById',
             }),
         },
     }

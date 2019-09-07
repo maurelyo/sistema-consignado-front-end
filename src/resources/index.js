@@ -26,6 +26,9 @@ const appResources = {
     carteira: () => {
         return new baseResource(`${endpoints.api}apolo/carteira`);
     },
+    telefone: () => {
+        return new baseResource(`${endpoints.api}contato/telefone`);
+    },
 };
 
 export default function get(name) {
