@@ -19,6 +19,11 @@ const router = new Router({
             component: Login,
         },
         {
+            path: '/password/reset/:token',
+            name: 'password-reset',
+            component: Login,
+        },
+        {
             path: '/',
             name: 'home',
             redirect: () => {

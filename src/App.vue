@@ -188,7 +188,7 @@
             }
         },
         beforeCreate() {
-            if (!userFactory().token && this.$route.name !== 'login') {
+            if (!userFactory().token && (this.$route.name !== 'login' && this.$route.name !== 'password-reset')) {
                 this.$router.push('/login');
             }
         },

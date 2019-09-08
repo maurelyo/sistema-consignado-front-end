@@ -6,7 +6,7 @@
     >
         <v-row justify="center">
             <v-col cols xs="12" sm="6" md="4" lg="3" align="center">
-                <v-card class="elevation-12">
+                <v-card class="elevation-12" v-if="!isFormResetSenha">
                     <v-toolbar
                             class="toolbar"
                             dark
@@ -56,8 +56,55 @@
                                    target="_blank" class="esqueceu-senha">Esqueceu a senha?</a>
                             </v-col>
                         </v-row>
-                        <!--<v-btn text>Esqueceu sua senha?</v-btn>-->
                     </v-card-actions>
+                </v-card>
+                <v-card class="elevation-12" v-if="isFormResetSenha">
+                    <v-toolbar
+                            class="toolbar"
+                            dark
+                            flat>
+                        <v-toolbar-title>
+                            Defina uma nova senha
+                        </v-toolbar-title>
+                    </v-toolbar>
+                    <v-card-text>
+                        <v-form ref="form" v-model="valid" @submit="submit">
+                            <v-text-field
+                                    label="E-mail"
+                                    name="email"
+                                    v-model="email"
+                                    prepend-icon="mdi-account"
+                                    type="email"
+                                    :rules="[rules.required, rules.email]"
+                                    required
+                            ></v-text-field>
+                            <v-text-field
+                                    id="password_recuperar"
+                                    label="Senha"
+                                    v-model="password"
+                                    name="password"
+                                    prepend-icon="mdi-lock"
+                                    type="password"
+                                    :rules="[rules.required]"
+                                    required
+                            ></v-text-field>
+                            <v-text-field
+                                    id="password_confirmation"
+                                    label="Confirmar"
+                                    v-model="passwordConfirmation"
+                                    name="password"
+                                    prepend-icon="mdi-lock"
+                                    type="password"
+                                    :rules="[rules.required, rules.confirmation]"
+                                    required
+                            ></v-text-field>
+                            <v-btn type="submit" :loading="isLoading" depressed block class="botao-prosseguir mt-5">
+                                Prosseguir
+                            </v-btn>
+                            <v-btn depressed block class="mt-5"
+                                   @click="cancelarResetSenha">Cancelar</v-btn>
+                        </v-form>
+                    </v-card-text>
                 </v-card>
             </v-col>
         </v-row>
@@ -108,7 +155,7 @@
                         email: this.email,
                     };
                     if (this.isFormRecuperarSenha) {
-                        this.recuperarSenha(objParams).then(response => {
+                        return this.recuperarSenha(objParams).then(() => {
                             // userFactory().logout();
                             // window.location.href = window.location.origin;
                             this.isFormRecuperarSenha = false;
@@ -124,11 +171,17 @@
                             });
                             this.isLoading = false;
                         });
-                    } else {
-                        this.create({...objParams, password: this.password}).then(response => {
-                            userFactory().setToken(response.data.token);
-                            this.isLoading = false;
-                            window.location.href = window.location.origin;
+                    }
+                    if (this.isFormResetSenha) {
+                        objParams.token = this.$route.params.token;
+                        objParams.password = this.password;
+                        objParams.password_confirmation = this.passwordConfirmation;
+                        return this.resetarSenha(objParams).then(() => {
+                            // userFactory().logout();
+                            // window.location.href = window.location.origin;
+                            this.isFormRecuperarSenha = false;
+                            this.create({...objParams, password: this.password});
+                            // this.isLoading = false;
                         }).catch(error => {
                             this.addToast({
                                 text: getMessage(error),
@@ -137,19 +190,41 @@
                             this.isLoading = false;
                         });
                     }
+
+                    this.create({...objParams, password: this.password});
                 }
             },
             create(data = {}) {
                 return axios.post(
                     resources.api + 'login',
                     data
-                );
+                ).then(response => {
+                    userFactory().setToken(response.data.token);
+                    this.isLoading = false;
+                    window.location.href = window.location.origin;
+                }).catch(error => {
+                    this.addToast({
+                        text: getMessage(error),
+                        color: 'error',
+                    });
+                    this.isLoading = false;
+                });
             },
             recuperarSenha(data = {}) {
                 return axios.post(
                     resources.api + 'recuperar-senha',
                     data
                 );
+            },
+            resetarSenha(data = {}) {
+                return axios.post(
+                    resources.api + 'password/reset',
+                    data
+                );
+            },
+            cancelarResetSenha() {
+                this.isFormResetSenha = false;
+                this.$router.push('/login');
             },
             ...mapActions({
                 addToast: 'toast/addToast',
@@ -160,11 +235,14 @@
             return {
                 isLoading: false,
                 isFormRecuperarSenha: false,
+                isFormResetSenha: false,
                 valid: true,
                 email: '',
                 password: '',
+                passwordConfirmation: '',
                 rules: {
                     required: value => !!value || 'Obrigatório.',
+                    confirmation: value => value === this.password || 'Senha não confere.',
                     email: value => {
                         const pattern = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
                         return pattern.test(value) || 'E-mail inválido.'
@@ -173,6 +251,7 @@
             }
         },
         mounted() {
+            this.isFormResetSenha = this.$route.name === 'password-reset';
         }
     }
 </script>
