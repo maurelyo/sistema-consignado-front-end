@@ -184,6 +184,8 @@
                             no_usuario: response.data.data.no_usuario,
                             no_perfil: response.data.data.no_perfil,
                         };
+                        this.noPerfil = objUser.no_perfil;
+                        this.noUsuario = objUser.no_usuario;
                         userFactory().setUser(objUser);
                     }
                     this.isLoading = false;
@@ -220,13 +222,15 @@
         },
         mounted() {
             this.isAuthenticated = !!userFactory().token;
-            if (!userFactory().getFuncionario) {
-                this.fetchAllCarteira().then(() => {
+            if (this.isAuthenticated) {
+                if (!userFactory().getFuncionario) {
+                    this.fetchAllCarteira().then(() => {
+                        this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                    })
+                }
+                if (Object.entries(userFactory().cookieInfo).length === 0 && userFactory().getFuncionario) {
                     this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
-                })
-            }
-            if (Object.entries(userFactory().cookieInfo).length === 0 && userFactory().getFuncionario) {
-                this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                }
             }
         }
     }
