@@ -9,6 +9,7 @@ export default function userFactory() {
 
     return {
         token: cookies.get('LIENCE_AT'),
+        getFuncionario: cookies.get('APOLO_FUNC'),
         cookieInfo: cookies.get('LIENCE_USER') ? cookies.get('LIENCE_USER') : {},
         logout: () => {
             const endpoints = resources;
@@ -33,6 +34,9 @@ export default function userFactory() {
         },
         setToken: (strToken) => {
             cookies.set('LIENCE_AT', 'Bearer ' + strToken)
+        },
+        setUser: (object) => {
+            cookies.set('LIENCE_USER', object)
         }
     };
 }

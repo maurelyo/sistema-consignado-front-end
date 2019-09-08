@@ -17,23 +17,11 @@ const router = new Router({
             path: '/login',
             name: 'login',
             component: Login,
-            beforeEnter: (to, from, next) => {
-                if(userFactory().token) {
-                    next({name: 'carteira-cliente'});
-                }
-                next({name: 'login'})
-            }
         },
         {
             path: '/password/reset/:token',
             name: 'password-reset',
             component: Login,
-            beforeEnter: (to, from, next) => {
-                if(userFactory().token) {
-                    next({name: 'carteira-cliente'});
-                }
-                next({name: 'password-reset'})
-            }
         },
         {
             path: '/',

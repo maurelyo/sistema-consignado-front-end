@@ -56,8 +56,8 @@
                         <v-col align="center" class="py-0">
                             <v-list-item>
                                 <v-list-item-content>
-                                    <v-list-item-title>Rennan Cabral</v-list-item-title>
-                                    <v-list-item-subtitle>Administrador</v-list-item-subtitle>
+                                    <v-list-item-title>{{ noUsuario }}</v-list-item-title>
+                                    <v-list-item-subtitle>{{ noPerfil }}</v-list-item-subtitle>
                                 </v-list-item-content>
                             </v-list-item>
                         </v-col>
@@ -119,6 +119,10 @@
     import {userFactory} from '@/plugins/auth'
     import Toast from '@/plugins/toast/Toast'
     import {mapActions, mapGetters} from 'vuex'
+    import get from '@/resources/index'
+    import {getMessage} from '@/utils'
+
+    const funcionarioResource = get('funcionario');
 
     export default {
         components: {
@@ -159,6 +163,8 @@
                 drawer: true,
                 isAuthenticated: false,
                 itemsMenu,
+                noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
+                noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
             }
         },
         methods: {
@@ -168,7 +174,27 @@
             ...mapActions({
                 setRoutes: 'acl/setRoutes',
                 loadPermissoes: 'acl/loadPermissoes',
+                addToast: 'toast/addToast',
+                fetchAllCarteira: 'carteiraCliente/fetchAllCarteira',
             }),
+            recuperarDadosUsuarioLogado(idFuncionario) {
+                return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
+                    if (response.data.data) {
+                        let objUser = {
+                            no_usuario: response.data.data.no_usuario,
+                            no_perfil: response.data.data.no_perfil,
+                        };
+                        userFactory().setUser(objUser);
+                    }
+                    this.isLoading = false;
+                }).catch(error => {
+                    this.addToast({
+                        text: getMessage(error),
+                        color: 'error',
+                    });
+                    this.isLoading = false;
+                });
+            },
         },
         computed: {
             ...mapGetters({
@@ -194,6 +220,14 @@
         },
         mounted() {
             this.isAuthenticated = !!userFactory().token;
+            if (!userFactory().getFuncionario) {
+                this.fetchAllCarteira().then(() => {
+                    this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                })
+            }
+            if (Object.entries(userFactory().cookieInfo).length === 0 && userFactory().getFuncionario) {
+                this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+            }
         }
     }
 </script>
