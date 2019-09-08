@@ -11,7 +11,7 @@ const resources = {
         "commonPrefix": ".lience.com.br",
         "resources": {
             "api": "//apolo.api.lience.com.br/",
-            "dominioCliente": "//bansig.com/"
+            "dominioCliente": "//apolo.lience.com.br/"
         }
     }
 };

@@ -11,7 +11,7 @@
     "commonPrefix": ".lience.com.br",
     "resources": {
       "api": "//apolo.api.lience.com.br/",
-      "bansig": "//bansig.com.br/"
+      "bansig": "//apolo.lience.com.br/"
     }
   }
 }
