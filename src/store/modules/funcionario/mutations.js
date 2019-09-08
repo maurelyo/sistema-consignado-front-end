@@ -4,6 +4,9 @@ export default {
     [types.FUNCIONARIO_LOADING] (state, isLoading) {
         state.isLoading = isLoading;
     },
+    [types.FETCH_ALL_PERFIL_LOADING] (state, isLoading) {
+        state.isLoadingPerfil = isLoading;
+    },
     [types.FETCH_ALL_SUCCESS] (state, lista) {
         state.lista = lista;
     },
@@ -105,5 +108,8 @@ export default {
             }
             return registro;
         });
+    },
+    [types.FETCH_ALL_PERFIL_SUCCESS] (state, lista) {
+        state.listaPerfil = lista;
     },
 };

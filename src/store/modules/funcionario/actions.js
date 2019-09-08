@@ -5,6 +5,7 @@ import {getMessage} from '@/utils'
 const funcionarioResource = get('funcionario');
 const carteiraResource = get('carteira');
 const telefoneResource = get('telefone');
+const perfilResource = get('perfil');
 
 export default {
     create({commit}, objParams) {
@@ -125,11 +126,16 @@ export default {
     createUsuario({commit, dispatch}, objParams) {
         commit(types.FUNCIONARIO_LOADING, true);
         return funcionarioResource.createUsuario(objParams.id_funcionario, objParams).then(response => {
+            dispatch('toast/addToast', {
+                text: 'Enviamos um e-mail para o funcionário redefenir a senha',
+                color: 'success',
+            }, {root: true});
             commit(types.CREATE_USUARIO_SUCCESS, {
                 id_funcionario: objParams.id_funcionario,
                 usuario: response.data.data
             });
             commit(types.FUNCIONARIO_LOADING, false);
+            return true;
         }).catch(error => {
             dispatch('toast/addToast', {
                 text: getMessage(error),
@@ -140,18 +146,36 @@ export default {
     },
     putUsuario({commit, dispatch}, objParams) {
         commit(types.FUNCIONARIO_LOADING, true);
-        return telefoneResource.put(objParams.id_funcionario, objParams).then(response => {
+        return funcionarioResource.putUsuario(objParams.id_funcionario, objParams).then(response => {
+            dispatch('toast/addToast', {
+                text: 'Cadastro atualizado com sucesso',
+                color: 'success',
+            }, {root: true});
             commit(types.CREATE_USUARIO_SUCCESS, {
                 id_funcionario: objParams.id_funcionario,
                 usuario: response.data.data
             });
             commit(types.FUNCIONARIO_LOADING, false);
+            return true;
         }).catch(error => {
             dispatch('toast/addToast', {
                 text: getMessage(error),
                 color: 'error',
             }, {root: true});
             commit(types.FUNCIONARIO_LOADING, false);
+        });
+    },
+    fetchAllPerfil({commit, dispatch}) {
+        commit(types.FETCH_ALL_PERFIL_LOADING, true);
+        return perfilResource.fetchAll().then(response => {
+            commit(types.FETCH_ALL_PERFIL_SUCCESS, response.data.data);
+            commit(types.FETCH_ALL_PERFIL_LOADING, false);
+        }).catch(error => {
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
+            commit(types.FETCH_ALL_PERFIL_LOADING, false);
         });
     },
 };

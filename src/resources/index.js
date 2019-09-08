@@ -29,6 +29,9 @@ const appResources = {
     telefone: () => {
         return new baseResource(`${endpoints.api}contato/telefone`);
     },
+    perfil: () => {
+        return new baseResource(`${endpoints.api}role`);
+    },
 };
 
 export default function get(name) {

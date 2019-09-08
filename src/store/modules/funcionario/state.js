@@ -27,7 +27,14 @@ export default {
                 }
             },
         ],
+        listaPerfil: [
+            {
+                "id": null,
+                "name": null
+            }
+        ],
         isLoading: false,
+        isLoadingPerfil: false,
         constantes: {
             ID_TIPO_TELEFONE_CELULAR: 1
         }

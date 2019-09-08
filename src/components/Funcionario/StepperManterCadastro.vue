@@ -6,7 +6,7 @@
                 v-if="isLoading"
         ></v-progress-linear>
         <v-stepper v-model="step" vertical>
-            <v-stepper-step step="1" editable :complete="!!idFuncionario">Dados pessoais</v-stepper-step>
+            <v-stepper-step step="1" editable>Dados pessoais</v-stepper-step>
 
             <v-stepper-content step="1">
                 <funcionario-form-dados-pessoais :goStep="goStep"></funcionario-form-dados-pessoais>
