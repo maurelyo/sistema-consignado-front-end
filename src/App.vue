@@ -50,7 +50,8 @@
                             <v-avatar
                                     class="profile"
                                     size="112">
-                                <v-img src="@/assets/img/default-profile-icon-24.png"></v-img>
+                                <v-img v-if="txFoto" :src="txFoto"></v-img>
+                                <v-img v-if="!txFoto" src="@/assets/img/default-profile-icon-24.png"></v-img>
                             </v-avatar>
                         </v-col>
                         <v-col align="center" class="py-0">
@@ -165,6 +166,7 @@
                 itemsMenu,
                 noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
                 noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
+                txFoto: userFactory().cookieInfo ? userFactory().cookieInfo.tx_foto : null,
             }
         },
         methods: {
@@ -183,9 +185,11 @@
                         let objUser = {
                             no_usuario: response.data.data.no_usuario,
                             no_perfil: response.data.data.no_perfil,
+                            tx_foto: response.data.data.tx_foto,
                         };
                         this.noPerfil = objUser.no_perfil;
                         this.noUsuario = objUser.no_usuario;
+                        this.txFoto = objUser.tx_foto;
                         userFactory().setUser(objUser);
                     }
                     this.isLoading = false;

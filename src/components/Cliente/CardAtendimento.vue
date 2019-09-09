@@ -28,7 +28,8 @@
                                     <v-avatar
                                             class="profile"
                                             size="50">
-                                        <v-img src="@/assets/img/default-profile-icon-24.png"></v-img>
+                                        <v-img v-if="item.tx_foto" :src="item.tx_foto"></v-img>
+                                        <v-img v-if="!item.tx_foto" src="@/assets/img/default-profile-icon-24.png"></v-img>
                                     </v-avatar>
                                 </td>
                                 <td>
