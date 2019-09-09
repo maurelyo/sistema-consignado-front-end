@@ -217,7 +217,7 @@
         mounted() {
             let idCliente = this.$route.params.id_cliente;
             this.telefones = this.allTelefone(idCliente);
-            if (!this.telefones) {
+            if (!this.telefones.length) {
                 this.fetchAllTelefone(idCliente).then(() => {
                     this.telefones = this.allTelefone(idCliente);
                 });
