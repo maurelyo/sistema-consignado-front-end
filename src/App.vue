@@ -30,11 +30,9 @@
                              v-if="isAuthenticated"
                              v-model="drawer">
             <v-list-item>
-                <v-list-item-content>
-                    <v-list-item-title class="title">
-                        Apolo
-                    </v-list-item-title>
-                    <v-list-item-subtitle>
+                <v-list-item-content class="text-center ml-10">
+                    <v-img src="@/assets/img/apolo_slim.png" max-width="80" class="ml-8"></v-img>
+                    <v-list-item-subtitle class="ml-n10">
                         consignados
                     </v-list-item-subtitle>
                 </v-list-item-content>
