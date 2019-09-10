@@ -38,7 +38,7 @@ const sanitizeTelefone = (strTelefoneComMascara) => {
 };
 
 const parseDate = (date) => {
-    if (!date) return null
+    if (!date) return null;
 
     const [month, day, year] = date.split('/')
     return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
@@ -52,4 +52,20 @@ const rulesValidationForm = {
     },
 };
 
-export { getMessage, getColor, parseDate, sanitizeTelefone, rulesValidationForm };
+const formatCpf = (cpf) => {
+    //retira os caracteres indesejados...
+    cpf = cpf.replace(/[^\d]/g, "");
+
+    //realizar a formatação...
+    return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+};
+
+const formatPhone = (tel) => {
+    //retira os caracteres indesejados...
+    tel = tel.replace(/[^\d]/g, "");
+
+    //realizar a formatação...
+    return tel.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+};
+
+export { getMessage, getColor, parseDate, sanitizeTelefone, rulesValidationForm, formatCpf, formatPhone };

@@ -22,6 +22,11 @@
                 :sort-desc="[false, true]"
                 item-key="id_cliente"
         >
+            <template v-slot:item.co_cpf="{ item }">
+                <div v-if="item.co_cpf">
+                    {{ formatCpf(item.co_cpf) }}
+                </div>
+            </template>
             <template v-slot:item.no_atendimento_situacao="{ item }">
                 <v-chip :color="getColor(item.no_atendimento_situacao)" dark class="text-uppercase">
                     <div v-if="item.no_atendimento_situacao">
@@ -68,7 +73,7 @@
 <script>
     import {VBtn, VCardTitle, VChip, VDataTable, VIcon, VTextField, VTooltip,} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
-    import {getColor} from '@/utils'
+    import {getColor, formatCpf} from '@/utils'
 
     export default {
         name: 'listagem-carteira',
@@ -99,6 +104,7 @@
         },
         data() {
             return {
+                formatCpf,
                 headers: [
                     {
                         text: 'Nome',

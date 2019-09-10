@@ -25,16 +25,27 @@
             </v-row>
             <v-divider></v-divider>
             <v-row class="mb-n5" v-if="cliente.dt_nascimento">
-                <v-col cols="12" class="f500">
+                <v-col cols xs="12" sm="4" md="12" lg="4" class="f500 mb-n5">
                     Data de nascimento:
-                    <span class="font-weight-black">
-                        {{ cliente.dt_nascimento | moment('DD/MM/YYYY') }}
-                    </span>
+                </v-col>
+                <v-col cols xs="12" sm="8" md="12" lg="8" class="font-weight-black">
+                    {{ cliente.dt_nascimento | moment('DD/MM/YYYY') }}
                 </v-col>
             </v-row>
-            <v-row>
-                <v-col cols="12" class="f500">
-                    CPF: <span class="font-weight-black">{{ cliente.co_cpf }}</span>
+            <v-row class="mb-n5" v-if="cliente.dt_nascimento">
+                <v-col cols xs="12" sm="4" md="12" lg="4" class="f500 mb-n5">
+                    Idade:
+                </v-col>
+                <v-col cols xs="12" sm="8" md="12" lg="8" class="font-weight-black">
+                    {{ cliente.dt_nascimento | moment('from', 'now', true) }}
+                </v-col>
+            </v-row>
+            <v-row class="mb-n5" v-if="cliente.co_cpf">
+                <v-col cols xs="12" sm="4" md="12" lg="4" class="f500 mb-n5">
+                    CPF:
+                </v-col>
+                <v-col cols xs="12" sm="8" md="12" lg="8" class="font-weight-black">
+                    {{ formatCpf(cliente.co_cpf) }}
                 </v-col>
             </v-row>
         </v-card-text>
@@ -55,6 +66,7 @@
         VRow,
     } from 'vuetify/lib';
     import {mapActions, mapGetters} from 'vuex'
+    import {formatCpf} from '@/utils'
     import './CardDadosPessoais.scss';
 
     export default {
@@ -86,6 +98,7 @@
         data () {
             return {
                 cliente: null,
+                formatCpf
             }
         },
         watch: {
