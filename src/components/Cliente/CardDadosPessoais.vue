@@ -84,6 +84,7 @@
             VRow,
         },
         methods: {
+            formatCpf,
             ...mapActions({
                 fetchCliente: 'carteiraCliente/fetchCliente'
             }),
@@ -97,8 +98,7 @@
         },
         data () {
             return {
-                cliente: null,
-                formatCpf
+                cliente: null
             }
         },
         watch: {

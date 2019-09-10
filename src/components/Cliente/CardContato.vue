@@ -25,15 +25,18 @@
                             ></v-divider>
                         </template>
                     </v-list>
+                    <div v-else>
+                        <nothing-here></nothing-here>
+                    </div>
                     <v-divider v-if="telefones.length"></v-divider>
-                    <v-row>
-                        <v-col align="center">
-                            <v-btn depressed text icon-left color="tertiary" disabled>
-                                <v-icon>mdi-plus-circle</v-icon>
-                                Adicionar
-                            </v-btn>
-                        </v-col>
-                    </v-row>
+                    <!--<v-row>-->
+                        <!--<v-col align="center">-->
+                            <!--<v-btn depressed text icon-left color="tertiary" disabled>-->
+                                <!--<v-icon>mdi-plus-circle</v-icon>-->
+                                <!--Adicionar-->
+                            <!--</v-btn>-->
+                        <!--</v-col>-->
+                    <!--</v-row>-->
                 </v-tab-item>
                 <v-tab-item value="tab-email" key="tab-email">
                     <v-list v-if="emails.length">
@@ -52,6 +55,9 @@
                             ></v-divider>
                         </template>
                     </v-list>
+                    <div v-else>
+                        <nothing-here></nothing-here>
+                    </div>
                 </v-tab-item>
                 <v-tab-item value="tab-endereco" key="tab-endereco">
                     <v-list v-if="enderecos.length">
@@ -104,6 +110,9 @@
                             ></v-divider>
                         </template>
                     </v-list>
+                    <div v-else>
+                        <nothing-here></nothing-here>
+                    </div>
                 </v-tab-item>
             </v-tabs-items>
         </v-card-text>
@@ -149,10 +158,12 @@
     import './CardContato.scss'
     import {mapActions, mapGetters} from 'vuex'
     import {formatPhone} from '@/utils'
+    import NothingHere from "../NothingHere";
 
     export default {
         name: "cliente-card-contato",
         components: {
+            NothingHere,
             VBottomNavigation,
             VBtn,
             VCard,
