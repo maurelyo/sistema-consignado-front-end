@@ -87,9 +87,7 @@
             VTooltip,
         },
         methods: {
-            getColor: (noAtendimentoSituacao) => {
-                return getColor(noAtendimentoSituacao);
-            },
+            getColor,
             ...mapActions({
                 fetchAllCliente: 'carteiraCliente/fetchAllCliente'
             }),

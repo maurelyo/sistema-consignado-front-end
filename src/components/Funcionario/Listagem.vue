@@ -43,7 +43,7 @@
             </template>
 
             <template v-slot:item.nu_telefone="{ item }">
-                <div v-if="item.nu_telefone">{{ item.nu_telefone }}</div>
+                <div v-if="item.nu_telefone">{{ formatPhone(item.nu_telefone) }}</div>
                 <div v-if="!item.nu_telefone">-</div>
             </template>
 
@@ -65,7 +65,7 @@
 <script>
     import {VAvatar, VBtn, VCardTitle, VDataTable, VIcon, VImg, VTextField, VTooltip} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
-    import {getColor} from '@/utils'
+    import {getColor, formatPhone} from '@/utils'
     import AclContainer from "../../plugins/acl/AclContainer";
 
     export default {
@@ -79,9 +79,8 @@
             VImg, VBtn, VIcon, VTooltip
         },
         methods: {
-            getColor: (noAtendimentoSituacao) => {
-                return getColor(noAtendimentoSituacao);
-            },
+            getColor,
+            formatPhone,
             ...mapActions({
                 fetchAllFuncionario: 'funcionario/fetchAll',
                 fetchUsuario: 'funcionario/fetchUsuario',

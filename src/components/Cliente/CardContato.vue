@@ -14,7 +14,7 @@
                             <v-list-item :key="index">
                                 <v-list-item-content>
                                     <v-list-item-title class="nu_telefone font-weight-black primary--text">
-                                        {{ item.nu_telefone }}
+                                        {{ formatPhone(item.nu_telefone) }}
                                     </v-list-item-title>
                                     <v-list-item-subtitle>{{ item.no_tipo_telefone }}</v-list-item-subtitle>
                                 </v-list-item-content>
@@ -148,6 +148,7 @@
     } from 'vuetify/lib'
     import './CardContato.scss'
     import {mapActions, mapGetters} from 'vuex'
+    import {formatPhone} from '@/utils'
 
     export default {
         name: "cliente-card-contato",
@@ -180,6 +181,7 @@
             }
         },
         methods: {
+            formatPhone,
             listarEmail() {
                 this.tab = 'tab-email';
                 let idCliente = this.$route.params.id_cliente;

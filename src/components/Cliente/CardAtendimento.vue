@@ -111,9 +111,7 @@
             DialogCadastrar,
         },
         methods: {
-            getColor: (noAtendimentoSituacao) => {
-                return getColor(noAtendimentoSituacao);
-            },
+            getColor,
             toogleDialog: function () {
                 this.isDialogOpen = !this.isDialogOpen;
             }

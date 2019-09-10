@@ -86,9 +86,7 @@
             }
         },
         methods: {
-            getColor: (noAtendimentoSituacao) => {
-                return getColor(noAtendimentoSituacao);
-            },
+            getColor
         },
         computed: {
             ...mapGetters({

@@ -65,7 +65,7 @@ const formatPhone = (tel) => {
     tel = tel.replace(/[^\d]/g, "");
 
     //realizar a formatação...
-    return tel.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+    return tel.replace(/(\d{2})(\d{0,10})(\d{4})/, "($1) $2-$3");
 };
 
 export { getMessage, getColor, parseDate, sanitizeTelefone, rulesValidationForm, formatCpf, formatPhone };
