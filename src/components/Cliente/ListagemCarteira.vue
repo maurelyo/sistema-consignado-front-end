@@ -1,20 +1,37 @@
 <template>
     <div class="listagem-carteira-wrapper">
         <v-card-title>
-            Minha carteira de clientes
-            <div class="flex-grow-1"></div>
-            <v-text-field
-                    v-model="search"
-                    append-icon="mdi-magnify"
-                    label="Pesquisar"
-                    single-line
-                    hide-details
-            ></v-text-field>
+            <v-row align="center">
+                <v-col cols xs="12" sm="4" md="4" lg="4">
+                    Minha carteira de clientes
+                </v-col>
+                <v-col cols xs="12" sm="4" md="4" lg="4">
+                    <v-select
+                            id="id_atendimento_situacao"
+                            name="id_atendimento_situacao"
+                            :items="allSituacao"
+                            label="Situação"
+                            :loading="isLoadingSituacao"
+                            v-model="atendimentoSituacao"
+                            item-value="text"
+                            clearable
+                    ></v-select>
+                </v-col>
+                <v-col cols xs="12" sm="4" md="4" lg="4">
+                    <v-text-field
+                            v-model="search"
+                            append-icon="mdi-magnify"
+                            label="Pesquisar"
+                            single-line
+                            hide-details
+                            class="mb-5"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
         </v-card-title>
         <v-data-table
                 :headers="headers"
                 :items="all()"
-                hide-default-footer
                 class="elevation-1"
                 :loading="isLoading"
                 :search="search"
@@ -33,7 +50,7 @@
                         {{ item.no_atendimento_situacao }}
                     </div>
                     <div v-if="!item.no_atendimento_situacao" class="font-italic">
-                        S/ atendimento
+                        S/atendimento
                     </div>
                 </v-chip>
             </template>
@@ -71,25 +88,28 @@
 </template>
 
 <script>
-    import {VBtn, VCardTitle, VChip, VDataTable, VIcon, VTextField, VTooltip,} from 'vuetify/lib'
+    import {VBtn, VCardTitle, VChip, VCol, VDataTable, VIcon, VRow, VSelect, VTextField, VTooltip} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
-    import {getColor, formatCpf} from '@/utils'
+    import {formatCpf, getColor} from '@/utils'
 
     export default {
         name: 'listagem-carteira',
         components: {
-            VCardTitle,
+            VCardTitle, VRow, VCol,
             VTextField,
             VDataTable,
             VChip,
             VIcon,
             VBtn,
             VTooltip,
+            VSelect,
         },
         methods: {
+            formatCpf,
             getColor,
             ...mapActions({
-                fetchAllCliente: 'carteiraCliente/fetchAllCliente'
+                fetchAllCliente: 'carteiraCliente/fetchAllCliente',
+                fetchAllSituacao: 'atendimento/fetchAllSituacao',
             }),
             ...mapGetters({
                 all: 'carteiraCliente/all',
@@ -97,12 +117,14 @@
         },
         computed: {
             ...mapGetters({
-                isLoading: 'carteiraCliente/isLoading'
+                isLoading: 'carteiraCliente/isLoading',
+                isLoadingSituacao: 'atendimento/isLoadingSituacao',
+                allSituacao: 'atendimento/allSituacao',
             }),
         },
         data() {
             return {
-                formatCpf,
+                atendimentoSituacao: null,
                 headers: [
                     {
                         text: 'Nome',
@@ -119,6 +141,10 @@
                         text: 'Situação',
                         align: 'center',
                         value: 'no_atendimento_situacao',
+                        filter: (value) => {
+                            if (!this.allSituacao || !this.atendimentoSituacao) return true;
+                            return value === this.atendimentoSituacao
+                        },
                     },
                     {
                         text: 'Último atendimento',
@@ -141,7 +167,8 @@
             }
         },
         mounted () {
-            this.fetchAllCliente()
+            this.fetchAllSituacao();
+            this.fetchAllCliente();
         }
     }
 </script>
