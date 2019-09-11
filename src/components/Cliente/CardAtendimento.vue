@@ -36,7 +36,7 @@
                                     <p class="pt-3 mb-0" v-if="item.no_funcionario">{{ item.no_funcionario }}</p>
                                     <p class="grey--text text--darken-3"
                                        v-if="item.dt_atendimento">
-                                        {{ item.dt_atendimento | moment('HH:MM, DD/MM/YYYY') }}
+                                        {{ item.dt_atendimento | moment('H:mm, DD/MM/YYYY') }}
                                     </p>
                                 </td>
                                 <td>
@@ -45,7 +45,7 @@
                                         <v-col>
                                             <p class="pt-3 mb-0 f500"
                                                v-if="item.dt_retorno">
-                                                Retornar {{ item.dt_retorno | moment('LL [às] HH:MM') }}
+                                                Retornar {{ item.dt_retorno | moment('LL [às] H:mm') }}
                                             </p>
                                             <p v-if="item.ds_observacao">{{ item.ds_observacao }}</p>
                                             <p v-if="!item.ds_observacao" class="font-italic">Sem observações.</p>

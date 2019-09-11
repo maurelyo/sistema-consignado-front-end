@@ -33,7 +33,7 @@
             </v-row>
             <v-row class="mt-n5">
                 <v-col cols="12" v-if="ultimoAtendimento.dt_atendimento">
-                    Última atualização em {{ ultimoAtendimento.dt_atendimento | moment('DD/MM/YYYY [às] HH:MM') }}
+                    Última atualização em {{ ultimoAtendimento.dt_atendimento | moment('DD/MM/YYYY [às] H:mm') }}
                 </v-col>
             </v-row>
         </v-card-text>
