@@ -67,20 +67,7 @@
             <v-list dense
                     nav
                     rounded>
-                <v-list-item
-                        v-for="item in itemsMenu"
-                        :key="item.title"
-                        :to="{ name: item.routeName }"
-                        link
-                >
-                    <v-list-item-icon>
-                        <v-icon>{{ item.icon }}</v-icon>
-                    </v-list-item-icon>
-
-                    <v-list-item-content>
-                        <v-list-item-title>{{ item.title }}</v-list-item-title>
-                    </v-list-item-content>
-                </v-list-item>
+                <acl-menu :items-menu="itemsMenu"></acl-menu>
             </v-list>
         </v-navigation-drawer>
         <v-content class="grey-container-background">
@@ -108,7 +95,6 @@
         VList,
         VListItem,
         VListItemContent,
-        VListItemIcon,
         VListItemSubtitle,
         VListItemTitle,
         VNavigationDrawer,
@@ -120,11 +106,13 @@
     import {mapActions, mapGetters} from 'vuex'
     import get from '@/resources/index'
     import {getMessage} from '@/utils'
+    import AclMenu from "./plugins/acl/AclMenu";
 
     const funcionarioResource = get('funcionario');
 
     export default {
         components: {
+            AclMenu,
             VApp,
             VAppBar,
             VAppBarNavIcon,
@@ -139,7 +127,6 @@
             VList,
             VListItem,
             VListItemContent,
-            VListItemIcon,
             VListItemSubtitle,
             VListItemTitle,
             VNavigationDrawer,

@@ -30,7 +30,9 @@
         },
         watch: {
             getRoutes() {
-                this.hasAccess = this.checkAcl(this.toName);
+                if (this.getRoutes.length > 0) {
+                    this.hasAccess = this.checkAcl(this.toName);
+                }
             }
         },
     }

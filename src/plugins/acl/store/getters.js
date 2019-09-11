@@ -19,8 +19,10 @@ export default {
 
         let arrPermissoes = getters.getPermissoes;
         let route = getters.findMatch(name);
+        if (!route) {
+            return false;
+        }
         let arrMultAcl = route.props.acl;
-
         if (Array.isArray(arrMultAcl)) {
             return getters.checkAclInArray({arrMultAcl, arrPermissoes})
         }
