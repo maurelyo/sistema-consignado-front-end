@@ -228,6 +228,7 @@
                 this.idAtendimentoSituacao = this.dtRetornoDate = this.dtRetornoTime = this.dsObservacao = null;
                 this.aceitaConfirmacaoEncerramento = false;
                 this.toogleDialog();
+                this.$router.push({name: 'carteira-cliente'});
             }
         },
         computed: {
