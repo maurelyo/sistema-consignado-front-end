@@ -56,7 +56,7 @@
             </template>
             <template v-slot:item.dt_atendimento="{ item }">
                 <div v-if="item.dt_atendimento">
-                    {{ item.dt_atendimento | moment('LL [às] H:mm') }}
+                    {{ item.dt_atendimento | moment('ll [às] H:mm') }}
                 </div>
                 <div v-if="!item.dt_atendimento" class="font-italic">
                     Não realizado
