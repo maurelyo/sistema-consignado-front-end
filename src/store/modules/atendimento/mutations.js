@@ -13,4 +13,10 @@ export default {
     [types.FETCH_ALL_SITUACAO_SUCCESS](state, lista) {
         state.listaSituacao = lista;
     },
+    [types.FETCH_ALL_ATENDIMENTO_LOADING] (state, isLoading) {
+        state.isLoadingLista = isLoading;
+    },
+    [types.FETCH_ALL_ATENDIMENTO_SUCCESS] (state, payload) {
+        state.lista = payload.lista;
+    }
 };

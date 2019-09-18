@@ -27,12 +27,12 @@ const router = new Router({
             path: '/',
             name: 'home',
             redirect: () => {
-                return userFactory().token ? {name: 'carteira-cliente'} : {name: 'login'}
+                return userFactory().token ? {name: 'atendimentos'} : {name: 'login'}
             },
         },
         {
-            path: '/cliente',
-            name: 'carteira-cliente',
+            path: '/atendimentos/:id_funcionario?',
+            name: 'atendimentos',
             component: ListaCarteiraCliente,
             props: {
                 acl: [
@@ -113,7 +113,7 @@ const router = new Router({
 });
 
 // router.options.routes.forEach((value) => {
-//     // if (value.name === 'carteira-cliente' || value.name === 'funcionarios') {
+//     // if (value.name === 'atendimentos' || value.name === 'funcionarios') {
 //     //     value.hasPermission = true;
 //     // }
 // });

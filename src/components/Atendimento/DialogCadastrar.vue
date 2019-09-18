@@ -101,21 +101,6 @@
                 </v-form>
             </v-card>
         </v-dialog>
-        <v-dialog v-model="isOpenDialogConfirmacaoEncerramento" persistent max-width="290">
-            <v-card>
-                <v-card-title class="headline">Deseja arquivar o cliente?</v-card-title>
-                <v-card-text>A situação informada removerá o cliente da sua carteira.</v-card-text>
-                <v-card-actions>
-                    <div class="flex-grow-1"></div>
-                    <v-btn color="green darken-1" text
-                           @click="toogleDialogConfirmacaoEncerramento()">Ainda não
-                    </v-btn>
-                    <v-btn color="green darken-1" text
-                           @click="aceitaEncerramento()">Arquivar
-                    </v-btn>
-                </v-card-actions>
-            </v-card>
-        </v-dialog>
     </v-row>
 </template>
 
@@ -138,7 +123,6 @@
         VTimePicker,
         VToolbar,
         VToolbarTitle,
-        VCardTitle,
     } from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
 
@@ -146,7 +130,6 @@
         name: "atendimento-dialog-cadastrar",
         components: {
             VForm,
-            VCardTitle,
             VToolbar,
             VToolbarTitle,
             VMenu,
@@ -171,7 +154,7 @@
         methods: {
             submit(e) {
                 e.preventDefault();
-                if (this.$refs.form.validate() && this.dialogConfirmacaoEncerramento()) {
+                if (this.$refs.form.validate()) {
                     this.cadastrarAtendimento();
                 }
             },
@@ -192,43 +175,29 @@
                     this.dtRetornoDate = null;
                 }
             },
-            dialogConfirmacaoEncerramento() {
-                if (this.getSituacaoById(this.idAtendimentoSituacao).in_encerra_atendimento &&
-                    !this.aceitaConfirmacaoEncerramento
-                ) {
-                    this.toogleDialogConfirmacaoEncerramento();
-                    return false;
-                }
-                return true;
-            },
-            aceitaEncerramento() {
-                this.toogleDialogConfirmacaoEncerramento();
-                this.cadastrarAtendimento();
-            },
-            toogleDialogConfirmacaoEncerramento() {
-                this.isOpenDialogConfirmacaoEncerramento = !this.isOpenDialogConfirmacaoEncerramento
-            },
             formatDate(date) {
-                if (!date) return null
+                if (!date) return null;
 
-                const [year, month, day] = date.split('-')
+                const [year, month, day] = date.split('-');
                 return `${day}/${month}/${year}`
             },
             parseDate(date) {
-                if (!date) return null
+                if (!date) return null;
 
-                const [day, month, year] = date.split('/')
+                const [day, month, year] = date.split('/');
                 return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
             },
             ...mapActions({
                 create: 'atendimento/create',
                 fetchAllSituacao: 'atendimento/fetchAllSituacao',
+                fetchAllCliente: 'carteiraCliente/fetchAllCliente',
             }),
             toogleDialogPrivate() {
                 this.idAtendimentoSituacao = this.dtRetornoDate = this.dtRetornoTime = this.dsObservacao = null;
-                this.aceitaConfirmacaoEncerramento = false;
                 this.toogleDialog();
-                this.$router.push({name: 'carteira-cliente'});
+                this.fetchAllCliente().then(() => {
+                    this.$router.push({name: 'detalhar-cliente', params: {id_cliente: this.getClienteProxAtendimento}});
+                });
             }
         },
         computed: {
@@ -237,13 +206,13 @@
                 allSituacao: 'atendimento/allSituacao',
                 constSituacaoAgendado: 'atendimento/getConstNoSituacaoAgendado',
                 getSituacaoById: 'atendimento/getSituacaoById',
+                getClienteProxAtendimento: 'carteiraCliente/getClienteProxAtendimento',
             }),
         },
         data() {
             return {
                 formValid: true,
                 isOpenDialogConfirmacaoEncerramento: false,
-                aceitaConfirmacaoEncerramento: false,
                 rules: {
                     required: value => !!value || 'Obrigatório.',
                 },

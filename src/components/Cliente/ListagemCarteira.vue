@@ -3,7 +3,7 @@
         <v-card-title>
             <v-row align="center">
                 <v-col cols xs="12" sm="4" md="4" lg="4">
-                    Minha carteira de clientes
+                    Histórico de atendimentos
                 </v-col>
                 <v-col cols xs="12" sm="4" md="4" lg="4">
                     <v-select
@@ -31,13 +31,13 @@
         </v-card-title>
         <v-data-table
                 :headers="headers"
-                :items="all()"
+                :items="all"
                 class="elevation-1"
                 :loading="isLoading"
                 :search="search"
-                :sort-by="['no_cliente', 'no_atendimento_situacao']"
-                :sort-desc="[false, true]"
-                item-key="id_cliente"
+                :sort-by="['dt_atendimento']"
+                :sort-desc="[true]"
+                item-key="id_atendimento"
         >
             <template v-slot:item.co_cpf="{ item }">
                 <div v-if="item.co_cpf">
@@ -91,6 +91,7 @@
     import {VBtn, VCardTitle, VChip, VCol, VDataTable, VIcon, VRow, VSelect, VTextField, VTooltip} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
     import {formatCpf, getColor} from '@/utils'
+    import {userFactory} from '@/plugins/auth'
 
     export default {
         name: 'listagem-carteira',
@@ -108,18 +109,26 @@
             formatCpf,
             getColor,
             ...mapActions({
-                fetchAllCliente: 'carteiraCliente/fetchAllCliente',
                 fetchAllSituacao: 'atendimento/fetchAllSituacao',
+                fetchAllAtendimento: 'atendimento/fetchAll',
             }),
-            ...mapGetters({
-                all: 'carteiraCliente/all',
-            }),
+            listarAtendimento() {
+                let idFuncionario = userFactory().getFuncionario;
+                if (this.$route.params.id_funcionario) {
+                    idFuncionario = this.$route.params.id_funcionario;
+                }
+                if (idFuncionario) {
+                    this.fetchAllAtendimento({idFuncionario})
+                }
+            }
         },
         computed: {
             ...mapGetters({
-                isLoading: 'carteiraCliente/isLoading',
-                isLoadingSituacao: 'atendimento/isLoadingSituacao',
                 allSituacao: 'atendimento/allSituacao',
+                isLoadingSituacao: 'atendimento/isLoadingSituacao',
+                all: 'atendimento/all',
+                isLoading: 'atendimento/isLoadingLista',
+                getIdFuncionarioLogado: 'carteiraCliente/getIdFuncionarioLogado',
             }),
         },
         data() {
@@ -147,7 +156,7 @@
                         },
                     },
                     {
-                        text: 'Último atendimento',
+                        text: 'Data',
                         align: 'center',
                         value: 'dt_atendimento',
                     },
@@ -166,9 +175,16 @@
                 search: '',
             }
         },
-        mounted () {
+        mounted() {
             this.fetchAllSituacao();
-            this.fetchAllCliente();
-        }
+            this.listarAtendimento()
+        },
+        watch: {
+            getIdFuncionarioLogado() {
+                if (this.getIdFuncionarioLogado) {
+                    this.listarAtendimento()
+                }
+            }
+        },
     }
 </script>

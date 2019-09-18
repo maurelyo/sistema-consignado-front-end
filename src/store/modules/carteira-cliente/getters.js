@@ -39,5 +39,11 @@ export default {
     getUltimoAtendimento: (state) => (id) => {
         let registro = state.lista.find(registro => registro[state.key] === id);
         return registro && registro.atendimentos ? registro.atendimentos[0] : null;
+    },
+    getIdFuncionarioLogado: (state) => {
+        return state.idFuncionarioLogado
+    },
+    getClienteProxAtendimento: (state) => {
+        return state.idClienteProxAtendimento;
     }
 };

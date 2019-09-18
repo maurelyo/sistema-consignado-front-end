@@ -1,9 +1,9 @@
 <template>
     <div>
         <v-list-item
-                v-for="item in itemsMenuHasAcces"
+                v-for="item in itemsMenuHasAccess"
                 :key="item.title"
-                :to="{ name: item.routeName }"
+                :to="{ name: item.routeName, params: {...item.params} }"
                 link
         >
             <v-list-item-icon>
@@ -38,7 +38,7 @@
         },
         data() {
             return {
-                itemsMenuHasAcces: []
+                itemsMenuHasAccess: []
             }
         },
         props: {
@@ -49,14 +49,23 @@
         },
         watch: {
             getRoutes() {
+                this.renderMenuItems()
+            },
+            itemsMenu() {
+                this.renderMenuItems()
+            }
+        },
+        methods: {
+            renderMenuItems() {
+                this.itemsMenuHasAccess = [];
                 if (this.getRoutes.length > 0 && this.itemsMenu.length > 0) {
                     this.itemsMenu.map(itemMenu => {
                         if (this.checkAcl(itemMenu.routeName)) {
-                            this.itemsMenuHasAcces.push(itemMenu)
+                            this.itemsMenuHasAccess.push(itemMenu)
                         }
                     });
                 }
             }
-        },
+        }
     }
 </script>

@@ -9,7 +9,7 @@ const clienteResource = get('cliente');
 const atendimentoResource = get('atendimento');
 
 export default {
-    async fetchAllCarteira() {
+    async fetchAllCarteira({commit}) {
         if (cookies.get('APOLO_CART')) {
             return Promise.resolve();
         }
@@ -22,13 +22,21 @@ export default {
             }
             userFactory().setCarteira(response.data.data[0].id_carteira);
             userFactory().setFuncionario(response.data.data[0].id_funcionario);
+
+            // Popula idFuncionario logado na store alem do cookie
+            commit(types.FETCH_FUNCIONARIO_LOGADO_SUCCESS, response.data.data[0].id_funcionario);
         });
     },
     async fetchAllCliente({dispatch, commit}) {
         commit(types.FETCH_ALL_LOADING, true);
         await dispatch('fetchAllCarteira');
         apoloResource.fetchAllCarteiraCliente(cookies.get('APOLO_CART')).then(response => {
-            commit(types.FETCH_ALL_SUCCESS, response.data.data);
+            if (response && response.data && response.data.data &&
+                response.data.data[0] &&
+                response.data.data[0].id_cliente
+            ) {
+                commit(types.FETCH_ALL_SUCCESS, {idCliente: response.data.data[0].id_cliente});
+            }
             commit(types.FETCH_ALL_LOADING, false);
         }).catch(error => {
             getMessage(error);

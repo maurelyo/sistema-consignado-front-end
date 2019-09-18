@@ -32,8 +32,8 @@ export default {
         }
         state.lista.push(cliente);
     },
-    [types.FETCH_ALL_SUCCESS] (state, lista) {
-        state.lista = lista;
+    [types.FETCH_ALL_SUCCESS] (state, payload) {
+        state.idClienteProxAtendimento = payload.idCliente;
     },
     [types.FETCH_ALL_TELEFONE_SUCCESS] (state, payload) {
         state.lista = state.lista.map((registro) => {
@@ -78,5 +78,8 @@ export default {
             }
             return registro;
         });
-    }
+    },
+    [types.FETCH_FUNCIONARIO_LOGADO_SUCCESS] (state, idFuncionarioLogado) {
+        state.idFuncionarioLogado = idFuncionarioLogado;
+    },
 };

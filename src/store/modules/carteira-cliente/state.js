@@ -29,5 +29,7 @@ export default {
         isLoadingEmail: false,
         isLoadingEndereco: false,
         isLoadingAtendimento: false,
+        idFuncionarioLogado: '',
+        idClienteProxAtendimento: '',
     },
 };

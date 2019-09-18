@@ -67,7 +67,7 @@
             <v-list dense
                     nav
                     rounded>
-                <acl-menu :items-menu="itemsMenu"></acl-menu>
+                <acl-menu :items-menu="itemsMenuTratado"></acl-menu>
             </v-list>
         </v-navigation-drawer>
         <v-content class="grey-container-background">
@@ -135,20 +135,15 @@
             VTooltip,
         },
         data() {
-            let itemsMenu = [
-                {title: 'Meus clientes', icon: 'mdi-wallet-outline', routeName: 'carteira-cliente'},
-                {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
-                {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
-            ];
-            itemsMenu = itemsMenu.filter((menu) => {
-                return this.$router.options.routes.find(route => route.name === menu.routeName);
-                // console.log(route);
-                // return route && route.hasPermission;
-            });
             return {
                 drawer: true,
                 isAuthenticated: false,
-                itemsMenu,
+                initialItemsMenu: [
+                    {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
+                    {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
+                    {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
+                ],
+                itemsMenu: [],
                 noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
                 noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
                 txFoto: userFactory().cookieInfo ? userFactory().cookieInfo.tx_foto : null,
@@ -163,6 +158,7 @@
                 loadPermissoes: 'acl/loadPermissoes',
                 addToast: 'toast/addToast',
                 fetchAllCarteira: 'carteiraCliente/fetchAllCarteira',
+                fetchAllCarteiraCliente: 'carteiraCliente/fetchAllCliente',
             }),
             recuperarDadosUsuarioLogado(idFuncionario) {
                 return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
@@ -190,7 +186,15 @@
         computed: {
             ...mapGetters({
                 getPermissoes: 'acl/getPermissoes',
+                getClienteProxAtendimento: 'carteiraCliente/getClienteProxAtendimento',
             }),
+            itemsMenuTratado: {
+                get() {
+                    return this.itemsMenu.filter((menu) => {
+                        return this.$router.options.routes.find(route => route.name === menu.routeName);
+                    })
+                },
+            },
         },
         watch: {
             isAuthenticated() {
@@ -202,6 +206,18 @@
                         this.setRoutes(this.$router.options.routes)
                     })
                 }
+            },
+            getClienteProxAtendimento() {
+                // Quando o Cliente de Proximo Atendimento é atualizado
+                // Altera o botão do menu com o novo id como parametro
+                let arrNovoMenu = this.initialItemsMenu;
+                arrNovoMenu.unshift({
+                    title: 'Atender',
+                    icon: 'mdi-phone-outgoing',
+                    routeName: 'detalhar-cliente',
+                    params: {id_cliente: this.getClienteProxAtendimento}
+                });
+                this.itemsMenu = arrNovoMenu;
             }
         },
         beforeCreate() {
@@ -220,6 +236,11 @@
                 if (Object.entries(userFactory().cookieInfo).length === 0 && userFactory().getFuncionario) {
                     this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
                 }
+            }
+        },
+        updated() {
+            if (!this.getClienteProxAtendimento) {
+                this.fetchAllCarteiraCliente();
             }
         }
     }

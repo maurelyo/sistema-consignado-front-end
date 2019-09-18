@@ -18,18 +18,39 @@ export default {
             commit(types.CREATE_SUCCESS, response.data.data);
             dispatch('carteiraCliente/fetchAllAtendimento', objParams.id_cliente, {root: true});
         }).catch(error => {
-            getMessage(error);
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
             commit(types.CREATE_LOADING, false);
         });
     },
-    fetchAllSituacao({commit}) {
+    fetchAllSituacao({commit, dispatch}) {
         commit(types.FETCH_ALL_SITUACAO_LOADING, true);
         return atendimentoSituacaoResource.fetchAll().then(response => {
             commit(types.FETCH_ALL_SITUACAO_SUCCESS, response.data.data);
             commit(types.FETCH_ALL_SITUACAO_LOADING, false);
         }).catch(error => {
-            getMessage(error);
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
             commit(types.FETCH_ALL_SITUACAO_LOADING, false);
+        });
+    },
+    fetchAll({commit, dispatch}, objParams) {
+        commit(types.FETCH_ALL_ATENDIMENTO_LOADING, true);
+        return atendimentoResource.fetchAll(objParams).then(response => {
+            commit(types.FETCH_ALL_ATENDIMENTO_SUCCESS, {
+                lista: response.data.data
+            });
+            commit(types.FETCH_ALL_ATENDIMENTO_LOADING, false);
+        }).catch(error => {
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
+            commit(types.FETCH_ALL_ATENDIMENTO_LOADING, false);
         });
     },
 };

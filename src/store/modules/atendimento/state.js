@@ -22,6 +22,22 @@ export default {
         isLoadingSituacao: false,
         constantes: {
             NO_ATENDIMENTO_SITUACAO_AGENDADO: 'agendado'
-        }
+        },
+        isLoadingLista: false,
+        lista: [
+            {
+                "id_atendimento": "",
+                "id_atendimento_situacao": "",
+                "no_atendimento_situacao": "",
+                "id_funcionario": "",
+                "no_funcionario": "",
+                "tx_foto": null,
+                "dt_atendimento": "",
+                "dt_retorno": null,
+                "ds_observacao": "",
+                "dt_alteracao": null,
+                "id_usuario": null
+            },
+        ],
     },
 };
