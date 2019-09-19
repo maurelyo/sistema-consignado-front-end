@@ -190,13 +190,18 @@
             ...mapActions({
                 create: 'atendimento/create',
                 fetchAllSituacao: 'atendimento/fetchAllSituacao',
-                fetchAllCliente: 'carteiraCliente/fetchAllCliente',
+                fetchAllCarteiraCliente: 'carteiraCliente/fetchAllCliente',
             }),
             toogleDialogPrivate() {
                 this.idAtendimentoSituacao = this.dtRetornoDate = this.dtRetornoTime = this.dsObservacao = null;
                 this.toogleDialog();
-                this.fetchAllCliente().then(() => {
-                    this.$router.push({name: 'detalhar-cliente', params: {id_cliente: this.getClienteProxAtendimento}});
+                this.fetchAllCarteiraCliente().then(() => {
+                    if (this.getClienteProxAtendimento) {
+                        this.$router.push({
+                            name: 'detalhar-cliente',
+                            params: {id_cliente: this.getClienteProxAtendimento}
+                        });
+                    }
                 });
             }
         },
