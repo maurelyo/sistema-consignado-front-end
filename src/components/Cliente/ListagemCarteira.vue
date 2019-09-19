@@ -1,7 +1,7 @@
 <template>
     <div class="listagem-carteira-wrapper">
         <v-card-title>
-            <v-row align="center">
+            <v-row class="text-center">
                 <v-col cols xs="12" sm="4" md="4" lg="4">
                     Histórico de atendimentos
                 </v-col>
@@ -76,11 +76,11 @@
                         <router-link :to="{ name: 'detalhar-cliente', params: { id_cliente: item.id_cliente } }"
                                      v-slot="{ href, route, navigate, isActive, isExactActive }">
                             <v-btn :href="href" @click="navigate" link icon color="grey darken-1" v-on="on">
-                                <v-icon>mdi-account-card-details-outline</v-icon>
+                                <v-icon>mdi-dots-horizontal</v-icon>
                             </v-btn>
                         </router-link>
                     </template>
-                    <span>Detalhar</span>
+                    <span>Ver mais</span>
                 </v-tooltip>
             </template>
         </v-data-table>

@@ -5,7 +5,7 @@
             class="login-wrapper black"
     >
         <v-row justify="center">
-            <v-col cols xs="12" sm="6" md="4" lg="3" align="center">
+            <v-col cols xs="12" sm="6" md="4" lg="3" class="text-center">
                 <v-card class="elevation-12" v-if="!isFormResetSenha">
                     <v-toolbar
                             class="toolbar"

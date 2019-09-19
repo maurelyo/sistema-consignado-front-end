@@ -12,12 +12,12 @@
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-atendimento" key="tab-atendimento">
                     <v-row class="ma-5">
-                        <v-col align="center">
+                        <v-col class="text-center">
                             <dialog-cadastrar :isDialogOpen="isDialogOpen"
                                               :toogleDialog="toogleDialog"></dialog-cadastrar>
                             <v-btn outlined icon-left color="tertiary" @click="toogleDialog">
                                 <v-icon>mdi-pencil</v-icon>
-                                Atender
+                                Registrar
                             </v-btn>
                         </v-col>
                     </v-row>

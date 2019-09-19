@@ -9,7 +9,7 @@
         ></v-progress-linear>
         <v-card-title class="text-uppercase">Cliente</v-card-title>
         <v-row class="mt-n10">
-            <v-col align="right">
+            <v-col class="text-right">
                 <v-container class="pr-5">
                     <v-avatar color="#081365">
                         <v-icon dark>mdi-account-outline</v-icon>

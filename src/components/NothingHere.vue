@@ -1,5 +1,5 @@
 <template>
-    <div class="nothing-here-wrapper v-card--disabled" align="center">
+    <div class="nothing-here-wrapper v-card--disabled text-center">
         <v-row>
             <v-col><v-icon color="grey" :size="size">mdi-file-hidden</v-icon></v-col>
         </v-row>
