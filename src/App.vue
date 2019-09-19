@@ -206,7 +206,7 @@
                 // Altera o botão do menu com o novo id como parametro
                 this.itemsMenu = [
                     {
-                        title: 'Atender',
+                        title: 'Conquistar cliente',
                         icon: 'mdi-phone-outgoing',
                         routeName: 'detalhar-cliente',
                         params: {id_cliente: this.getClienteProxAtendimento}
