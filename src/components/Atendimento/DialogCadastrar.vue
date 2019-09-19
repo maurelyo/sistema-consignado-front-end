@@ -165,7 +165,13 @@
                     dt_retorno: this.isShowDtRetorno ? this.dtRetornoDate + ' ' + this.dtRetornoTime + ':00' : null,
                     ds_observacao: this.dsObservacao,
                 };
-                this.create(objParams).then(() => this.toogleDialogPrivate());
+                this.create(objParams).then(() => {
+                    this.toogleDialogPrivate();
+                    if (this.getClienteProxAtendimento === this.$route.params.id_cliente) {
+                        return;
+                    }
+                    this.redirecionarNovoAtendimento()
+                })
             },
             exibeDtRetorno(noAtendimentoSituacao) {
                 let isAgendado = noAtendimentoSituacao.toLowerCase() === this.constSituacaoAgendado;
@@ -195,14 +201,12 @@
             toogleDialogPrivate() {
                 this.idAtendimentoSituacao = this.dtRetornoDate = this.dtRetornoTime = this.dsObservacao = null;
                 this.toogleDialog();
-                this.fetchAllCarteiraCliente().then(() => {
-                    if (this.getClienteProxAtendimento) {
-                        this.$router.push({
-                            name: 'detalhar-cliente',
-                            params: {id_cliente: this.getClienteProxAtendimento}
-                        });
-                    }
-                });
+            },
+            redirecionarNovoAtendimento() {
+                this.$router.replace({
+                    name: 'detalhar-cliente',
+                    params: {id_cliente: this.getClienteProxAtendimento}
+                })
             }
         },
         computed: {
@@ -245,8 +249,10 @@
                 if (atendimentoSituacao) {
                     this.exibeDtRetorno(atendimentoSituacao.no_atendimento_situacao)
                 }
+            },
+            getClienteProxAtendimento() {
+                this.redirecionarNovoAtendimento()
             }
-        },
-
+        }
     }
 </script>

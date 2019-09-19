@@ -16,7 +16,11 @@ export default {
         return atendimentoResource.create(objParams).then(response => {
             commit(types.CREATE_LOADING, false);
             commit(types.CREATE_SUCCESS, response.data.data);
+            // Atualizamos a lista de atendimentos do cliente
             dispatch('carteiraCliente/fetchAllAtendimento', objParams.id_cliente, {root: true});
+
+            // Sempre que cadastrar um atendimento verifica se ha um novo cliente
+            dispatch('carteiraCliente/fetchAllCliente', {}, {root: true});
         }).catch(error => {
             dispatch('toast/addToast', {
                 text: getMessage(error),

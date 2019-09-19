@@ -43,8 +43,7 @@
                 <v-img height="100%"
                        src="@/assets/img/AvatarBackground.jpg">
                     <v-row>
-                        <v-col align="center"
-                               cols="12" class="py-10 pb-0">
+                        <v-col cols="12" class="py-10 pb-0 text-center">
                             <v-avatar
                                     class="profile"
                                     size="112">
@@ -52,7 +51,7 @@
                                 <v-img v-if="!txFoto" src="@/assets/img/default-profile-icon-24.png"></v-img>
                             </v-avatar>
                         </v-col>
-                        <v-col align="center" class="py-0">
+                        <v-col class="py-0 text-center">
                             <v-list-item>
                                 <v-list-item-content>
                                     <v-list-item-title>{{ noUsuario }}</v-list-item-title>
@@ -138,11 +137,6 @@
             return {
                 drawer: true,
                 isAuthenticated: false,
-                initialItemsMenu: [
-                    {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
-                    {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
-                    {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
-                ],
                 itemsMenu: [],
                 noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
                 noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
@@ -210,14 +204,17 @@
             getClienteProxAtendimento() {
                 // Quando o Cliente de Proximo Atendimento é atualizado
                 // Altera o botão do menu com o novo id como parametro
-                let arrNovoMenu = this.initialItemsMenu;
-                arrNovoMenu.unshift({
-                    title: 'Atender',
-                    icon: 'mdi-phone-outgoing',
-                    routeName: 'detalhar-cliente',
-                    params: {id_cliente: this.getClienteProxAtendimento}
-                });
-                this.itemsMenu = arrNovoMenu;
+                this.itemsMenu = [
+                    {
+                        title: 'Atender',
+                        icon: 'mdi-phone-outgoing',
+                        routeName: 'detalhar-cliente',
+                        params: {id_cliente: this.getClienteProxAtendimento}
+                    },
+                    {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
+                    {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
+                    {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
+                ];
             }
         },
         beforeCreate() {

@@ -42,12 +42,21 @@
                 fetchAllAtendimento: 'carteiraCliente/fetchAllAtendimento',
                 fetchCliente: 'carteiraCliente/fetchCliente'
             }),
+            recuperarCliente(idCliente) {
+                this.fetchCliente(idCliente).then(() => {
+                    this.fetchAllAtendimento(idCliente);
+                });
+            }
+
         },
         created() {
-            let idCliente = this.$route.params.id_cliente;
-            this.fetchCliente(idCliente).then(() => {
-                this.fetchAllAtendimento(idCliente);
-            });
+            this.recuperarCliente(this.$route.params.id_cliente);
+        },
+        beforeRouteUpdate(to, from, next) {
+            // Sempre que houver alteracao do parametro da rota busca novamente do back-end
+            let idCliente = to.params.id_cliente;
+            this.recuperarCliente(idCliente);
+            next()
         }
     }
 </script>

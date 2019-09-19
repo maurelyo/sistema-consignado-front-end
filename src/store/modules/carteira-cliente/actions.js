@@ -11,7 +11,7 @@ const atendimentoResource = get('atendimento');
 export default {
     async fetchAllCarteira({commit}) {
         if (cookies.get('APOLO_CART')) {
-            return Promise.resolve();
+            return;
         }
         return apoloResource.fetchAllCarteira().then((response) => {
             if (response.data.data.length === 0 ||
