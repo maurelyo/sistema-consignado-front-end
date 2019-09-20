@@ -167,9 +167,6 @@
                 };
                 this.create(objParams).then(() => {
                     this.toogleDialogPrivate();
-                    if (this.getClienteProxAtendimento === this.$route.params.id_cliente) {
-                        return;
-                    }
                     this.redirecionarNovoAtendimento()
                 })
             },
@@ -203,6 +200,9 @@
                 this.toogleDialog();
             },
             redirecionarNovoAtendimento() {
+                if (this.getClienteProxAtendimento === this.$route.params.id_cliente) {
+                    return;
+                }
                 this.$router.replace({
                     name: 'detalhar-cliente',
                     params: {id_cliente: this.getClienteProxAtendimento}
