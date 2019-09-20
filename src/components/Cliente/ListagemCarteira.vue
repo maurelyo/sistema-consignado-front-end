@@ -40,7 +40,7 @@
                 item-key="id_atendimento"
         >
             <template v-slot:item.co_cpf="{ item }">
-                <div v-if="item.co_cpf">
+                <div v-if="item.co_cpf" class="col_co_cpf">
                     {{ formatCpf(item.co_cpf) }}
                 </div>
             </template>
@@ -55,8 +55,8 @@
                 </v-chip>
             </template>
             <template v-slot:item.dt_atendimento="{ item }">
-                <div v-if="item.dt_atendimento">
-                    {{ item.dt_atendimento | moment('ll [às] H:mm') }}
+                <div v-if="item.dt_atendimento" class="col_dt_atendimento text-uppercase">
+                    {{ item.dt_atendimento | moment('H:mm, DD MMM YY') }}
                 </div>
                 <div v-if="!item.dt_atendimento" class="font-italic">
                     Não realizado
@@ -92,6 +92,7 @@
     import {mapActions, mapGetters} from 'vuex'
     import {formatCpf, getColor} from '@/utils'
     import {userFactory} from '@/plugins/auth'
+    import './ListagemCarteira.scss'
 
     export default {
         name: 'listagem-carteira',
@@ -136,7 +137,7 @@
                 atendimentoSituacao: null,
                 headers: [
                     {
-                        text: 'Nome',
+                        text: 'Cliente',
                         align: 'left',
                         value: 'no_cliente',
                     },
@@ -147,7 +148,7 @@
                         value: 'co_cpf',
                     },
                     {
-                        text: 'Situação',
+                        text: 'Situação registrada',
                         align: 'center',
                         value: 'no_atendimento_situacao',
                         filter: (value) => {

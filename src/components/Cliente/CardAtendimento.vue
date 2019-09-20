@@ -36,7 +36,7 @@
                                     <p class="pt-3 mb-0" v-if="item.no_funcionario">{{ item.no_funcionario }}</p>
                                     <p class="grey--text text--darken-3"
                                        v-if="item.dt_atendimento">
-                                        {{ item.dt_atendimento | moment('H:mm, DD/MM/YYYY') }}
+                                        {{ item.dt_atendimento | moment('H:mm, LL') }}
                                     </p>
                                 </td>
                                 <td>

@@ -7,24 +7,36 @@ const getMessage = (error, defaultMessage = 'Ops! Algo saiu errado') => {
 };
 
 const getColor = (noAtendimentoSituacao) => {
-    let color = 'grey darken-3';
+    let color = 'grey darken-1';
 
     if (noAtendimentoSituacao) {
         switch (noAtendimentoSituacao.toLowerCase()) {
             case 'interessado':
-                color = 'success';
+                color = 'success darken-1';
+                break;
+            case 'fechado':
+                color = 'tertiary lighten-5';
                 break;
             case 'agendado':
-                color = 'info';
+                color = 'success darken-1';
                 break;
             case 'ausente':
                 color = 'warning';
                 break;
-            case 'sem interesse':
-                color = 'error';
+            case 'idoso':
+                color = 'accent lighten-3';
                 break;
             case 'inadimplente':
-                color = 'error';
+                color = 'accent lighten-3';
+                break;
+            case 'sem interesse':
+                color = 'accent lighten-3';
+                break;
+            case 'sem contato':
+                color = 'accent lighten-3';
+                break;
+            case 'sem possibilidade':
+                color = 'accent lighten-3';
                 break;
         }
     }
