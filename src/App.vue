@@ -31,35 +31,42 @@
                              v-model="drawer">
             <v-list-item>
                 <v-list-item-content class="text-center ml-10">
-                    <v-img src="@/assets/img/apolo_slim.png" max-width="80" class="ml-8"></v-img>
+                    <v-img src="@/assets/img/apolo_slim.png" max-width="72" class="ml-8"></v-img>
                     <v-list-item-subtitle class="ml-n10">
                         consignados
                     </v-list-item-subtitle>
                 </v-list-item-content>
             </v-list-item>
-
-            <v-divider></v-divider>
             <v-card tile outlined>
-                <v-img height="100%"
-                       src="@/assets/img/AvatarBackground.jpg">
-                    <v-row>
-                        <v-col cols="12" class="py-10 pb-0 text-center">
-                            <v-avatar
-                                    class="profile"
-                                    size="112">
-                                <v-img v-if="txFoto" :src="txFoto"></v-img>
-                                <v-img v-if="!txFoto" src="@/assets/img/default-profile-icon-24.png"></v-img>
-                            </v-avatar>
-                        </v-col>
-                        <v-col class="py-0 text-center">
-                            <v-list-item>
-                                <v-list-item-content>
-                                    <v-list-item-title>{{ noUsuario }}</v-list-item-title>
-                                    <v-list-item-subtitle>{{ noPerfil }}</v-list-item-subtitle>
-                                </v-list-item-content>
-                            </v-list-item>
-                        </v-col>
-                    </v-row>
+                <v-img :aspect-ratio="9/10"
+                       src="@/assets/img/AvatarBackgroundMaterialize.jpg">
+                    <template>
+                        <v-row>
+                            <v-col cols="12" class="py-10 pb-0 text-center">
+                                <v-avatar
+                                        class="profile"
+                                        size="112">
+                                    <v-img v-if="txFoto" :src="txFoto"></v-img>
+                                    <v-img v-if="!txFoto" src="@/assets/img/default-profile-icon-24.png"></v-img>
+                                </v-avatar>
+                            </v-col>
+                            <v-col class="py-0 text-center white--text">
+                                <v-list-item>
+                                    <v-list-item-content>
+                                        <v-list-item-title class="white--text">{{ noUsuario }}</v-list-item-title>
+                                        <v-list-item-subtitle class="white--text">{{ noPerfil }}</v-list-item-subtitle>
+                                    </v-list-item-content>
+                                </v-list-item>
+                            </v-col>
+                        </v-row>
+<!--                        <v-file-input-->
+<!--                                accept="image/png, image/jpeg, image/bmp"-->
+<!--                                placeholder="Pick an avatar"-->
+<!--                                prepend-icon="mdi-camera"-->
+<!--                                label="Avatar"-->
+<!--                                v-model="novaTxFoto"-->
+<!--                        ></v-file-input>-->
+                    </template>
                 </v-img>
             </v-card>
             <v-divider></v-divider>
@@ -89,6 +96,7 @@
         VCol,
         VContent,
         VDivider,
+        VFileInput,
         VIcon,
         VImg,
         VList,
@@ -119,6 +127,7 @@
             VBtn,
             VCard,
             VCol,
+            VFileInput,
             VContent,
             VDivider,
             VIcon,
@@ -141,6 +150,12 @@
                 noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
                 noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
                 txFoto: userFactory().cookieInfo ? userFactory().cookieInfo.tx_foto : null,
+                // novaTxFoto: null,
+                // isLoadingFotoPerfil: false,
+                // success: false,
+                // rulesFotoPerfil: [
+                //     value => !value || value.size < 2097152 || 'A imagem deve conter menos que 2MB.',
+                // ],
             }
         },
         methods: {
@@ -153,6 +168,7 @@
                 addToast: 'toast/addToast',
                 fetchAllCarteira: 'carteiraCliente/fetchAllCarteira',
                 fetchAllCarteiraCliente: 'carteiraCliente/fetchAllCliente',
+                // patchFotoPerfil: 'funcionario/patch',
             }),
             recuperarDadosUsuarioLogado(idFuncionario) {
                 return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
@@ -215,6 +231,31 @@
                     {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
                     {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
                 ];
+            },
+            novaTxFoto() {
+                if (this.novaTxFoto && this.novaTxFoto.size) {
+                    if (this.novaTxFoto.size > 1048576) {
+                        this.addToast({
+                            text: 'A imagem deve conter menos que 1MB.',
+                            color: 'error',
+                        });
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.readAsDataURL(this.novaTxFoto);
+                    reader.onload = () => {
+                        this.patchFotoPerfil({
+                            id_funcionario: userFactory().getFuncionario,
+                            tx_foto: reader.result
+                        })
+                    };
+                    reader.onerror = error => {
+                        this.addToast({
+                            text: getMessage(error),
+                            color: 'error',
+                        });
+                    };
+                }
             }
         },
         beforeCreate() {
