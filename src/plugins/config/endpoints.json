@@ -3,8 +3,8 @@
   "development": {
     "commonPrefix": ".lience.local",
     "resources": {
-      "api": "//api.lience.local/",
-      "bansig": "//localhost:8080/"
+      "api": "//apolo.api.lience.local/",
+      "bansig": "//apolo.lience.local:8080/"
     }
   },
   "production": {
