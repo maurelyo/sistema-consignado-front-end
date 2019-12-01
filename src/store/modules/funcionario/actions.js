@@ -178,14 +178,14 @@ export default {
             commit(types.FETCH_ALL_PERFIL_LOADING, false);
         });
     },
-    // patch({commit}, objParams) {
-        // commit(types.FUNCIONARIO_LOADING, true);
-        // return funcionarioResource.patch(objParams.id_funcionario, objParams).then(response => {
-            // commit(types.PUT_SUCCESS, response.data.data);
-            // commit(types.FUNCIONARIO_LOADING, false);
-        // }).catch(error => {
-        //     getMessage(error);
-            // commit(types.FUNCIONARIO_LOADING, false);
-        // });
-    // },
+    patch({commit}, objParams) {
+        commit(types.FUNCIONARIO_LOADING, true);
+        return funcionarioResource.patch(objParams.id_funcionario, objParams).then(response => {
+            commit(types.PUT_SUCCESS, response.data.data);
+            commit(types.FUNCIONARIO_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FUNCIONARIO_LOADING, false);
+        });
+    },
 };

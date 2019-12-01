@@ -4,7 +4,7 @@
     "commonPrefix": ".lience.local",
     "resources": {
       "api": "//apolo.api.lience.local/",
-      "bansig": "//apolo.lience.local:8080/"
+      "bansig": "//localhost:8080/"
     }
   },
   "production": {

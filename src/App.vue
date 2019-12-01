@@ -37,38 +37,12 @@
                     </v-list-item-subtitle>
                 </v-list-item-content>
             </v-list-item>
-            <v-card tile outlined>
-                <v-img :aspect-ratio="9/10"
-                       src="@/assets/img/AvatarBackgroundMaterialize.jpg">
-                    <template>
-                        <v-row>
-                            <v-col cols="12" class="py-10 pb-0 text-center">
-                                <v-avatar
-                                        class="profile"
-                                        size="112">
-                                    <v-img v-if="txFoto" :src="txFoto"></v-img>
-                                    <v-img v-if="!txFoto" src="@/assets/img/default-profile-icon-24.png"></v-img>
-                                </v-avatar>
-                            </v-col>
-                            <v-col class="py-0 text-center white--text">
-                                <v-list-item>
-                                    <v-list-item-content>
-                                        <v-list-item-title class="white--text">{{ noUsuario }}</v-list-item-title>
-                                        <v-list-item-subtitle class="white--text">{{ noPerfil }}</v-list-item-subtitle>
-                                    </v-list-item-content>
-                                </v-list-item>
-                            </v-col>
-                        </v-row>
-<!--                        <v-file-input-->
-<!--                                accept="image/png, image/jpeg, image/bmp"-->
-<!--                                placeholder="Pick an avatar"-->
-<!--                                prepend-icon="mdi-camera"-->
-<!--                                label="Avatar"-->
-<!--                                v-model="novaTxFoto"-->
-<!--                        ></v-file-input>-->
-                    </template>
-                </v-img>
-            </v-card>
+            <menu-avatar
+                    :noPerfil="noPerfil"
+                    :noUsuario="noUsuario"
+                    :txFoto="txFoto"
+                    :recuperarDadosUsuarioLogado="recuperarDadosUsuarioLogado">
+            </menu-avatar>
             <v-divider></v-divider>
             <v-list dense
                     nav
@@ -90,22 +64,16 @@
         VApp,
         VAppBar,
         VAppBarNavIcon,
-        VAvatar,
         VBtn,
-        VCard,
-        VCol,
         VContent,
         VDivider,
-        VFileInput,
         VIcon,
         VImg,
         VList,
         VListItem,
         VListItemContent,
         VListItemSubtitle,
-        VListItemTitle,
         VNavigationDrawer,
-        VRow,
         VTooltip,
     } from 'vuetify/lib';
     import {userFactory} from '@/plugins/auth'
@@ -114,20 +82,18 @@
     import get from '@/resources/index'
     import {getMessage} from '@/utils'
     import AclMenu from "./plugins/acl/AclMenu";
+    import MenuAvatar from "./components/Layout/MenuAvatar";
 
     const funcionarioResource = get('funcionario');
 
     export default {
         components: {
+            MenuAvatar,
             AclMenu,
             VApp,
             VAppBar,
             VAppBarNavIcon,
-            VAvatar,
             VBtn,
-            VCard,
-            VCol,
-            VFileInput,
             VContent,
             VDivider,
             VIcon,
@@ -136,9 +102,7 @@
             VListItem,
             VListItemContent,
             VListItemSubtitle,
-            VListItemTitle,
             VNavigationDrawer,
-            VRow,
             Toast,
             VTooltip,
         },
@@ -150,12 +114,6 @@
                 noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
                 noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
                 txFoto: userFactory().cookieInfo ? userFactory().cookieInfo.tx_foto : null,
-                // novaTxFoto: null,
-                // isLoadingFotoPerfil: false,
-                // success: false,
-                // rulesFotoPerfil: [
-                //     value => !value || value.size < 2097152 || 'A imagem deve conter menos que 2MB.',
-                // ],
             }
         },
         methods: {
@@ -168,7 +126,6 @@
                 addToast: 'toast/addToast',
                 fetchAllCarteira: 'carteiraCliente/fetchAllCarteira',
                 fetchAllCarteiraCliente: 'carteiraCliente/fetchAllCliente',
-                // patchFotoPerfil: 'funcionario/patch',
             }),
             recuperarDadosUsuarioLogado(idFuncionario) {
                 return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
@@ -232,31 +189,6 @@
                     {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
                 ];
             },
-            novaTxFoto() {
-                if (this.novaTxFoto && this.novaTxFoto.size) {
-                    if (this.novaTxFoto.size > 1048576) {
-                        this.addToast({
-                            text: 'A imagem deve conter menos que 1MB.',
-                            color: 'error',
-                        });
-                        return;
-                    }
-                    const reader = new FileReader();
-                    reader.readAsDataURL(this.novaTxFoto);
-                    reader.onload = () => {
-                        this.patchFotoPerfil({
-                            id_funcionario: userFactory().getFuncionario,
-                            tx_foto: reader.result
-                        })
-                    };
-                    reader.onerror = error => {
-                        this.addToast({
-                            text: getMessage(error),
-                            color: 'error',
-                        });
-                    };
-                }
-            }
         },
         beforeCreate() {
             if (!userFactory().token && (this.$route.name !== 'login' && this.$route.name !== 'password-reset')) {

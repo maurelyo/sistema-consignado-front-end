@@ -158,7 +158,7 @@
     import './CardContato.scss'
     import {mapActions, mapGetters} from 'vuex'
     import {formatPhone} from '@/utils'
-    import NothingHere from "../NothingHere";
+    import NothingHere from "../Layout/NothingHere";
 
     export default {
         name: "cliente-card-contato",

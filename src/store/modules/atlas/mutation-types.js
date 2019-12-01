@@ -1,0 +1,1 @@
+export const CREATE_ANEXO_LOADING                      = 'atlas.CREATE_ANEXO_LOADING';

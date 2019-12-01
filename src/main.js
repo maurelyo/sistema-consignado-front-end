@@ -4,6 +4,7 @@ import router from '@/router'
 import store from '@/store/index'
 import vuetify from '@/plugins/vuetify'
 import VueCookies from 'vue-cookies'
+import VueUploadComponent from 'vue-upload-component'
 
 import '@/plugins/auth/index'
 import '@babel/polyfill'
@@ -17,6 +18,11 @@ Vue.config.productionTip = false;
  */
 Vue.use(VueCookies);
 VueCookies.config('1d');
+
+/*
+ * Configure VueUploadComponent
+ */
+Vue.use(VueUploadComponent);
 
 /*
  * Configure moment
