@@ -5,12 +5,22 @@
             <template>
                 <v-row>
                     <v-col cols="12" class="py-10 pb-0 text-center">
-                        <v-avatar
-                                class="profile"
-                                size="112">
-                            <v-img v-if="txFoto" :src="txFoto"></v-img>
-                            <v-img v-if="!txFoto" src="@/assets/img/default-profile-icon-24.png"></v-img>
-                        </v-avatar>
+                        <v-tooltip right>
+                            <template v-slot:activator="{ on }">
+                                <v-avatar
+                                        v-on="on"
+                                        class="profile avatar-click"
+                                        size="112">
+                                    <v-img v-if="txFoto"
+                                           :src="txFoto"
+                                           @click="abrirFileInput"></v-img>
+                                    <v-img v-if="!txFoto"
+                                           src="@/assets/img/default-profile-icon-24.png"
+                                           @click="abrirFileInput"></v-img>
+                                </v-avatar>
+                            </template>
+                            <span>Alterar foto do perfil</span>
+                        </v-tooltip>
                     </v-col>
                     <v-col class="py-0 text-center white--text">
                         <v-list-item>
@@ -20,26 +30,14 @@
                             </v-list-item-content>
                         </v-list-item>
                     </v-col>
+                    <input
+                            hidden
+                            ref="avatarInputFile"
+                            name="avatarInputFile"
+                            type="file"
+                            accept="image/png, image/jpeg, image/bmp"
+                            @change="alterarFotoFuncionario">
                 </v-row>
-
-<!--                <vue-upload-component-->
-<!--                        ref="upload"-->
-<!--                        v-model="novaTxFoto"-->
-<!--                        post-action="/post.method"-->
-<!--                        put-action="/put.method"-->
-<!--                        @input-file="inputFile"-->
-<!--                        @input-filter="inputFilter"-->
-<!--                >-->
-<!--                    Upload file-->
-<!--                </vue-upload-component>-->
-                        <v-file-input
-                                :rules="rulesFileInput"
-                                accept="image/png, image/jpeg, image/bmp"
-                                placeholder="Pick an avatar"
-                                prepend-icon="mdi-camera"
-                                label="Avatar"
-                                v-model="novaTxFoto"
-                        ></v-file-input>
             </template>
         </v-img>
     </v-card>
@@ -50,13 +48,13 @@
         VAvatar,
         VCard,
         VCol,
-        VFileInput,
         VImg,
         VListItem,
         VListItemContent,
         VListItemSubtitle,
         VListItemTitle,
-        VRow
+        VRow,
+        VTooltip
     } from 'vuetify/lib'
     import {userFactory} from '@/plugins/auth'
     import {mapActions, mapGetters} from 'vuex'
@@ -70,13 +68,13 @@
             VAvatar,
             VCard,
             VCol,
-            VRow,
             VImg,
             VListItem,
             VListItemContent,
             VListItemSubtitle,
             VListItemTitle,
-            VFileInput
+            VRow,
+            VTooltip
         },
         props: {
             noPerfil: {
@@ -95,32 +93,19 @@
                 type: Function
             }
         },
-        data() {
-            return {
-                novaTxFoto: null,
-                isLoadingFotoPerfil: false,
-                success: false,
-                rulesFileInput: [
-                    value => !value || value.size < 2097152 || strErrorMessage,
-                ],
-            }
-        },
         methods: {
             ...mapActions({
                 addToast: 'toast/addToast',
                 createAnexo: 'atlas/create',
                 patchFuncionario: 'funcionario/patch',
             }),
-        },
-        computed: {
-            ...mapGetters({
-                constRecursoAvatar: 'atlas/getConstRecursoAvatar',
-            }),
-        },
-        watch: {
-            novaTxFoto() {
-                if (this.novaTxFoto && this.novaTxFoto.size) {
-                    if (this.novaTxFoto.size > 2097152) {
+            abrirFileInput() {
+                this.$refs.avatarInputFile.click()
+            },
+            alterarFotoFuncionario() {
+                let anexo = this.$refs.avatarInputFile.files[0];
+                if (anexo && anexo.size) {
+                    if (anexo.size > 2097152) {
                         this.addToast({
                             text: strErrorMessage,
                             color: 'error',
@@ -128,7 +113,7 @@
                         return;
                     }
                     let formData = new FormData;
-                    formData.append('anexo', this.novaTxFoto);
+                    formData.append('anexo', anexo);
                     formData.append('id_referencia', userFactory().getFuncionario);
                     formData.append('ds_recurso', this.constRecursoAvatar);
                     this.createAnexo(formData).then((anexo) => {
@@ -141,6 +126,11 @@
                     });
                 }
             }
-        }
+        },
+        computed: {
+            ...mapGetters({
+                constRecursoAvatar: 'atlas/getConstRecursoAvatar',
+            }),
+        },
     }
 </script>
