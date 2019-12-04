@@ -3,7 +3,7 @@ const resources = {
     "development": {
         "commonPrefix": ".lience.local",
         "resources": {
-            "api": "//api.lience.local/",
+            "api": "//apolo.api.lience.local/",
             "dominioCliente": "//localhost:8080/"
         }
     },

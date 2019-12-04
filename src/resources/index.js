@@ -32,6 +32,9 @@ const appResources = {
     perfil: () => {
         return new baseResource(`${endpoints.api}role`);
     },
+    atlas: () => {
+        return new baseResource(`${endpoints.api}atlas/anexo`);
+    },
 };
 
 export default function get(name) {

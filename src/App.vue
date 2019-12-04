@@ -31,37 +31,18 @@
                              v-model="drawer">
             <v-list-item>
                 <v-list-item-content class="text-center ml-10">
-                    <v-img src="@/assets/img/apolo_slim.png" max-width="80" class="ml-8"></v-img>
+                    <v-img src="@/assets/img/apolo_slim.png" max-width="72" class="ml-8"></v-img>
                     <v-list-item-subtitle class="ml-n10">
                         consignados
                     </v-list-item-subtitle>
                 </v-list-item-content>
             </v-list-item>
-
-            <v-divider></v-divider>
-            <v-card tile outlined>
-                <v-img height="100%"
-                       src="@/assets/img/AvatarBackground.jpg">
-                    <v-row>
-                        <v-col cols="12" class="py-10 pb-0 text-center">
-                            <v-avatar
-                                    class="profile"
-                                    size="112">
-                                <v-img v-if="txFoto" :src="txFoto"></v-img>
-                                <v-img v-if="!txFoto" src="@/assets/img/default-profile-icon-24.png"></v-img>
-                            </v-avatar>
-                        </v-col>
-                        <v-col class="py-0 text-center">
-                            <v-list-item>
-                                <v-list-item-content>
-                                    <v-list-item-title>{{ noUsuario }}</v-list-item-title>
-                                    <v-list-item-subtitle>{{ noPerfil }}</v-list-item-subtitle>
-                                </v-list-item-content>
-                            </v-list-item>
-                        </v-col>
-                    </v-row>
-                </v-img>
-            </v-card>
+            <menu-avatar
+                    :noPerfil="noPerfil"
+                    :noUsuario="noUsuario"
+                    :txFoto="txFoto"
+                    :recuperarDadosUsuarioLogado="recuperarDadosUsuarioLogado">
+            </menu-avatar>
             <v-divider></v-divider>
             <v-list dense
                     nav
@@ -83,10 +64,7 @@
         VApp,
         VAppBar,
         VAppBarNavIcon,
-        VAvatar,
         VBtn,
-        VCard,
-        VCol,
         VContent,
         VDivider,
         VIcon,
@@ -95,9 +73,7 @@
         VListItem,
         VListItemContent,
         VListItemSubtitle,
-        VListItemTitle,
         VNavigationDrawer,
-        VRow,
         VTooltip,
     } from 'vuetify/lib';
     import {userFactory} from '@/plugins/auth'
@@ -106,19 +82,18 @@
     import get from '@/resources/index'
     import {getMessage} from '@/utils'
     import AclMenu from "./plugins/acl/AclMenu";
+    import MenuAvatar from "./components/Layout/MenuAvatar";
 
     const funcionarioResource = get('funcionario');
 
     export default {
         components: {
+            MenuAvatar,
             AclMenu,
             VApp,
             VAppBar,
             VAppBarNavIcon,
-            VAvatar,
             VBtn,
-            VCard,
-            VCol,
             VContent,
             VDivider,
             VIcon,
@@ -127,9 +102,7 @@
             VListItem,
             VListItemContent,
             VListItemSubtitle,
-            VListItemTitle,
             VNavigationDrawer,
-            VRow,
             Toast,
             VTooltip,
         },
@@ -215,7 +188,7 @@
                     {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
                     {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
                 ];
-            }
+            },
         },
         beforeCreate() {
             if (!userFactory().token && (this.$route.name !== 'login' && this.$route.name !== 'password-reset')) {
