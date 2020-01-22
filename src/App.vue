@@ -186,7 +186,7 @@
                     },
                     {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
                     {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
-                    {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
+                    {title: 'Importação', icon: 'mdi-cloud-upload-outline', routeName: 'importacao'},
                 ];
             },
         },
