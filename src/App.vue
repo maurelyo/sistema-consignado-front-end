@@ -85,6 +85,11 @@
     import MenuAvatar from "./components/Layout/MenuAvatar";
 
     const funcionarioResource = get('funcionario');
+    const defaultItemsMenu = [
+        {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
+        {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
+        {title: 'Importação', icon: 'mdi-cloud-upload-outline', routeName: 'importacao'},
+    ];
 
     export default {
         components: {
@@ -110,7 +115,7 @@
             return {
                 drawer: true,
                 isAuthenticated: false,
-                itemsMenu: [],
+                itemsMenu: [...defaultItemsMenu],
                 noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
                 noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
                 txFoto: userFactory().cookieInfo ? userFactory().cookieInfo.tx_foto : null,
@@ -186,9 +191,7 @@
                         routeName: 'detalhar-cliente',
                         params: {id_cliente: this.getClienteProxAtendimento}
                     },
-                    {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
-                    {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
-                    {title: 'Importação', icon: 'mdi-cloud-upload-outline', routeName: 'importacao'},
+                    ...defaultItemsMenu
                 ];
             },
         },
