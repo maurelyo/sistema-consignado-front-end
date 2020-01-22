@@ -17,7 +17,7 @@ export default {
         return state.constantes.NO_ATENDIMENTO_SITUACAO_AGENDADO;
     },
     all: (state) => {
-        return state.lista[0][state.key] ? state.lista : [];
+        return state.lista[0] && state.lista[0][state.key] ? state.lista : [];
     },
     isLoadingLista: (state) => {
         return state.isLoadingLista;
