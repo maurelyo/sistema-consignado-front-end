@@ -65,13 +65,11 @@
 <script>
     import {VAvatar, VBtn, VCardTitle, VDataTable, VIcon, VImg, VTextField, VTooltip} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
-    import {getColor, formatPhone} from '@/utils'
-    import AclContainer from "../../plugins/acl/AclContainer";
+    import {formatPhone, getColor} from '@/utils'
 
     export default {
         name: 'listagem-funcionario',
         components: {
-            AclContainer,
             VCardTitle,
             VTextField,
             VDataTable,
@@ -83,7 +81,6 @@
             formatPhone,
             ...mapActions({
                 fetchAllFuncionario: 'funcionario/fetchAll',
-                fetchUsuario: 'funcionario/fetchUsuario',
             }),
         },
         computed: {

@@ -127,27 +127,29 @@
                 fetchAllCarteira: 'carteiraCliente/fetchAllCarteira',
                 fetchAllCarteiraCliente: 'carteiraCliente/fetchAllCliente',
             }),
-            recuperarDadosUsuarioLogado(idFuncionario) {
-                return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
-                    if (response.data.data) {
-                        let objUser = {
-                            no_usuario: response.data.data.no_usuario,
-                            no_perfil: response.data.data.no_perfil,
-                            tx_foto: response.data.data.tx_foto,
-                        };
-                        this.noPerfil = objUser.no_perfil;
-                        this.noUsuario = objUser.no_usuario;
-                        this.txFoto = objUser.tx_foto;
-                        userFactory().setUser(objUser);
-                    }
-                    this.isLoading = false;
-                }).catch(error => {
-                    this.addToast({
-                        text: getMessage(error),
-                        color: 'error',
+            recuperarDadosUsuarioLogado() {
+                if (userFactory().getFuncionario) {
+                    return funcionarioResource.fetchUsuario(userFactory().getFuncionario).then(response => {
+                        if (response.data.data) {
+                            let objUser = {
+                                no_usuario: response.data.data.no_usuario,
+                                no_perfil: response.data.data.no_perfil,
+                                tx_foto: response.data.data.tx_foto,
+                            };
+                            this.noPerfil = objUser.no_perfil;
+                            this.noUsuario = objUser.no_usuario;
+                            this.txFoto = objUser.tx_foto;
+                            userFactory().setUser(objUser);
+                        }
+                        this.isLoading = false;
+                    }).catch(error => {
+                        this.addToast({
+                            text: getMessage(error),
+                            color: 'error',
+                        });
+                        this.isLoading = false;
                     });
-                    this.isLoading = false;
-                });
+                }
             },
         },
         computed: {
@@ -200,11 +202,11 @@
             if (this.isAuthenticated) {
                 if (!userFactory().getFuncionario) {
                     this.fetchAllCarteira().then(() => {
-                        this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                        this.recuperarDadosUsuarioLogado()
                     })
                 }
-                if (Object.entries(userFactory().cookieInfo).length === 0 && userFactory().getFuncionario) {
-                    this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                if (Object.entries(userFactory().cookieInfo).length === 0) {
+                    this.recuperarDadosUsuarioLogado()
                 }
             }
         },
