@@ -88,7 +88,7 @@
     const defaultItemsMenu = [
         {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
         {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
-        {title: 'Importação', icon: 'mdi-cloud-upload-outline', routeName: 'importacao'},
+        {title: 'Importação', icon: 'mdi-cloud-upload-outline', routeName: 'manter-importacao'},
     ];
 
     export default {

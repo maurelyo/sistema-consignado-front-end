@@ -101,16 +101,16 @@ const router = new Router({
         },
         {
             path: '/importacao',
-            name: 'importacao',
+            name: 'manter-importacao',
             component: ManterFuncionario,
             props: {
                 acl: [
-                    '\\App\\Modules\\Importacao\\Http\\Controllers\\IndexController@destroy',
-                    '\\App\\Modules\\Importacao\\Http\\Controllers\\IndexController@show',
-                    '\\App\\Modules\\Importacao\\Http\\Controllers\\IndexController@store',
-                    '\\App\\Modules\\Importacao\\Http\\Controllers\\IndexController@index',
-                    '\\App\\Modules\\Atlas\\Http\\Controllers\\IndexController@store',
-                    '\\App\\Modules\\Atlas\\Http\\Controllers\\IndexController@destroy',
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@destroy',
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@show',
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@index',
+                    'App\\Modules\\Atlas\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Atlas\\Http\\Controllers\\IndexController@destroy',
                 ]
             },
         },
