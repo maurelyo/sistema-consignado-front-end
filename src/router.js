@@ -6,6 +6,7 @@ import ListaFuncionario from '@/views/ListaFuncionario'
 import ManterFuncionario from '@/views/ManterFuncionario'
 import DetalhamentoCliente from '@/views/DetalhamentoCliente'
 import {userFactory} from "@/plugins/auth";
+import ListaImportacao from "./views/ListaImportacao";
 
 Vue.use(Router);
 
@@ -100,9 +101,9 @@ const router = new Router({
             },
         },
         {
-            path: '/importacao',
-            name: 'manter-importacao',
-            component: ManterFuncionario,
+            path: '/importacoes',
+            name: 'importacoes',
+            component: ListaImportacao,
             props: {
                 acl: [
                     'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@destroy',

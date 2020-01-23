@@ -35,6 +35,9 @@ const appResources = {
     atlas: () => {
         return new baseResource(`${endpoints.api}atlas/anexo`);
     },
+    importacao: () => {
+        return new baseResource(`${endpoints.api}importacao`);
+    },
 };
 
 export default function get(name) {
