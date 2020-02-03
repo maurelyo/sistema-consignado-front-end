@@ -10,7 +10,8 @@ export default {
     state: {
         isLoading: false,
         constantes: {
-            DS_RECURSO_AVATAR_FUNCIONARIO: 'funcionario-foto-perfil'
+            DS_RECURSO_AVATAR_FUNCIONARIO: 'funcionario-foto-perfil',
+            DS_RECURSO_IMPORTACAO: 'importacao-cliente'
         },
     },
 };

@@ -40,7 +40,7 @@
             </template>
 
             <template v-slot:item.dt_cadastro_alias="{ item }">
-                <div class="col_data text-uppercase">
+'                <div class="text-uppercase">
                     {{ item.dt_cadastro | moment('DD MMM YY') }}
                 </div>
             </template>
@@ -56,6 +56,24 @@
                     {{ item.dt_alteracao | moment('H:mm:ss') }}
                 </div>
                 <div v-if="!item.dt_alteracao" class="font-italic">
+                    Não finalizado
+                </div>
+            </template>
+
+            <template v-slot:item.qt_sucesso="{ item }">
+                <div v-if="item.qt_sucesso >= 0">
+                    {{ item.qt_sucesso }}
+                </div>
+                <div v-if="item.qt_sucesso === null" class="font-italic">
+                    Não finalizado
+                </div>
+            </template>
+
+            <template v-slot:item.qt_falha="{ item }">
+                <div v-if="item.qt_falha >= 0">
+                    {{ item.qt_falha }}
+                </div>
+                <div v-if="item.qt_falha === null" class="font-italic">
                     Não finalizado
                 </div>
             </template>
@@ -98,29 +116,34 @@
                         value: 'no_importacao',
                     },
                     {
-                        text: 'Contém idoso',
+                        text: 'Idoso',
                         align: 'center',
                         value: 'in_permite_idoso',
+                        sortable: false
                     },
                     {
-                        text: 'Contém telefone',
+                        text: 'Telefone',
                         align: 'center',
                         value: 'in_importar_telefone',
+                        sortable: false
                     },
                     {
-                        text: 'Contém e-mail',
+                        text: 'E-mail',
                         align: 'center',
                         value: 'in_importar_email',
+                        sortable: false
                     },
                     {
-                        text: 'Contém endereço',
+                        text: 'Endereço',
                         align: 'center',
                         value: 'in_importar_endereco',
+                        sortable: false
                     },
                     {
                         text: 'Data',
                         align: 'center',
                         value: 'dt_cadastro_alias',
+                        sortable: false
                     },
                     {
                         text: 'Hora início',
@@ -131,6 +154,16 @@
                         text: 'Hora fim',
                         align: 'center',
                         value: 'dt_alteracao',
+                    },
+                    {
+                        text: 'Qtde. sucesso',
+                        align: 'right',
+                        value: 'qt_sucesso',
+                    },
+                    {
+                        text: 'Qtde. falha',
+                        align: 'right',
+                        value: 'qt_falha',
                     },
                     {
                         text: '',

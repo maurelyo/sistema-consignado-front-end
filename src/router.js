@@ -4,6 +4,7 @@ import Login from '@/plugins/auth/Login'
 import ListaCarteiraCliente from '@/views/ListaCarteiraCliente'
 import ListaFuncionario from '@/views/ListaFuncionario'
 import ManterFuncionario from '@/views/ManterFuncionario'
+import ManterImportacao from '@/views/ManterImportacao'
 import DetalhamentoCliente from '@/views/DetalhamentoCliente'
 import {userFactory} from "@/plugins/auth";
 import ListaImportacao from "./views/ListaImportacao";
@@ -104,6 +105,21 @@ const router = new Router({
             path: '/importacoes',
             name: 'importacoes',
             component: ListaImportacao,
+            props: {
+                acl: [
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@destroy',
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@show',
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@index',
+                    'App\\Modules\\Atlas\\Http\\Controllers\\IndexController@store',
+                    'App\\Modules\\Atlas\\Http\\Controllers\\IndexController@destroy',
+                ]
+            },
+        },
+        {
+            path: '/importacoes/manter/:id_importacao?',
+            name: 'manter-importacao',
+            component: ManterImportacao,
             props: {
                 acl: [
                     'App\\Modules\\Importacao\\Http\\Controllers\\IndexController@destroy',
