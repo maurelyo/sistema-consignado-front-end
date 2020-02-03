@@ -40,7 +40,7 @@
             </template>
 
             <template v-slot:item.dt_cadastro_alias="{ item }">
-'                <div class="text-uppercase">
+                <div class="text-uppercase">
                     {{ item.dt_cadastro | moment('DD MMM YY') }}
                 </div>
             </template>

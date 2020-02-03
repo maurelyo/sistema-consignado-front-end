@@ -19,18 +19,6 @@
                             </v-col>
                         </v-row>
                         <v-row>
-                            <v-col cols="12">
-                                <v-textarea
-                                        id="ds_cabecalho"
-                                        name="ds_cabecalho"
-                                        label="Cabeçalho*"
-                                        v-model="dsCabecalho"
-                                        hint="Caracteres"
-                                        counter
-                                ></v-textarea>
-                            </v-col>
-                        </v-row>
-                        <v-row>
                             <v-col cols="6">
                                 <v-switch
                                         id="in_permite_idoso"
@@ -78,6 +66,19 @@
                                     show-size outlined chips
                                     v-model="inputFile"
                             ></v-file-input>
+                        </v-row>
+                        <v-row>
+                            <v-col cols="12">
+                                <v-textarea
+                                        id="ds_cabecalho"
+                                        name="ds_cabecalho"
+                                        label="Cabeçalho*"
+                                        v-model="dsCabecalho"
+                                        hint="Caracteres"
+                                        counter
+                                        disabled
+                                ></v-textarea>
+                            </v-col>
                         </v-row>
                     </v-container>
                     <small>*campos obrigatórios</small>
@@ -204,6 +205,22 @@
                 inImportarEndereco: true,
                 inputFile: null,
             }
+        },
+        watch: {
+            inputFile() {
+                if (this.inputFile && this.inputFile.size > 10485760) {
+                    this.addToast({
+                        text: strErrorMessage,
+                        color: 'error',
+                    });
+                    return;
+                }
+                let reader = new FileReader();
+                reader.readAsText(this.inputFile);
+                reader.onload = () => {
+                    this.dsCabecalho = reader.result.split('\n')[0]
+                }
+            },
         },
     }
 </script>
