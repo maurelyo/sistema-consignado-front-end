@@ -24,19 +24,23 @@
                 :items-per-page="100"
         >
             <template v-slot:item.in_permite_idoso="{ item }">
-                <div>{{ item.in_permite_idoso ? 'Sim' : 'Não' }}</div>
+                <v-icon color="green" v-if="item.in_permite_idoso">mdi-check</v-icon>
+                <v-icon color="red lighten-4" v-if="!item.in_permite_idoso">mdi-close</v-icon>
             </template>
 
             <template v-slot:item.in_importar_telefone="{ item }">
-                <div>{{ item.in_importar_telefone ? 'Sim' : 'Não' }}</div>
+                <v-icon color="green" v-if="item.in_importar_telefone">mdi-check</v-icon>
+                <v-icon color="red lighten-4" v-if="!item.in_importar_telefone">mdi-close</v-icon>
             </template>
 
             <template v-slot:item.in_importar_email="{ item }">
-                <div>{{ item.in_importar_email ? 'Sim' : 'Não' }}</div>
+                <v-icon color="green" v-if="item.in_importar_email">mdi-check</v-icon>
+                <v-icon color="red lighten-4" v-if="!item.in_importar_email">mdi-close</v-icon>
             </template>
 
             <template v-slot:item.in_importar_endereco="{ item }">
-                <div>{{ item.in_importar_endereco ? 'Sim' : 'Não' }}</div>
+                <v-icon color="green" v-if="item.in_importar_endereco">mdi-check</v-icon>
+                <v-icon color="red lighten-4" v-if="!item.in_importar_endereco">mdi-close</v-icon>
             </template>
 
             <template v-slot:item.dt_cadastro_alias="{ item }">
@@ -82,7 +86,7 @@
 </template>
 
 <script>
-    import {VCardTitle, VDataTable, VTextField} from 'vuetify/lib'
+    import {VCardTitle, VDataTable, VTextField, VIcon} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
     import {formatPhone, getColor} from '@/utils'
     import './Listagem.scss'
@@ -93,6 +97,7 @@
             VCardTitle,
             VTextField,
             VDataTable,
+            VIcon,
         },
         methods: {
             getColor,

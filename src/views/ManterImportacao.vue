@@ -13,6 +13,7 @@
                         icon="mdi-information-variant"
                         prominent
                 >
+                    Favor renomear os títulos das colunas conforme descrito a seguir.<br><br>
                     <div class="font-weight-black">Dados pessoais</div>
                     Nome do cliente * (no_cliente)<br>
                     CPF * (co_cpf)<br>
@@ -30,8 +31,6 @@
                     Logradouro * (ds_logradouro)<br>
                     Número * (co_numero)<br>
                     Referência (ds_referencia)<br>
-                    <br>
-                    <i>* campos obrigatórios</i>
                 </v-alert>
             </v-col>
         </v-row>
