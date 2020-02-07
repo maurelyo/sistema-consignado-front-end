@@ -86,7 +86,9 @@
                 <v-card-actions>
                     <div class="flex-grow-1"></div>
                     <v-btn color="" text :to="{name: 'importacoes'}">Cancelar</v-btn>
-                    <v-btn color="primary" depressed type="submit">Salvar</v-btn>
+                    <v-btn type="submit" :loading="isLoading" depressed class="primary">
+                        Salvar
+                    </v-btn>
                 </v-card-actions>
             </v-form>
         </v-card>
@@ -151,6 +153,7 @@
                 }
             },
             cadastrarImportacao() {
+                this.isLoading = true;
                 let objParams = {
                     no_importacao: this.noImportacao,
                     ds_cabecalho: this.dsCabecalho,
@@ -182,6 +185,7 @@
                             color: 'success',
                         });
                         this.$router.push({name: 'importacoes'})
+                        this.isLoading = false;
                     });
                 }
             },
@@ -204,6 +208,7 @@
                 inImportarEmail: true,
                 inImportarEndereco: true,
                 inputFile: null,
+                isLoading: false,
             }
         },
         watch: {

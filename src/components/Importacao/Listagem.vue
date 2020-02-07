@@ -43,21 +43,15 @@
                 <v-icon color="red lighten-4" v-if="!item.in_importar_endereco">mdi-close</v-icon>
             </template>
 
-            <template v-slot:item.dt_cadastro_alias="{ item }">
-                <div class="text-uppercase">
-                    {{ item.dt_cadastro | moment('DD MMM YY') }}
-                </div>
-            </template>
-
             <template v-slot:item.dt_cadastro="{ item }">
                 <div class="col_data text-uppercase">
-                    {{ item.dt_cadastro | moment('H:mm:ss') }}
+                    {{ item.dt_cadastro | moment('DD MMM, H:mm:ss') }}
                 </div>
             </template>
 
             <template v-slot:item.dt_alteracao="{ item }">
                 <div v-if="item.dt_alteracao" class="col_data text-uppercase">
-                    {{ item.dt_alteracao | moment('H:mm:ss') }}
+                    {{ item.dt_alteracao | moment('DD MMM, H:mm:ss') }}
                 </div>
                 <div v-if="!item.dt_alteracao" class="font-italic">
                     Não finalizado
@@ -124,39 +118,29 @@
                         text: 'Idoso',
                         align: 'center',
                         value: 'in_permite_idoso',
-                        sortable: false
                     },
                     {
                         text: 'Telefone',
                         align: 'center',
                         value: 'in_importar_telefone',
-                        sortable: false
                     },
                     {
                         text: 'E-mail',
                         align: 'center',
                         value: 'in_importar_email',
-                        sortable: false
                     },
                     {
                         text: 'Endereço',
                         align: 'center',
                         value: 'in_importar_endereco',
-                        sortable: false
                     },
                     {
-                        text: 'Data',
-                        align: 'center',
-                        value: 'dt_cadastro_alias',
-                        sortable: false
-                    },
-                    {
-                        text: 'Hora início',
+                        text: 'Data início',
                         align: 'center',
                         value: 'dt_cadastro',
                     },
                     {
-                        text: 'Hora fim',
+                        text: 'Data fim',
                         align: 'center',
                         value: 'dt_alteracao',
                     },
