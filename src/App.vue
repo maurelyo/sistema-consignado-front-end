@@ -85,6 +85,11 @@
     import MenuAvatar from "./components/Layout/MenuAvatar";
 
     const funcionarioResource = get('funcionario');
+    const defaultItemsMenu = [
+        {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
+        {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
+        {title: 'Importação', icon: 'mdi-cloud-upload-outline', routeName: 'importacoes'},
+    ];
 
     export default {
         components: {
@@ -110,7 +115,7 @@
             return {
                 drawer: true,
                 isAuthenticated: false,
-                itemsMenu: [],
+                itemsMenu: [...defaultItemsMenu],
                 noPerfil: userFactory().cookieInfo ? userFactory().cookieInfo.no_perfil : null,
                 noUsuario: userFactory().cookieInfo ? userFactory().cookieInfo.no_usuario : null,
                 txFoto: userFactory().cookieInfo ? userFactory().cookieInfo.tx_foto : null,
@@ -127,27 +132,29 @@
                 fetchAllCarteira: 'carteiraCliente/fetchAllCarteira',
                 fetchAllCarteiraCliente: 'carteiraCliente/fetchAllCliente',
             }),
-            recuperarDadosUsuarioLogado(idFuncionario) {
-                return funcionarioResource.fetchUsuario(idFuncionario).then(response => {
-                    if (response.data.data) {
-                        let objUser = {
-                            no_usuario: response.data.data.no_usuario,
-                            no_perfil: response.data.data.no_perfil,
-                            tx_foto: response.data.data.tx_foto,
-                        };
-                        this.noPerfil = objUser.no_perfil;
-                        this.noUsuario = objUser.no_usuario;
-                        this.txFoto = objUser.tx_foto;
-                        userFactory().setUser(objUser);
-                    }
-                    this.isLoading = false;
-                }).catch(error => {
-                    this.addToast({
-                        text: getMessage(error),
-                        color: 'error',
+            recuperarDadosUsuarioLogado() {
+                if (userFactory().getFuncionario) {
+                    return funcionarioResource.fetchUsuario(userFactory().getFuncionario).then(response => {
+                        if (response.data.data) {
+                            let objUser = {
+                                no_usuario: response.data.data.no_usuario,
+                                no_perfil: response.data.data.no_perfil,
+                                tx_foto: response.data.data.tx_foto,
+                            };
+                            this.noPerfil = objUser.no_perfil;
+                            this.noUsuario = objUser.no_usuario;
+                            this.txFoto = objUser.tx_foto;
+                            userFactory().setUser(objUser);
+                        }
+                        this.isLoading = false;
+                    }).catch(error => {
+                        this.addToast({
+                            text: getMessage(error),
+                            color: 'error',
+                        });
+                        this.isLoading = false;
                     });
-                    this.isLoading = false;
-                });
+                }
             },
         },
         computed: {
@@ -184,9 +191,7 @@
                         routeName: 'detalhar-cliente',
                         params: {id_cliente: this.getClienteProxAtendimento}
                     },
-                    {title: 'Histórico de atendimentos', icon: 'mdi-history', routeName: 'atendimentos'},
-                    {title: 'Funcionários', icon: 'mdi-account-card-details-outline', routeName: 'funcionarios'},
-                    {title: 'Importar .csv', icon: 'mdi-cloud-upload-outline', routeName: 'sem-rota'},
+                    ...defaultItemsMenu
                 ];
             },
         },
@@ -200,11 +205,11 @@
             if (this.isAuthenticated) {
                 if (!userFactory().getFuncionario) {
                     this.fetchAllCarteira().then(() => {
-                        this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                        this.recuperarDadosUsuarioLogado()
                     })
                 }
-                if (Object.entries(userFactory().cookieInfo).length === 0 && userFactory().getFuncionario) {
-                    this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                if (Object.entries(userFactory().cookieInfo).length === 0) {
+                    this.recuperarDadosUsuarioLogado()
                 }
             }
         },

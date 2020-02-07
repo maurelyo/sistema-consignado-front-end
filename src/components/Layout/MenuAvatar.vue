@@ -121,7 +121,7 @@
                             id_funcionario: userFactory().getFuncionario,
                             tx_foto: anexo.no_url
                         }).then(() => {
-                            this.recuperarDadosUsuarioLogado(userFactory().getFuncionario)
+                            this.recuperarDadosUsuarioLogado()
                         })
                     });
                 }
