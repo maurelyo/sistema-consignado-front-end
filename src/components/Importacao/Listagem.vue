@@ -75,30 +75,70 @@
                     Não finalizado
                 </div>
             </template>
+
+            <template v-slot:item.action="{ item }">
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on }">
+                        <v-btn @click="openDialogExcluir(item)"
+                               link icon color="grey darken-1" v-on="on">
+                            <v-icon>mdi-delete-outline</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>Excluir</span>
+                </v-tooltip>
+            </template>
         </v-data-table>
+        <dialog-confirm
+                :isDialogOpen="isDialogExcluirOpen"
+                :toogleCancelar="closeDialogExcluir"
+                :toogleSalvar="excluirImportacao"
+                textSalvar="Excluir">
+            <div class="text-center">
+                Deseja realmente excluir a importação <b>{{objImportacaoExcluir.no_importacao}}</b>?
+            </div>
+        </dialog-confirm>
     </div>
 </template>
 
 <script>
-    import {VCardTitle, VDataTable, VTextField, VIcon} from 'vuetify/lib'
+    import {VBtn, VCardTitle, VDataTable, VIcon, VTextField, VTooltip} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
     import {formatPhone, getColor} from '@/utils'
+    import DialogConfirm from '@/components/Dialog/Confirm'
     import './Listagem.scss'
 
     export default {
         name: 'listagem-importacao',
         components: {
+            VBtn,
             VCardTitle,
-            VTextField,
             VDataTable,
             VIcon,
+            VTextField,
+            VTooltip,
+            DialogConfirm
         },
         methods: {
             getColor,
             formatPhone,
             ...mapActions({
                 fetchAllImportacao: 'importacao/fetchAll',
+                removeImportacao: 'importacao/remove',
             }),
+            closeDialogExcluir() {
+                this.isDialogExcluirOpen = false;
+                this.objImportacaoExcluir = {};
+            },
+            openDialogExcluir(objImportacao) {
+                this.isDialogExcluirOpen = true;
+                this.objImportacaoExcluir = objImportacao;
+            },
+            excluirImportacao() {
+                if (this.objImportacaoExcluir.id_importacao) {
+                    this.isDialogExcluirOpen = false;
+                    this.removeImportacao(this.objImportacaoExcluir.id_importacao);
+                }
+            }
         },
         computed: {
             ...mapGetters({
@@ -162,6 +202,8 @@
                     },
                 ],
                 search: '',
+                isDialogExcluirOpen: false,
+                objImportacaoExcluir: {}
             }
         },
         mounted() {
