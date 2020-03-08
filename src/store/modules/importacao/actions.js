@@ -10,7 +10,7 @@ export default {
         return importacaoResource.create(objParams).then(response => {
             commit(types.CREATE_SUCCESS, response.data.data);
             commit(types.IMPORTACAO_LOADING, false);
-            return response.data.data.id_importacao;ß
+            return response.data.data.id_importacao;
         }).catch(error => {
             getMessage(error);
             commit(types.IMPORTACAO_LOADING, false);
