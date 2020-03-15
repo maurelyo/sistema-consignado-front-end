@@ -26,4 +26,14 @@ export default {
             commit(types.IMPORTACAO_LOADING, false);
         });
     },
+    remove({commit, dispatch}, idImportacao) {
+        commit(types.IMPORTACAO_LOADING, true);
+        return importacaoResource.remove(idImportacao).then(() => {
+            commit(types.IMPORTACAO_LOADING, false);
+            dispatch('fetchAll');
+        }).catch(error => {
+            getMessage(error);
+            commit(types.IMPORTACAO_LOADING, false);
+        });
+    },
 };
