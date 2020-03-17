@@ -216,6 +216,11 @@
                 fetchAllEmail: 'carteiraCliente/fetchAllEmail',
                 fetchAllEndereco: 'carteiraCliente/fetchAllEndereco'
             }),
+            listarTelefone(idCliente) {
+                this.fetchAllTelefone(idCliente).then((telefones) => {
+                    this.telefones = telefones;
+                });
+            }
         },
         computed: {
             ...mapGetters({
@@ -228,12 +233,11 @@
             }),
         },
         mounted() {
-            let idCliente = this.$route.params.id_cliente;
-            this.telefones = this.allTelefone(idCliente);
-            if (!this.telefones.length) {
-                this.fetchAllTelefone(idCliente).then(() => {
-                    this.telefones = this.allTelefone(idCliente);
-                });
+            this.listarTelefone(this.$route.params.id_cliente);
+        },
+        watch: {
+            $route(to) {
+                this.listarTelefone(to.params.id_cliente);
             }
         }
     }

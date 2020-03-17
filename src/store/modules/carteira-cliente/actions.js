@@ -61,6 +61,7 @@ export default {
                 lista: response.data.data
             });
             commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+            return response.data.data;
         }).catch(error => {
             getMessage(error);
             commit(types.FETCH_ALL_TELEFONE_LOADING, false);
