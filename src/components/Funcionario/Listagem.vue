@@ -57,8 +57,26 @@
                     </template>
                     <span>Editar</span>
                 </v-tooltip>
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on }">
+                        <v-btn @click="openDialogExcluir(item)"
+                               link icon color="grey darken-1" v-on="on">
+                            <v-icon>mdi-delete-outline</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>Excluir</span>
+                </v-tooltip>
             </template>
         </v-data-table>
+        <dialog-confirm
+                :isDialogOpen="isDialogExcluirOpen"
+                :toogleCancelar="closeDialogExcluir"
+                :toogleSalvar="excluirFuncionario"
+                textSalvar="Excluir">
+            <div class="text-center">
+                Deseja realmente excluir o funcionário <b>{{objFuncionarioExcluir.no_funcionario}}</b>?
+            </div>
+        </dialog-confirm>
     </div>
 </template>
 
@@ -66,10 +84,12 @@
     import {VAvatar, VBtn, VCardTitle, VDataTable, VIcon, VImg, VTextField, VTooltip} from 'vuetify/lib'
     import {mapActions, mapGetters} from 'vuex'
     import {formatPhone, getColor} from '@/utils'
+    import DialogConfirm from '@/components/Dialog/Confirm'
 
     export default {
         name: 'listagem-funcionario',
         components: {
+            DialogConfirm,
             VCardTitle,
             VTextField,
             VDataTable,
@@ -80,8 +100,29 @@
             getColor,
             formatPhone,
             ...mapActions({
+                addToast: 'toast/addToast',
                 fetchAllFuncionario: 'funcionario/fetchAll',
+                removeFuncionario: 'funcionario/remove',
             }),
+            closeDialogExcluir() {
+                this.isDialogExcluirOpen = false;
+                this.objFuncionarioExcluir = {};
+            },
+            openDialogExcluir(objFuncionario) {
+                this.isDialogExcluirOpen = true;
+                this.objFuncionarioExcluir = objFuncionario;
+            },
+            excluirFuncionario() {
+                if (this.objFuncionarioExcluir.id_funcionario) {
+                    this.isDialogExcluirOpen = false;
+                    this.removeFuncionario(this.objFuncionarioExcluir.id_funcionario).then(
+                        this.addToast({
+                            text: 'Funcionário excluído com sucesso',
+                            color: 'success',
+                        })
+                    );
+                }
+            }
         },
         computed: {
             ...mapGetters({
@@ -126,6 +167,8 @@
                     },
                 ],
                 search: '',
+                isDialogExcluirOpen: false,
+                objFuncionarioExcluir: {}
             }
         },
         mounted () {
