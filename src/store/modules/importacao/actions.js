@@ -32,7 +32,10 @@ export default {
             commit(types.IMPORTACAO_LOADING, false);
             dispatch('fetchAll');
         }).catch(error => {
-            getMessage(error);
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
             commit(types.IMPORTACAO_LOADING, false);
         });
     },

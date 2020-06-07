@@ -188,4 +188,17 @@ export default {
             commit(types.FUNCIONARIO_LOADING, false);
         });
     },
+    remove({commit, dispatch}, idFuncionario) {
+        commit(types.FUNCIONARIO_LOADING, true);
+        return funcionarioResource.remove(idFuncionario).then(() => {
+            commit(types.FUNCIONARIO_LOADING, false);
+            dispatch('fetchAll');
+        }).catch(error => {
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
+            commit(types.FUNCIONARIO_LOADING, false);
+        });
+    },
 };
