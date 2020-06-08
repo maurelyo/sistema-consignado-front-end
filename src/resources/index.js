@@ -29,6 +29,12 @@ const appResources = {
     telefone: () => {
         return new baseResource(`${endpoints.api}contato/telefone`);
     },
+    email: () => {
+        return new baseResource(`${endpoints.api}contato/email`);
+    },
+    endereco: () => {
+        return new baseResource(`${endpoints.api}endereco`);
+    },
     perfil: () => {
         return new baseResource(`${endpoints.api}role`);
     },
