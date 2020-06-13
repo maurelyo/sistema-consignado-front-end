@@ -11,13 +11,19 @@
                 <v-spacer></v-spacer>
                 <v-tooltip bottom>
                     <template v-slot:activator="{ on }">
-                        <v-btn icon v-on="on">
+                        <v-btn icon v-on="on" v-if="tab === 'tab-telefone'" @click="toogleDialogTelefone">
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
+                        <v-btn icon v-on="on" v-else-if="tab === 'tab-email'" @click="toogleDialogEmail">
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
+                        <v-btn icon v-on="on" v-else-if="tab === 'tab-endereco'" @click="toogleDialogEndereco">
                             <v-icon>mdi-plus</v-icon>
                         </v-btn>
                     </template>
                     <span v-if="tab === 'tab-telefone'">Adicionar telefone</span>
-                    <span v-if="tab === 'tab-email'">Adicionar e-mail</span>
-                    <span v-if="tab === 'tab-endereco'">Adicionar endereço</span>
+                    <span v-else-if="tab === 'tab-email'">Adicionar e-mail</span>
+                    <span v-else-if="tab === 'tab-endereco'">Adicionar endereço</span>
                 </v-tooltip>
             </v-card-title>
             <v-card-text class="card-text-scroll">
@@ -189,6 +195,18 @@
                 Deseja realmente excluir o registro?
             </div>
         </dialog-confirm>
+
+        <dialog-cadastrar-telefone  :isDialogOpen="isDialogTelefoneOpen"
+                                    :toogleDialog="toogleDialogTelefone"
+                                    :listarTelefone="listarTelefone"></dialog-cadastrar-telefone>
+
+        <dialog-cadastrar-email     :isDialogOpen="isDialogEmailOpen"
+                                    :toogleDialog="toogleDialogEmail"
+                                    :listarEmail="listarEmail"></dialog-cadastrar-email>
+
+        <dialog-cadastrar-endereco  :isDialogOpen="isDialogEnderecoOpen"
+                                    :toogleDialog="toogleDialogEndereco"
+                                    :listarEndereco="listarEndereco"></dialog-cadastrar-endereco>
     </div>
 </template>
 
@@ -199,7 +217,6 @@
         VCard,
         VCardText,
         VCardTitle,
-        VCol,
         VDivider,
         VIcon,
         VList,
@@ -209,7 +226,6 @@
         VListItemTitle,
         VListItemAvatar,
         VProgressLinear,
-        VRow,
         VTabItem,
         VTabsItems,
         VTooltip,
@@ -220,6 +236,9 @@
     import {formatPhone, formatCep} from '@/utils'
     import NothingHere from "../Layout/NothingHere";
     import DialogConfirm from '@/components/Dialog/Confirm'
+    import DialogCadastrarTelefone from '@/components/Cliente/DialogCadastrarTelefone'
+    import DialogCadastrarEmail from '@/components/Cliente/DialogCadastrarEmail'
+    import DialogCadastrarEndereco from '@/components/Cliente/DialogCadastrarEndereco'
 
     export default {
         name: "cliente-card-contato",
@@ -233,7 +252,6 @@
             VCard,
             VCardText,
             VCardTitle,
-            VCol,
             VDivider,
             VIcon,
             VList,
@@ -242,10 +260,12 @@
             VListItemSubtitle,
             VListItemTitle,
             VProgressLinear,
-            VRow,
             VTabItem,
             VTabsItems,
             VTooltip,
+            DialogCadastrarTelefone,
+            DialogCadastrarEmail,
+            DialogCadastrarEndereco,
         },
         data () {
             return {
@@ -254,7 +274,10 @@
                 emails: [],
                 enderecos: [],
                 isDialogExcluirOpen: false,
-                objExcluir: {}
+                objExcluir: {},
+                isDialogTelefoneOpen: false,
+                isDialogEmailOpen: false,
+                isDialogEnderecoOpen: false,
             }
         },
         methods: {
@@ -326,6 +349,15 @@
                     });
                 }
                 this.isDialogExcluirOpen = false;
+            },
+            toogleDialogTelefone () {
+                this.isDialogTelefoneOpen = !this.isDialogTelefoneOpen
+            },
+            toogleDialogEmail () {
+                this.isDialogEmailOpen = !this.isDialogEmailOpen
+            },
+            toogleDialogEndereco () {
+                this.isDialogEnderecoOpen = !this.isDialogEnderecoOpen
             }
         },
         computed: {

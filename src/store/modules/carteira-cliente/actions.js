@@ -7,8 +7,7 @@ import {userFactory} from "@/plugins/auth";
 const apoloResource = get('apolo');
 const clienteResource = get('cliente');
 const atendimentoResource = get('atendimento');
-const telefoneResource = get('telefone');
-const emailResource = get('email');
+const contatoResource = get('contato');
 const enderecoResource = get('endereco');
 
 export default {
@@ -111,7 +110,7 @@ export default {
     },
     removeTelefone({commit, dispatch}, idTelefone) {
         commit(types.FETCH_ALL_TELEFONE_LOADING, true);
-        return telefoneResource.remove(idTelefone).then(() => {
+        return contatoResource.removeTelefone(idTelefone).then(() => {
             commit(types.FETCH_ALL_TELEFONE_LOADING, false);
         }).catch(error => {
             dispatch('toast/addToast', {
@@ -123,7 +122,7 @@ export default {
     },
     removeEmail({commit, dispatch}, idEmail) {
         commit(types.FETCH_ALL_EMAIL_LOADING, true);
-        return emailResource.remove(idEmail).then(() => {
+        return contatoResource.removeEmail(idEmail).then(() => {
             commit(types.FETCH_ALL_EMAIL_LOADING, false);
         }).catch(error => {
             dispatch('toast/addToast', {
@@ -143,6 +142,24 @@ export default {
                 color: 'error',
             }, {root: true});
             commit(types.FETCH_ALL_ENDERECO_LOADING, false);
+        });
+    },
+    createTelefone({commit}, objParams) {
+        commit(types.FETCH_ALL_TELEFONE_LOADING, true);
+        return clienteResource.createTelefone(objParams.id_cliente, objParams).then(() => {
+            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+        });
+    },
+    createEmail({commit}, objParams) {
+        commit(types.FETCH_ALL_EMAIL_LOADING, true);
+        return clienteResource.createEmail(objParams.id_cliente, objParams).then(() => {
+            commit(types.FETCH_ALL_EMAIL_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FETCH_ALL_EMAIL_LOADING, false);
         });
     },
 };
