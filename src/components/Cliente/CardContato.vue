@@ -6,17 +6,35 @@
                     color="primary"
                     v-if="isLoadingTelefone || isLoadingEmail || isLoadingEndereco"
             ></v-progress-linear>
-            <v-card-title class="text-uppercase">Contato</v-card-title>
-            <v-card-text>
+            <v-card-title class="text-uppercase cart-text-title">
+                Contato
+                <v-spacer></v-spacer>
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on }">
+                        <v-btn icon v-on="on">
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab === 'tab-telefone'">Adicionar telefone</span>
+                    <span v-if="tab === 'tab-email'">Adicionar e-mail</span>
+                    <span v-if="tab === 'tab-endereco'">Adicionar endereço</span>
+                </v-tooltip>
+            </v-card-title>
+            <v-card-text class="card-text-scroll">
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="tab-telefone" key="tab-telefone">
                         <v-list v-if="telefones.length">
                             <template v-for="(item, index) in telefones">
                                 <v-list-item :key="item.id_telefone">
                                     <v-list-item-content>
-                                        <v-list-item-title class="nu_telefone font-weight-black primary--text">
-                                            {{ formatPhone(item.nu_telefone) }}
-                                        </v-list-item-title>
+                                        <v-tooltip bottom>
+                                            <template v-slot:activator="{ on }">
+                                                <v-list-item-title v-on="on" class="nu_telefone font-weight-black primary--text">
+                                                    {{ formatPhone(item.nu_telefone) }}
+                                                </v-list-item-title>
+                                            </template>
+                                            <span>{{ formatPhone(item.nu_telefone) }}</span>
+                                        </v-tooltip>
                                         <v-list-item-subtitle>{{ item.no_tipo_telefone }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-avatar>
@@ -41,22 +59,20 @@
                             <nothing-here></nothing-here>
                         </div>
                         <v-divider v-if="telefones.length"></v-divider>
-                        <v-row>
-                            <v-col class="text-center">
-                                <v-btn depressed text icon-left color="tertiary" disabled>
-                                    <v-icon>mdi-plus-circle</v-icon>Adicionar
-                                </v-btn>
-                            </v-col>
-                        </v-row>
                     </v-tab-item>
                     <v-tab-item value="tab-email" key="tab-email">
                         <v-list v-if="emails.length">
                             <template v-for="(item, index) in emails">
                                 <v-list-item :key="item.id_email">
                                     <v-list-item-content>
-                                        <v-list-item-title class="font-weight-black primary--text">
-                                            {{ item.ds_email }}
-                                        </v-list-item-title>
+                                        <v-tooltip bottom>
+                                            <template v-slot:activator="{ on }">
+                                                <v-list-item-title v-on="on" class="font-weight-black primary--text">
+                                                    {{ item.ds_email }}
+                                                </v-list-item-title>
+                                            </template>
+                                            <span>{{ item.ds_email }}</span>
+                                        </v-tooltip>
                                         <v-list-item-subtitle>{{ item.no_tipo_email }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-avatar>
@@ -81,57 +97,46 @@
                             <nothing-here></nothing-here>
                         </div>
                         <v-divider v-if="emails.length"></v-divider>
-                        <v-row>
-                            <v-col class="text-center">
-                                <v-btn depressed text icon-left color="tertiary" disabled>
-                                    <v-icon>mdi-plus-circle</v-icon>Adicionar
-                                </v-btn>
-                            </v-col>
-                        </v-row>
                     </v-tab-item>
                     <v-tab-item value="tab-endereco" key="tab-endereco">
                         <v-list v-if="enderecos.length">
                             <template v-for="(item, index) in enderecos">
                                 <v-list-item :key="item.id_endereco" three-line>
                                     <v-list-item-content>
-                                        <v-list-item-title class="font-weight-black primary--text">
-                                            {{ item.co_cep }}
+                                        <v-tooltip bottom>
+                                            <template v-slot:activator="{ on }">
+                                                <v-list-item-title v-on="on" class="font-weight-black primary--text">
+                                                    {{ item.ds_logradouro }}
+                                                </v-list-item-title>
+                                                <v-list-item-subtitle class="mb-2">{{ item.no_tipo_endereco }}</v-list-item-subtitle>
+                                            </template>
+                                            <span>{{ item.ds_logradouro }}</span>
+                                        </v-tooltip>
+
+                                        <v-list-item-title v-if="item.co_numero" class="font-weight-black">
+                                            {{ item.co_numero }}
                                         </v-list-item-title>
-                                        <v-list-item-subtitle>
-                                            {{ item.ds_logradouro }}
-                                            <v-row v-if="item.co_numero" class="mb-n5">
-                                                <v-col cols="4">
-                                                    Número:
-                                                </v-col>
-                                                <v-col cols="8" class="font-weight-black">
-                                                    {{ item.co_numero }}
-                                                </v-col>
-                                            </v-row>
-                                            <v-row v-if="item.no_cidade" class="mb-n5">
-                                                <v-col cols="4">
-                                                    Cidade:
-                                                </v-col>
-                                                <v-col cols="8" class="font-weight-black">
-                                                    {{ item.no_cidade }}
-                                                </v-col>
-                                            </v-row>
-                                            <v-row v-if="item.no_bairro" class="mb-n5">
-                                                <v-col cols="4">
-                                                    Bairro:
-                                                </v-col>
-                                                <v-col cols="8" class="font-weight-black">
-                                                    {{ item.no_bairro }}
-                                                </v-col>
-                                            </v-row>
-                                            <v-row v-if="item.sg_unidade_federativa">
-                                                <v-col cols="4">
-                                                    Estado:
-                                                </v-col>
-                                                <v-col cols="8" class="font-weight-black">
-                                                    {{ item.sg_unidade_federativa }}
-                                                </v-col>
-                                            </v-row>
-                                        </v-list-item-subtitle>
+                                        <v-list-item-subtitle class="mb-2">Número</v-list-item-subtitle>
+
+                                        <v-list-item-title v-if="item.no_cidade" class="font-weight-black">
+                                            {{ item.no_cidade }}
+                                        </v-list-item-title>
+                                        <v-list-item-subtitle class="mb-2">Cidade</v-list-item-subtitle>
+
+                                        <v-list-item-title v-if="item.no_bairro" class="font-weight-black">
+                                            {{ item.no_bairro }}
+                                        </v-list-item-title>
+                                        <v-list-item-subtitle class="mb-2">Bairro</v-list-item-subtitle>
+
+                                        <v-list-item-title v-if="item.sg_unidade_federativa" class="font-weight-black">
+                                            {{ item.sg_unidade_federativa }}
+                                        </v-list-item-title>
+                                        <v-list-item-subtitle class="mb-2">Estado</v-list-item-subtitle>
+
+                                        <v-list-item-title v-if="item.no_cidade" class="font-weight-black">
+                                            {{ item.co_cep ? formatCep(item.co_cep) : '-' }}
+                                        </v-list-item-title>
+                                        <v-list-item-subtitle>CEP</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-avatar>
                                         <v-tooltip bottom>
@@ -155,13 +160,6 @@
                             <nothing-here></nothing-here>
                         </div>
                         <v-divider v-if="enderecos.length"></v-divider>
-                        <v-row>
-                            <v-col class="text-center">
-                                <v-btn depressed text icon-left color="tertiary" disabled>
-                                    <v-icon>mdi-plus-circle</v-icon>Adicionar
-                                </v-btn>
-                            </v-col>
-                        </v-row>
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
@@ -215,16 +213,18 @@
         VTabItem,
         VTabsItems,
         VTooltip,
+        VSpacer,
     } from 'vuetify/lib'
     import './CardContato.scss'
     import {mapActions, mapGetters} from 'vuex'
-    import {formatPhone} from '@/utils'
+    import {formatPhone, formatCep} from '@/utils'
     import NothingHere from "../Layout/NothingHere";
     import DialogConfirm from '@/components/Dialog/Confirm'
 
     export default {
         name: "cliente-card-contato",
         components: {
+            VSpacer,
             VListItemAvatar,
             DialogConfirm,
             NothingHere,
@@ -268,6 +268,7 @@
                 removeEndereco: 'carteiraCliente/removeEndereco',
             }),
             formatPhone,
+            formatCep,
             listarEmail() {
                 this.tab = 'tab-email';
                 let idCliente = this.$route.params.id_cliente;

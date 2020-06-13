@@ -65,6 +65,7 @@ const rulesValidationForm = {
 };
 
 const formatCpf = (cpf) => {
+    if (!cpf) return null;
     //retira os caracteres indesejados...
     cpf = cpf.replace(/[^\d]/g, "");
 
@@ -73,6 +74,7 @@ const formatCpf = (cpf) => {
 };
 
 const formatPhone = (tel) => {
+    if (!tel) return null;
     //retira os caracteres indesejados...
     tel = tel.replace(/[^\d]/g, "");
 
@@ -80,4 +82,13 @@ const formatPhone = (tel) => {
     return tel.replace(/(\d{2})(\d{0,10})(\d{4})/, "($1) $2-$3");
 };
 
-export { getMessage, getColor, parseDate, sanitizeTelefone, rulesValidationForm, formatCpf, formatPhone };
+const formatCep = (cep) => {
+    if (!cep) return null;
+    //retira os caracteres indesejados...
+    cep = cep.replace(/[^\d]/g, "");
+
+    //realizar a formatação...
+    return cep.replace(/(\d{5})(\d{3})/, "$1-$2");
+};
+
+export { getMessage, getColor, parseDate, sanitizeTelefone, rulesValidationForm, formatCpf, formatPhone, formatCep };
