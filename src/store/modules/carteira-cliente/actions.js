@@ -7,6 +7,8 @@ import {userFactory} from "@/plugins/auth";
 const apoloResource = get('apolo');
 const clienteResource = get('cliente');
 const atendimentoResource = get('atendimento');
+const contatoResource = get('contato');
+const enderecoResource = get('endereco');
 
 export default {
     async fetchAllCarteira({commit}) {
@@ -104,6 +106,69 @@ export default {
         }).catch(error => {
             getMessage(error);
             commit(types.FETCH_ALL_ATENDIMENTO_LOADING, false);
+        });
+    },
+    removeTelefone({commit, dispatch}, idTelefone) {
+        commit(types.FETCH_ALL_TELEFONE_LOADING, true);
+        return contatoResource.removeTelefone(idTelefone).then(() => {
+            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+        }).catch(error => {
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
+            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+        });
+    },
+    removeEmail({commit, dispatch}, idEmail) {
+        commit(types.FETCH_ALL_EMAIL_LOADING, true);
+        return contatoResource.removeEmail(idEmail).then(() => {
+            commit(types.FETCH_ALL_EMAIL_LOADING, false);
+        }).catch(error => {
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
+            commit(types.FETCH_ALL_EMAIL_LOADING, false);
+        });
+    },
+    removeEndereco({commit, dispatch}, idEndereco) {
+        commit(types.FETCH_ALL_ENDERECO_LOADING, true);
+        return enderecoResource.remove(idEndereco).then(() => {
+            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
+        }).catch(error => {
+            dispatch('toast/addToast', {
+                text: getMessage(error),
+                color: 'error',
+            }, {root: true});
+            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
+        });
+    },
+    createTelefone({commit}, objParams) {
+        commit(types.FETCH_ALL_TELEFONE_LOADING, true);
+        return clienteResource.createTelefone(objParams.id_cliente, objParams).then(() => {
+            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FETCH_ALL_TELEFONE_LOADING, false);
+        });
+    },
+    createEmail({commit}, objParams) {
+        commit(types.FETCH_ALL_EMAIL_LOADING, true);
+        return clienteResource.createEmail(objParams.id_cliente, objParams).then(() => {
+            commit(types.FETCH_ALL_EMAIL_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FETCH_ALL_EMAIL_LOADING, false);
+        });
+    },
+    createEndereco({commit}, objParams) {
+        commit(types.FETCH_ALL_ENDERECO_LOADING, true);
+        return clienteResource.createEndereco(objParams.id_cliente, objParams).then(() => {
+            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
         });
     },
 };

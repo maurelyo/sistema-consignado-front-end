@@ -2,6 +2,8 @@ import baseResource from './baseResource';
 import apoloResource from './apoloResource';
 import clienteResource from './clienteResource';
 import funcionarioResource from './funcionarioResource';
+import contatoResource from './contatoResource';
+import enderecoResource from './enderecoResource';
 import {resources} from '@/plugins/config';
 
 const instances = {};
@@ -26,8 +28,8 @@ const appResources = {
     carteira: () => {
         return new baseResource(`${endpoints.api}apolo/carteira`);
     },
-    telefone: () => {
-        return new baseResource(`${endpoints.api}contato/telefone`);
+    endereco: () => {
+        return new enderecoResource(`${endpoints.api}endereco`);
     },
     perfil: () => {
         return new baseResource(`${endpoints.api}role`);
@@ -37,6 +39,9 @@ const appResources = {
     },
     importacao: () => {
         return new baseResource(`${endpoints.api}importacao`);
+    },
+    contato: () => {
+        return new contatoResource(`${endpoints.api}contato`);
     },
 };
 

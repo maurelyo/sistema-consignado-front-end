@@ -4,7 +4,7 @@ import {getMessage} from '@/utils'
 
 const funcionarioResource = get('funcionario');
 const carteiraResource = get('carteira');
-const telefoneResource = get('telefone');
+const contatoResource = get('contato');
 const perfilResource = get('perfil');
 
 export default {
@@ -102,7 +102,7 @@ export default {
     },
     putTelefone({commit}, objParams) {
         commit(types.FUNCIONARIO_LOADING, true);
-        return telefoneResource.put(objParams.id_telefone, objParams).then(response => {
+        return contatoResource.putTelefone(objParams.id_telefone, objParams).then(response => {
             commit(types.PUT_TELEFONE_SUCCESS, {
                 id_funcionario: objParams.id_funcionario,
                 telefone: response.data.data
