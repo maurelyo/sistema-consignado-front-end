@@ -204,9 +204,9 @@
                                     :toogleDialog="toogleDialogEmail"
                                     :listarEmail="listarEmail"></dialog-cadastrar-email>
 
-        <dialog-cadastrar-endereco  :isDialogOpen="isDialogEnderecoOpen"
-                                    :toogleDialog="toogleDialogEndereco"
-                                    :listarEndereco="listarEndereco"></dialog-cadastrar-endereco>
+<!--        <dialog-cadastrar-endereco  :isDialogOpen="isDialogEnderecoOpen"-->
+<!--                                    :toogleDialog="toogleDialogEndereco"-->
+<!--                                    :listarEndereco="listarEndereco"></dialog-cadastrar-endereco>-->
     </div>
 </template>
 
