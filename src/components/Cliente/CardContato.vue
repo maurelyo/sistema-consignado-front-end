@@ -17,7 +17,7 @@
                         <v-btn icon v-on="on" v-else-if="tab === 'tab-email'" @click="toogleDialogEmail">
                             <v-icon>mdi-plus</v-icon>
                         </v-btn>
-                        <v-btn icon v-on="on" v-else-if="tab === 'tab-endereco'" @click="toogleDialogEndereco">
+                        <v-btn icon v-on="on" v-else-if="tab === 'tab-endereco'" @click="toogleDialogEndereco" disabled>
                             <v-icon>mdi-plus</v-icon>
                         </v-btn>
                     </template>

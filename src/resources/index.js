@@ -3,6 +3,7 @@ import apoloResource from './apoloResource';
 import clienteResource from './clienteResource';
 import funcionarioResource from './funcionarioResource';
 import contatoResource from './contatoResource';
+import enderecoResource from './enderecoResource';
 import {resources} from '@/plugins/config';
 
 const instances = {};
@@ -28,7 +29,7 @@ const appResources = {
         return new baseResource(`${endpoints.api}apolo/carteira`);
     },
     endereco: () => {
-        return new baseResource(`${endpoints.api}endereco`);
+        return new enderecoResource(`${endpoints.api}endereco`);
     },
     perfil: () => {
         return new baseResource(`${endpoints.api}role`);

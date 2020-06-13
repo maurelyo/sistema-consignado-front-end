@@ -162,4 +162,13 @@ export default {
             commit(types.FETCH_ALL_EMAIL_LOADING, false);
         });
     },
+    createEndereco({commit}, objParams) {
+        commit(types.FETCH_ALL_ENDERECO_LOADING, true);
+        return clienteResource.createEndereco(objParams.id_cliente, objParams).then(() => {
+            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
+        }).catch(error => {
+            getMessage(error);
+            commit(types.FETCH_ALL_ENDERECO_LOADING, false);
+        });
+    },
 };

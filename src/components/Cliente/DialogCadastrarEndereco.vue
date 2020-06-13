@@ -5,7 +5,7 @@
                 <v-form ref="form" v-model="formValid" @submit="submit">
                     <v-toolbar dark flat color="tertiary">
                         <v-toolbar-title>
-                            Criar telefone
+                            Criar endereco
                         </v-toolbar-title>
                     </v-toolbar>
                     <v-card-text>
@@ -13,12 +13,12 @@
                             <v-row>
                                 <v-col cols xs="12" sm="6">
                                     <v-select
-                                            id="id_tipo_telefone"
-                                            name="id_tipo_telefone"
-                                            :items="allTipoTelefoneSelect"
+                                            id="id_tipo_endereco"
+                                            name="id_tipo_endereco"
+                                            :items="allTipoEnderecoSelect"
                                             label="Tipo*"
-                                            :loading="isLoadingTipoTelefone"
-                                            v-model="idTipoTelefone"
+                                            :loading="isLoadingTipoEndereco"
+                                            v-model="idTipoEndereco"
                                             :rules="[rules.required]"
                                     ></v-select>
                                 </v-col>
@@ -26,7 +26,7 @@
                                     <v-text-field label="Número*"
                                                   masked
                                                   v-mask="['(##) ####-####', '(##) #####-####']"
-                                                  v-model="nuTelefone"
+                                                  v-model="nuEndereco"
                                                   :rules="[rules.required]"></v-text-field>
                                 </v-col>
                             </v-row>
@@ -63,12 +63,12 @@
     import {mask} from 'vue-the-mask'
     import get from '@/resources/index'
     import {mapActions} from 'vuex'
-    import {getMessage, sanitizeTelefone} from '@/utils'
+    import {getMessage} from '@/utils'
 
-    const contatoResource = get('contato');
+    const enderecoResource = get('endereco');
 
     export default {
-        name: "dialog-cadastrar-telefone",
+        name: "dialog-cadastrar-endereco",
         components: {
             VForm,
             VToolbar,
@@ -90,7 +90,7 @@
         props: {
             isDialogOpen: Boolean,
             toogleDialog: Function,
-            listarTelefone: Function
+            listarEndereco: Function
         },
         data() {
             return {
@@ -98,16 +98,23 @@
                 rules: {
                     required: value => !!value || 'Obrigatório.',
                 },
-                isLoadingTipoTelefone: false,
-                allTipoTelefone: [],
-                idTipoTelefone: null,
-                nuTelefone: null,
+                isLoadingTipoEndereco: false,
+                isLoadingUF: false,
+                allTipoEndereco: [],
+                allUF: [],
+                idTipoEndereco: null,
+                idUnidadeFederativa: null,
+                dsLogradouro: null,
+                coNumero: null,
+                noCidade: null,
+                noBairro: null,
+                coCep: null,
             }
         },
         methods: {
             ...mapActions({
                 addToast: 'toast/addToast',
-                createTelefone: 'carteiraCliente/createTelefone',
+                createEndereco: 'carteiraCliente/createEndereco',
             }),
             submit(e) {
                 e.preventDefault();
@@ -118,44 +125,70 @@
             cadastrar() {
                 let objParams = {
                     id_cliente: this.$route.params.id_cliente,
-                    id_tipo_telefone: this.idTipoTelefone,
-                    id_ddi: 27,
-                    nu_telefone: sanitizeTelefone(this.nuTelefone),
+                    id_tipo_endereco: this.idTipoEndereco,
+                    id_unidade_federativa: this.idUnidadeFederativa,
+                    ds_logradouro: this.dsLogradouro,
+                    co_numero: this.coNumero,
+                    no_cidade: this.noCidade,
+                    no_bairro: this.noBairro,
+                    co_cep: this.coCep,
                 };
-                this.createTelefone(objParams).then(() => {
+                this.createEndereco(objParams).then(() => {
                     this.toogleDialogPrivate();
-                    this.listarTelefone(this.$route.params.id_cliente);
+                    this.listarEndereco(this.$route.params.id_cliente);
                 })
             },
             toogleDialogPrivate() {
                 this.formValid = true;
-                this.idTipoTelefone = this.nuTelefone = null;
+                this.idTipoEndereco = this.idUnidadeFederativa = this.dsLogradouro = this.coNumero = this.noCidade =
+                    this.noBairro = this.coCep = null;
                 this.toogleDialog();
             },
-            fetchAllTipoTelefone() {
-                this.isLoadingTipoTelefone = true;
-                contatoResource.fetchAllTipoTelefone().then(response => {
-                    this.allTipoTelefone = response.data.data;
-                    this.isLoadingTipoTelefone = false;
+            fetchAllTipoEndereco() {
+                this.isLoadingTipoEndereco = true;
+                enderecoResource.fetchAllTipoEndereco().then(response => {
+                    this.allTipoEndereco = response.data.data;
+                    this.isLoadingTipoEndereco = false;
                 }).catch(error => {
                     this.addToast({
                         text: getMessage(error),
                         color: 'error',
                     });
-                    this.isLoadingTipoTelefone = false;
+                    this.isLoadingTipoEndereco = false;
+                });
+            },
+            fetchAllUF() {
+                this.isLoadingUF = true;
+                enderecoResource.fetchAllUF().then(response => {
+                    this.allUF = response.data.data;
+                    this.isLoadingUF = false;
+                }).catch(error => {
+                    this.addToast({
+                        text: getMessage(error),
+                        color: 'error',
+                    });
+                    this.isLoadingUF = false;
                 });
             }
         },
         computed: {
-            allTipoTelefoneSelect() {
-                return this.allTipoTelefone.map((tipoTelefone) => {
-                    return {value: tipoTelefone.id_tipo_telefone, text: tipoTelefone.no_tipo_telefone}
+            allTipoEnderecoSelect() {
+                return this.allTipoEndereco.map((tipoEndereco) => {
+                    return {value: tipoEndereco.id_tipo_endereco, text: tipoEndereco.no_tipo_endereco}
+                });
+            },
+            allUFSelect() {
+                return this.allUF.map((uf) => {
+                    return {value: uf.id_tipo_endereco, text: uf.no_tipo_endereco}
                 });
             },
         },
         mounted() {
-            if (this.allTipoTelefone.length === 0) {
-                this.fetchAllTipoTelefone();
+            if (this.allTipoEndereco.length === 0) {
+                this.fetchAllTipoEndereco();
+            }
+            if (this.allUF.length === 0) {
+                this.fetchAllUF();
             }
         },
     }
